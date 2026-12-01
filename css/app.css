@@ -144,6 +144,7 @@ label.inline input[type=checkbox] { accent-color: var(--accent); width: 18px; he
 .kv a, .tbl a { color: var(--accent); }
 .tbl td:first-child, .tbl td:last-child { white-space: nowrap; }
 .tbl.wrapl td:last-child { white-space: normal; }
+.tbl.wrapf td:first-child { white-space: normal; min-width: 7.5em; } .tbl.wrapf td { overflow-wrap: anywhere; }
 
 /* v9: grouped home, list column headings, compact phone grid */
 h2.group { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 16px 2px 8px; font-weight: 700; }
@@ -177,7 +178,7 @@ h2.group:first-child { margin-top: 2px; }
 .row2 > label select, .row2 > label input { width: 100%; }
 .calc label select { display: block; }
 .btn { font: inherit; font-size: 14px; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 14px; }
-.ok { color: var(--ok); } .bad { color: var(--bad); } .acc { color: var(--accent); }
+.ok { color: var(--ok); } .bad { color: var(--bad); } .acc { color: var(--accent); } .amb { color: var(--warn); }
 .virp .vf { display: flex; align-items: center; gap: 8px; }
 .virp .vf input { flex: 1; min-width: 0; margin: 4px 0; font-size: 18px; }
 .virp .vf select { width: 70px; margin: 4px 0; padding: 11px 6px; }

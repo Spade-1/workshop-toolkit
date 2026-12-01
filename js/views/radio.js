@@ -1,0 +1,161 @@
+// Radio: UHF / 27 MHz CB, FM/AM station lists for the capitals, amateur bands, spectrum allocations, FAQ.
+(function () {
+  'use strict';
+  const { esc, row } = WT;
+  const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  const badge = (c) => (c && c !== 'high' ? ` <span class="conf conf-${esc(c)}">${c === 'low' ? 'to check' : esc(c)}</span>` : '');
+  const expandable = ($el) => $el.addEventListener('click', (e) => {
+    const h = e.target.closest('.item-head'); if (!h) return;
+    const b = h.nextElementSibling; b.hidden = !b.hidden; h.setAttribute('aria-expanded', !b.hidden);
+  });
+
+  // ---- CB
+  // UHF: ch 1–40 at 25 kHz from 476.425; ch 41–80 sit 12.5 kHz above ch 1–40. 61–63 not in the licence.
+  const uhfMHz = (n) => (n <= 40 ? 476.425 + (n - 1) * 0.025 : 476.4375 + (n - 41) * 0.025);
+  // HF 27 MHz: per class licence Schedule 1 (note 23/24/25 out of order).
+  const HF = [26.965, 26.975, 26.985, 27.005, 27.015, 27.025, 27.035, 27.055, 27.065, 27.075, 27.085, 27.105, 27.115, 27.125, 27.135, 27.155, 27.165, 27.175, 27.185, 27.205,
+    27.215, 27.225, 27.255, 27.235, 27.245, 27.265, 27.275, 27.285, 27.295, 27.305, 27.315, 27.325, 27.335, 27.345, 27.355, 27.365, 27.375, 27.385, 27.395, 27.405];
+  const f4 = (x) => x.toFixed(4).replace(/0$/, '');
+
+  function uhfUse(n, U) {
+    if (U.law[n]) return { t: U.law[n][0], d: U.law[n][1], cls: n === 5 || n === 35 ? 'bad' : n === 22 || n === 23 || n > 60 && n < 64 ? 'amb' : 'ok', law: true };
+    const rep = (n >= 1 && n <= 8) || (n >= 41 && n <= 48), inp = (n >= 31 && n <= 38) || (n >= 71 && n <= 78);
+    if (rep) return { t: `Repeater output (input ch ${n + 30})`, d: 'Duplex on. Simplex only if no repeater nearby.', cls: 'amb' };
+    if (inp) return { t: `Repeater input (output ch ${n - 30})`, d: 'Don\'t talk simplex here near a repeater.', cls: 'amb' };
+    if (U.custom[n]) return { t: U.custom[n], d: 'By custom, not law.', cls: 'ok', custom: true };
+    return { t: 'General chat', d: '', cls: '' };
+  }
+
+  function cb($el, R) {
+    const C = R.cb, U = C.uhf, H = C.hf;
+    let sub = WT.store.get('radio.cb', 'uhf');
+    $el.innerHTML = `${WT.chips([{ key: 'uhf', label: 'UHF CB (80 ch)' }, { key: 'hf', label: '27 MHz CB (40 ch)' }], sub).replace('class="chips"', 'class="chips small"')}<div id="cbp"></div>`;
+    const $p = $el.querySelector('#cbp');
+    function render() {
+      $el.querySelectorAll('.chips.small .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === sub));
+      if (sub === 'uhf') {
+        const chans = []; for (let n = 1; n <= 80; n++) chans.push(n);
+        $p.innerHTML = `<div class="card"><h2>Key channels</h2>
+          ${row('Emergency', '<span class="bad">5 (duplex) / 35</span>', 'hl')}${row('Call channel', '11')}${row('Data only – no voice', '22, 23')}
+          ${row('Road / trucks', '40 <span class="conf conf-medium">custom</span>')}${row('Pacific Hwy NSW', '29 <span class="conf conf-medium">custom</span>')}
+          ${row('Caravans', '18 <span class="conf conf-medium">custom</span>')}${row('4WD / national parks', '10 <span class="conf conf-medium">custom</span>')}
+          ${row('Repeater outputs', '1–8, 41–48')}${row('Repeater inputs', '31–38, 71–78')}${row('Max power', esc(U.power))}${row('Band', esc(U.range))}</div>
+          <p class="intro">${esc(U.repeater)}</p>
+          <label class="clab" for="cq">Find a channel or frequency</label><input id="cq" class="search" inputmode="decimal" placeholder="e.g. 40 or 477.4" autocomplete="off">
+          <table class="tbl wrapl"><thead><tr><th>Ch</th><th>MHz</th><th>Use</th></tr></thead><tbody id="ct"></tbody></table>
+          <p class="foot">${esc(U.spacing)} Channel uses marked "custom" are common practice, not law – signs at worksites, parks and events override them.
+            Law: ${link(C.src, C.src_name)}. Custom: ${U.custom_src.map((u, i) => link(u, 'src ' + (i + 1))).join(' · ')}.</p>
+          <h2 class="group">Rules in plain words</h2><ul class="fixes">${C.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`;
+        const $t = $p.querySelector('#ct'), $q = $p.querySelector('#cq');
+        const draw = () => {
+          const q = $q.value.trim();
+          const list = !q ? chans : chans.filter((n) => String(n) === q || (q.includes('.') && f4(uhfMHz(n)).startsWith(q)) || (!q.includes('.') && q.length > 2 && f4(uhfMHz(n)).includes(q)));
+          $t.innerHTML = list.map((n) => {
+            const u = uhfUse(n, U), mhz = n >= 61 && n <= 63 ? '–' : f4(uhfMHz(n));
+            return `<tr${u.law ? ' class="near"' : ''}><td><b>${n}</b></td><td>${mhz}</td><td><span class="${u.cls}">${esc(u.t)}</span>${u.custom ? ' <span class="conf conf-medium">custom</span>' : ''}${u.d ? `<br><small>${esc(u.d)}</small>` : ''}</td></tr>`;
+          }).join('') || '<tr><td colspan="3">No match</td></tr>';
+        };
+        $q.addEventListener('input', draw); draw();
+      } else {
+        $p.innerHTML = `<div class="card"><h2>27 MHz CB</h2>${row('Emergency', '<span class="bad">9</span>', 'hl')}${row('AM/FM calling', '11')}${row('SSB calling (LSB)', '16')}
+          ${row('Max power', esc(H.power))}${row('Band', esc(H.range))}</div>
+          <p class="intro">${esc(H.notes)}</p>
+          <table class="tbl wrapl"><thead><tr><th>Ch</th><th>MHz</th><th>Use</th></tr></thead><tbody>
+          ${HF.map((f, i) => { const n = i + 1, L = H.law[n]; return `<tr${L ? ' class="near"' : ''}><td><b>${n}</b></td><td>${f.toFixed(3)}</td><td>${L ? `<span class="${n === 9 ? 'bad' : 'ok'}">${esc(L[0])}</span><br><small>${esc(L[1])}</small>` : 'AM, FM or SSB'}</td></tr>`; }).join('')}</tbody></table>
+          <p class="foot">${link(C.src, C.src_name)}, Schedule 1 Part 1.</p>`;
+      }
+    }
+    $el.querySelector('.chips.small').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; sub = b.dataset.k; WT.store.set('radio.cb', sub); render(); });
+    render();
+  }
+
+  // ---- Stations
+  function stations($el, S) {
+    const cities = Object.keys(S.cities);
+    let city = WT.store.get('radio.city', 'Sydney'), band = WT.store.get('radio.band', 'all');
+    if (!cities.includes(city)) city = cities[0];
+    $el.innerHTML = `<label class="clab">City</label>${WT.chips(cities.map((c) => ({ key: c, label: c })), city).replace('class="chips"', 'class="chips small" id="cc"')}
+      <label class="clab">Band</label>${WT.chips([{ key: 'all', label: 'All' }, { key: 'FM', label: 'FM (MHz)' }, { key: 'AM', label: 'AM (kHz)' }], band).replace('class="chips"', 'class="chips small" id="bb"')}
+      <div id="st"></div>
+      <p class="foot">Main metro transmitters only – small community and low-power narrowcast stations left out. Callsigns and frequencies from ACMA licence data; names and formats from station sites and secondary lists. Formats and names change – list as of <b>${esc(S.as_of)}</b>.
+      FM band 87.5–108 MHz (0.1 MHz steps); AM 531–1701 kHz (9 kHz steps).</p>`;
+    const $s = $el.querySelector('#st');
+    function render() {
+      $el.querySelectorAll('#cc .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === city));
+      $el.querySelectorAll('#bb .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === band));
+      const L = S.cities[city].filter((s) => band === 'all' || s.band === band);
+      $s.innerHTML = `<table class="tbl wrapl"><thead><tr><th>Freq</th><th>Station</th><th>Format</th></tr></thead><tbody>
+        ${L.map((s) => `<tr><td><b>${s.freq}</b> <small>${s.band === 'FM' ? 'FM' : 'AM'}</small></td><td>${esc(s.name)}${s.call ? `<br><small>${esc(s.call)}</small>` : ''}</td>
+          <td>${esc(s.format)}${badge(s.conf)}${s.note && s.conf === 'low' ? `<br><small>${esc(s.note)}</small>` : ''}</td></tr>`).join('')}</tbody></table>`;
+    }
+    $el.querySelector('#cc').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; city = b.dataset.k; WT.store.set('radio.city', city); render(); });
+    $el.querySelector('#bb').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; band = b.dataset.k; WT.store.set('radio.band', band); render(); });
+    render();
+  }
+
+  // ---- Amateur
+  function amateur($el, R) {
+    const A = R.amateur, who = (w) => ['F', 'S', 'A'].filter((k) => w.includes(k)).map((k) => ({ F: 'Foundation', S: 'Standard', A: 'Advanced' })[k]).join(', ');
+    $el.innerHTML = `<p class="intro">Amateur ("ham") radio is a hobby service for experimenting and talking worldwide. You need a qualification; the class licence then covers you. Bands and power below are the law; calling frequencies are the WIA band plan (voluntary, not law).</p>
+      <h2 class="group">Licence levels</h2>
+      <table class="tbl wrapl"><thead><tr><th>Level</th><th>Max power</th><th>Bands</th></tr></thead><tbody>
+      ${A.classes.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.power)}</td><td>${esc(c.bands)}<br><small>${esc(c.how)}</small></td></tr>`).join('')}</tbody></table>
+      <p class="intro"><b>Getting qualified:</b> ${esc(A.getting)} <span class="conf conf-medium">fees as at Sep 2024</span></p>
+      <p class="intro"><b>Callsigns:</b> ${esc(A.callsigns)}</p>
+      <h2 class="group">Bands – tap for details</h2>
+      <ul class="list wrap" id="ab">${A.bands.map((b) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(b.b)}</span><span class="item-sum">${esc(b.r.split(' (')[0])}</span></button>
+        <div class="item-body" hidden>${row('Range', esc(b.r), 'hl')}${row('Who', who(b.who))}${row('What it\'s like', esc(b.use))}${b.call ? row('Key frequencies (MHz)', esc(b.call)) : ''}</div></li>`).join('')}</ul>
+      <h2 class="group">Repeaters</h2><ul class="fixes">${A.repeaters.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+      <p class="foot">Ranges and "what it's like" are typical – HF changes with time of day, season and the 11-year sunspot cycle.
+        Law: ${link(A.src, A.src_name)}. Band plan: ${link(A.plan_src, A.plan_name)}. Fees: ${link(A.fees_src, 'ACMA')}.</p>`;
+    expandable($el.querySelector('#ab'));
+  }
+
+  // ---- Allocations
+  const DIV = [['LF', '30–300 kHz', 'Long wave'], ['MF', '300 kHz–3 MHz', 'Medium wave (AM radio)'], ['HF', '3–30 MHz', 'Shortwave – bounces off the ionosphere'],
+    ['VHF', '30–300 MHz', 'FM radio, airband, marine, 2 m'], ['UHF', '300 MHz–3 GHz', 'CB, TV, mobiles, Wi-Fi, GPS'], ['SHF', '3–30 GHz', 'Microwave: 5G, Wi-Fi, satellite'], ['EHF', '30–300 GHz', 'Millimetre wave: radar, links']];
+  function alloc($el, AL) {
+    const cats = ['All', ...[...new Set(AL.rows.map((r) => r.cat))]];
+    let cat = WT.store.get('radio.acat', 'All'); if (!cats.includes(cat)) cat = 'All';
+    $el.innerHTML = `<p class="intro">Who uses what, low frequency to high. Simplified – the full ACMA spectrum plan has far more detail and sharing rules.</p>
+      <table class="tbl wrapl"><thead><tr><th>Name</th><th>Range</th><th>Typical</th></tr></thead><tbody>
+      ${DIV.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table>
+      <label class="clab">Show</label>${WT.chips(cats.map((c) => ({ key: c, label: c })), cat).replace('class="chips"', 'class="chips small" id="ac"')}
+      <div id="at"></div>
+      <p class="foot">As of ${esc(AL.as_of)}. ${link('https://www.acma.gov.au/australian-radiofrequency-spectrum-plan', 'ACMA Australian Radiofrequency Spectrum Plan')}${AL.sources ? ' · ' + AL.sources.slice(0, 6).map((u, i) => link(u, 'src ' + (i + 1))).join(' · ') : ''}.</p>`;
+    const $t = $el.querySelector('#at');
+    function render() {
+      $el.querySelectorAll('#ac .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === cat));
+      const L = AL.rows.filter((r) => cat === 'All' || r.cat === cat);
+      $t.innerHTML = `<table class="tbl wrapl wrapf"><thead><tr><th>Frequency</th><th>Used for</th></tr></thead><tbody>
+        ${L.map((r) => `<tr><td><b>${esc(r.range).replace(/ \/ /g, ' /<br>')}</b></td><td>${esc(r.what)}${badge(r.conf)}<br><small>${esc(r.cat)}</small></td></tr>`).join('')}</tbody></table>`;
+    }
+    $el.querySelector('#ac').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.k; WT.store.set('radio.acat', cat); render(); });
+    render();
+  }
+
+  // ---- FAQ
+  function faq($el, R) {
+    const SRC = { cb: link(R.cb.src, 'ACMA CB licence'), amateur: link(R.amateur.src, 'ACMA amateur licence'), custom: 'common practice', typ: 'typical figures' };
+    $el.innerHTML = `<ul class="list wrap" id="fq">${R.faq.map((f) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(f.q)}</span><span class="item-sum">+</span></button>
+      <div class="item-body" hidden><p class="intro">${esc(f.a)}</p><p class="foot">Basis: ${SRC[f.src] || ''}</p></div></li>`).join('')}</ul>
+      <p class="foot">In a life-threatening emergency call 000 (112 from a mobile with no coverage on your own network).</p>`;
+    expandable($el.querySelector('#fq'));
+  }
+
+  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
+  async function radio() {
+    WT.setHeader('Radio', true);
+    const [R, S, AL] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json')]);
+    let tab = WT.store.get('radio.tab', 'cb');
+    WT.$view.innerHTML = `${WT.chips(TABS, tab)}<div id="pane"></div>`;
+    const $p = WT.$view.querySelector('#pane');
+    function render() {
+      WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
+      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
+    }
+    WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); render(); });
+    render();
+  }
+  WT.section('radio', { name: 'Radio', desc: 'CB channels, stations, amateur bands, allocations' }, radio);
+})();

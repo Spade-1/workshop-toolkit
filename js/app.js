@@ -6,6 +6,7 @@
     { name: 'Workshop', ids: ['welding', 'convert', 'metal'] },
     { name: 'Calculators', ids: ['elec', 'trig', 'area'] },
     { name: 'Automotive', ids: ['auto', 'autoelec', 'solar', 'tyres'] },
+    { name: 'Radio & comms', ids: ['radio'] },
     { name: 'Residential', ids: ['reselec'], soon: [['Residential construction', 'Timber, spans, fixings']] },
   ];
   // extra search words per section (tabs and common terms)
@@ -23,6 +24,7 @@
     autoelec: 'auto cable b&s awg amps fuse lug terminal derate',
     solar: 'solar panel mppt sun hours yield caravan 12v',
     tyres: 'tyre tire size speedo load index speed rating fitment stud pattern pcd centre bore offset',
+    radio: 'radio uhf cb channel 40 18 10 29 emergency 5 35 repeater duplex 27mhz hf fm am station frequency callsign abc triple j amateur ham callsign foundation band 2m 70cm 40m repeater allocation spectrum wifi gps marine airband dab faq',
     reselec: 'house mains 230 tps twin earth cable rating breaker circuit conduit fill',
   };
 

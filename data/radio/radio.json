@@ -1,0 +1,103 @@
+{
+  "cb": {
+    "src": "https://www.legislation.gov.au/F2025L01088/asmade/2025-09-15/text/original/epub/OEBPS/document_1/document_1.html",
+    "src_name": "ACMA CB Class Licence 2025 (from 1 Oct 2025)",
+    "uhf": {
+      "range": "476.425–477.4125 MHz",
+      "power": "5 W transmitter output, FM only",
+      "spacing": "12.5 kHz channels. 1–40 are the old 25 kHz channels; 41–80 sit 12.5 kHz above them (ch 41 is just above ch 1).",
+      "repeater": "Repeaters listen on 31–38 / 71–78 and re-transmit 750 kHz lower on 1–8 / 41–48. Set the radio to duplex on the output channel (e.g. ch 3) and it transmits on the input (ch 33) automatically. Don't talk simplex on 1–8, 41–48, 31–38 or 71–78 near a repeater.",
+      "law": {
+        "5": ["Emergency only", "Emergency repeater output (pairs with 35). Only in an emergency or natural disaster, or for an emergency service's response. No tone calling."],
+        "35": ["Emergency only", "Emergency repeater input (pairs with 5). Same rules as 5."],
+        "11": ["Call channel", "Call here, then move to another channel to talk."],
+        "22": ["Data only – no voice", "Telemetry and telecommand only, 25 kHz wide, max 10 s per hour. Speech prohibited."],
+        "23": ["Data only – no voice", "Same as 22."],
+        "61": ["Reserved", "Not in the licence – do not use."],
+        "62": ["Reserved", "Not in the licence – do not use."],
+        "63": ["Reserved", "Not in the licence – do not use."]
+      },
+      "custom": {
+        "10": "4WD convoys, clubs and national parks",
+        "18": "Caravans and campers",
+        "29": "Road channel, Pacific Hwy / Motorway NSW (and into Qld)",
+        "40": "Road channel – trucks and highway users Australia-wide"
+      },
+      "custom_src": ["https://Www.Wikipedia.org/wiki/UHF_CB", "https://www.exploroz.com/Vehicle/Accessories/UHFRadio.aspx", "https://www.caravancampingnsw.com/?p=29899"]
+    },
+    "hf": {
+      "range": "26.965–27.405 MHz",
+      "power": "AM or FM 4 W; SSB 12 W PEP",
+      "law": {
+        "9": ["Emergency only", "Emergency and natural disaster use only."],
+        "11": ["AM/FM calling", "AM or FM only, 4 W."],
+        "16": ["SSB calling", "LSB only, 12 W PEP."]
+      },
+      "notes": "Long range at times (skip), noisy, big antennas. Mostly replaced by UHF CB for vehicles. Channels 23–25 are out of order in frequency (old US layout)."
+    },
+    "rules": [
+      "No licence to apply for – the CB class licence covers anyone using compliant gear.",
+      "Radios must meet the ACMA standard (AS/NZS 4365 for UHF). Don't modify them for more power or off-band use.",
+      "No encryption on the emergency channels or through repeaters.",
+      "Tone calls: audible tones under 3 s in any 60 s, or sub-audible CTCSS tones (UHF).",
+      "Don't cause interference; follow directions from police, AMSA or an ACMA inspector.",
+      "No operation within 70 km of the Murchison radio-astronomy site (WA) if it interferes."
+    ]
+  },
+
+  "amateur": {
+    "src": "https://legislation.gov.au/F2023L01648/asmade/2023-12-12/text/original/pdf",
+    "src_name": "ACMA Amateur Stations Class Licence 2023 (from 19 Feb 2024)",
+    "plan_src": "https://www.wia.org.au/members/bandplans/data/documents/WIA%20Australian%20Band%20Plan%202026.pdf",
+    "plan_name": "WIA Australian Band Plan, Feb 2026",
+    "classes": [
+      { "k": "F", "name": "Foundation", "power": "10 W PEP, any mode", "bands": "80, 40, 15, 10 m, 2 m, 70 cm", "how": "Entry exam: basic theory, rules and a practical check." },
+      { "k": "S", "name": "Standard", "power": "100 W PEP on SSB; 30 W average on FM, CW and digital", "bands": "Foundation bands plus 20 m, 6 m, 23 cm, 13 cm (2.4 GHz), 6 cm (5.7 GHz)", "how": "Intermediate theory exam." },
+      { "k": "A", "name": "Advanced", "power": "400 W PEP on SSB/AM; 120 W average on FM, CW and digital", "bands": "Everything, incl. 2200 m, 630 m, 160 m, 30 m, 17 m, 12 m and microwave to 250 GHz", "how": "Full theory exam. Two-letter callsigns are Advanced-only." }
+    ],
+    "bands": [
+      { "b": "2200 m", "r": "135.7–137.8 kHz", "who": "A", "use": "Experimental, very slow CW and digital. 1 W EIRP limit." },
+      { "b": "630 m", "r": "472–479 kHz", "who": "A", "use": "Experimental weak-signal digital. 5 W EIRP limit." },
+      { "b": "160 m", "r": "1.800–1.875 MHz", "who": "A", "use": "Night-time, regional to interstate. Big antennas.", "call": "FT8 1.840" },
+      { "b": "80 m", "r": "3.500–3.700 MHz (A also 3.776–3.800)", "who": "FSA", "use": "Evening and night nets, 0–800 km; longer at night in winter.", "call": "FT8 3.573 · WICEN 3.610" },
+      { "b": "40 m", "r": "7.000–7.300 MHz", "who": "FSA", "use": "Workhorse band. Day: state and interstate. Night: overseas. 7.100–7.300 is shared (secondary).", "call": "FT8 7.074 · emergency call 7.110 · SSB QRP 7.090" },
+      { "b": "30 m", "r": "10.100–10.150 MHz", "who": "A", "use": "CW and digital only in practice; secondary service.", "call": "FT8 10.136" },
+      { "b": "20 m", "r": "14.000–14.350 MHz", "who": "SA", "use": "Main long-distance (DX) band, mostly daytime – worldwide.", "call": "FT8 14.074 · emergency/WICEN 14.300" },
+      { "b": "17 m", "r": "18.068–18.168 MHz", "who": "A", "use": "Daytime DX when the sun is active. No contests.", "call": "FT8 18.100 · emergency 18.160" },
+      { "b": "15 m", "r": "21.000–21.450 MHz", "who": "FSA", "use": "Daytime DX, best near sunspot peaks.", "call": "FT8 21.074 · emergency/WICEN 21.360" },
+      { "b": "12 m", "r": "24.890–24.990 MHz", "who": "A", "use": "Daytime DX near sunspot peaks.", "call": "FT8 24.915 · emergency 24.950" },
+      { "b": "10 m", "r": "28.000–29.700 MHz", "who": "FSA", "use": "Dead or wide open depending on the sun. Has FM repeaters (−100 kHz).", "call": "FT8 28.074 · WICEN 28.450 · FM simplex 29.590–29.610" },
+      { "b": "6 m", "r": "50–54 MHz", "who": "SA", "use": "'Magic band' – mostly local, but summer sporadic-E gives 1000–2500 km openings. Repeaters −1 MHz.", "call": "SSB 50.110 / 50.150 · FM call 52.525 · WICEN 53.150" },
+      { "b": "2 m", "r": "144–148 MHz", "who": "FSA", "use": "Local FM and repeaters: handhelds 5–30 km, repeaters 50–150 km. SSB from hilltops much further.", "call": "FM call 146.500 · SSB 144.100 · APRS 145.175 · WICEN 145.200" },
+      { "b": "70 cm", "r": "430–450 MHz", "who": "FSA", "use": "Local FM, repeaters and digital voice (DMR, D-STAR, C4FM). Shared – amateurs are secondary.", "call": "FM call 439.000 · DV call 439.200 · SSB 432.100 · WICEN 438.950" },
+      { "b": "23 cm", "r": "1240–1300 MHz", "who": "SA", "use": "Line of sight, ATV, satellites. Secondary.", "call": "SSB 1296.100 · FM 1297.000" }
+    ],
+    "repeaters": [
+      "A repeater sits on a hilltop, hears you on its input and re-sends you on its output, so handhelds reach 50–150 km.",
+      "2 m: outputs 146.6125–147.0 MHz use −600 kHz; outputs 147.0125–147.3875 MHz use +600 kHz.",
+      "70 cm: new repeaters use −7 MHz (outputs 438.0–438.9375); older ones −5 MHz or −5.4 MHz. Check the local listing.",
+      "6 m: −1 MHz (outputs 53.550–54.000). 10 m FM: −100 kHz.",
+      "Many repeaters need a CTCSS access tone (e.g. 91.5 Hz). The WIA publishes the national repeater directory."
+    ],
+    "callsigns": "VK + state digit + 2 or 3 letters. 1 ACT, 2 NSW, 3 Vic, 4 Qld, 5 SA, 6 WA, 7 Tas, 8 NT, 9 external territories, 0 Antarctica. Old Foundation calls (VK2Fxxx) still valid; no new F-series since Feb 2024. VKnRxx = repeater or beacon.",
+    "getting": "Sit an exam with an ACMA-accredited assessor (radio clubs run them) → apply via ACMA Assist for a recognition certificate ($45.20) → apply for a callsign (next-available $30.15). No yearly licence fee since the class licence started 19 Feb 2024.",
+    "fees_src": "https://acma.gov.au/amateur-radio-related-fees"
+  },
+
+  "faq": [
+    { "q": "Do I need a licence for UHF CB?", "a": "No individual licence. The ACMA CB class licence covers everyone, as long as the radio is an approved model and not modified. Same for 27 MHz CB.", "src": "cb" },
+    { "q": "What channel should I use on the road?", "a": "Channel 40 is the road channel Australia-wide. On the Pacific Hwy/Motorway in NSW, trucks use 29. Caravans 18, 4WD groups and national parks 10. Signs at roadworks, parks and mine sites override these – they're custom, not law.", "src": "custom" },
+    { "q": "What are channels 5 and 35 for?", "a": "Emergency only. 5 is the emergency repeater output, 35 its input – set the radio to duplex on 5. You can also call for help on any channel if no one answers on 5.", "src": "cb" },
+    { "q": "Why can't I talk on channels 22 and 23?", "a": "They're data-only (telemetry and remote control) by law. Approved radios block voice on them.", "src": "cb" },
+    { "q": "What's duplex and when do I use it?", "a": "Duplex makes the radio transmit 750 kHz higher (30 channels up) than it listens, so you go through a repeater. Use it on channels 1–8 and 41–48 when a local repeater is on that channel. On every other channel leave duplex off.", "src": "cb" },
+    { "q": "How far will UHF CB reach?", "a": "Line of sight. Handheld to handheld 1–5 km; car with a proper roof antenna 5–20 km on flat ground; much further from hilltops or through a repeater (50+ km). Hills, buildings and thick bush cut it hard. Typical figures, not guaranteed.", "src": "typ" },
+    { "q": "Why can I hear them but they can't hear me?", "a": "Usually power or antenna: a 1 W handheld hears a 5 W car fine but can't get back. Check the antenna is fitted and the coax isn't damaged, get height, or use a repeater. Also check duplex is off if you're not meant to be on a repeater.", "src": "typ" },
+    { "q": "Which antenna gain should I pick?", "a": "Low gain (2–3 dBi) for hilly or bush country – wider vertical spread. High gain (6–9 dBi) for flat open country – longer reach but flatter pattern. Mount it high, clear of the roof racks.", "src": "typ" },
+    { "q": "What's the most power I can use?", "a": "UHF CB 5 W. 27 MHz CB 4 W AM/FM or 12 W PEP SSB. Amateur Foundation 10 W, Standard 100 W PEP SSB, Advanced 400 W PEP SSB.", "src": "cb" },
+    { "q": "Can I use a cheap Baofeng-type handheld on CB?", "a": "Not legally. CB radios must meet the ACMA standard; most import handhelds aren't approved for CB and can transmit off-band. They're fine on amateur bands with an amateur qualification.", "src": "cb" },
+    { "q": "How do I get an amateur (ham) licence?", "a": "Sit a Foundation exam with an ACMA-accredited assessor (radio clubs run them), get the ACMA recognition certificate, then apply for a callsign. Then you operate under the amateur class licence – no yearly fee.", "src": "amateur" },
+    { "q": "Why does AM radio come in further at night?", "a": "At night the lower atmosphere (D layer) that soaks up medium-wave signals disappears, so AM bounces off higher layers and travels hundreds of km. FM is line of sight, roughly 50–100 km from the transmitter.", "src": "typ" },
+    { "q": "What's DAB+?", "a": "Digital radio in the capitals and some regional centres, in the VHF band around 202–206 MHz. One transmitter carries many stations. Needs a DAB+ radio; doesn't work everywhere outside metro areas.", "src": "typ" },
+    { "q": "Can police or marine rescue hear UHF CB?", "a": "Not routinely – they monitor their own networks. Some volunteer groups and rural services monitor CB, but for life-threatening emergencies use 000 (112 on mobile), a satellite messenger or an EPIRB/PLB (406 MHz).", "src": "typ" }
+  ]
+}
