@@ -14,7 +14,9 @@
         <p class="unc-banner"><b>UNCONFIRMED</b> – not yet checked by an expert. Evidence: ${esc(CONF[k.confidence] || k.confidence)}.</p>
         ${k.life_safety ? `<p class="warn"><b>${esc(banner)}</b></p>` : ''}
         ${row('Use', esc(k.use))}
+        ${k.diagram ? `<p class="warn"><b>DEMO diagram</b> – drawn by hand, not yet checked against the photos or an expert. Do not rely on it.</p><div class="kdiag">${k.diagram.map((u, i) => `<figure><img src="${esc(u)}" alt="${esc(k.name)} diagram step ${i + 1}" loading="lazy"><figcaption>Step ${i + 1}</figcaption></figure>`).join('')}</div>` : ''}
         ${steps}
+        ${k.photos ? `<p class="unc-banner"><b>TEST PHOTOS</b> – from a third-party app, for build testing only. To be replaced.</p><div class="kdiag">${k.photos.map((u, i) => `<figure><img src="img/knots-test/${esc(u)}" alt="${esc(k.name)} photo ${i + 1}" loading="lazy"><figcaption>${i === 0 ? 'Finished' : 'Photo ' + i}</figcaption></figure>`).join('')}</div>` : ''}
         ${k.warnings.length ? `<ul class="notes">${k.warnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
         ${k.tail ? row('Tail', esc(k.tail)) : ''}
         ${k.verify ? row('To check', esc(k.verify)) : ''}
