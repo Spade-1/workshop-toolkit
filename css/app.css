@@ -241,3 +241,8 @@ h2.group:first-child { margin-top: 2px; }
 .fav.on { color: var(--accent); }
 #hs { margin: 2px 0 6px; }
 .list.wrap .item-sum { white-space: normal; text-align: right; max-width: 52%; } .list.wrap .item-head { gap: 8px; }
+.unc { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 700; background: rgba(236,106,94,.2); color: var(--bad); vertical-align: 1px; margin-left: 4px; }
+.unc-banner { background: rgba(236,106,94,.12); border: 1px solid rgba(236,106,94,.5); border-radius: 10px; padding: 8px 10px; font-size: 13px; margin: 0 0 10px; }
+.unc-banner b { color: var(--bad); }
+.steps { margin: 4px 0 8px; padding-left: 22px; } .steps li { margin: 0 0 5px; }
+.item-body ul.notes { margin: 4px 0 8px; padding-left: 20px; color: var(--muted); font-size: 13.5px; }

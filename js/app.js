@@ -4,7 +4,7 @@
   const GROUPS = [
     { name: 'Cooking', ids: ['cooking'] },
     { name: 'Threads & fasteners', ids: ['taps', 'drillcheck', 'fasteners'] },
-    { name: 'Workshop', ids: ['welding', 'metal'] },
+    { name: 'Workshop', ids: ['welding', 'metal', 'knots'] },
     { name: 'Calculators', ids: ['elec', 'trig', 'area', 'convert'] },
     { name: 'Automotive', ids: ['auto', 'autoelec', 'solar', 'tyres'] },
     { name: 'Radio & comms', ids: ['radio'] },
@@ -27,6 +27,7 @@
     solar: 'solar panel mppt sun hours yield caravan 12v',
     tyres: 'tyre tire size speedo load index speed rating fitment stud pattern pcd centre bore offset',
     radio: 'radio uhf cb channel 40 18 10 29 emergency 5 35 repeater duplex 27mhz hf fm am station frequency callsign abc triple j amateur ham callsign foundation band 2m 70cm 40m repeater allocation spectrum wifi gps marine airband dab faq',
+    knots: 'knot knots bowline hitch lashing rope climbing rescue prusik munter figure eight clove sheet bend whipping unconfirmed',
     reselec: 'house mains 230 tps twin earth cable rating breaker circuit conduit fill',
   };
 
