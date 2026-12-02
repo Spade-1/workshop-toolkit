@@ -1,0 +1,167 @@
+// Cooking: kitchen converter (by ingredient, volume, weight, oven temps) and recipe scaler.
+// Shared cooking data lives here (WT.cookData) and is also used by the Conversions > Cooking tab.
+(function () {
+  'use strict';
+  const { fmt, esc } = WT;
+  const lin = (k, d = 2) => ({ toBase: (v) => v * k, fromBase: (b) => b / k, d });
+
+  // grams per 1 / ½ / ⅓ / ¼ Australian metric cup (250 mL). Source: kitchentotable.com.au chart (AU cookery, rounded).
+  const ING = [['Water / milk', 250, 125, 85, 60], ['Flour, plain / self-raising', 150, 75, 50, 40], ['Sugar, white', 225, 110, 80, 60], ['Sugar, caster', 220, 115, 80, 60],
+    ['Sugar, brown (firmly packed)', 200, 100, 70, 55], ['Sugar, icing', 150, 80, 60, 45], ['Butter', 250, 125, 80, 60], ['Rice, uncooked', 200, 100, 70, 50],
+    ['Cheese, grated', 80, 40, 35, 25], ['Coconut, desiccated', 85, 45, 35, 20], ['Breadcrumbs, dry', 90, 45, 30, 25], ['Choc bits', 190, 95, 70, 55],
+    ['Sour cream', 235, 125, 85, 65], ['Yoghurt', 260, 130, 90, 70], ['Sultanas', 170, 90, 65, 45]];
+  // conventional °C, fan-forced °C (−20), °F (usual recipe rounding), gas mark (standard UK scale)
+  const OVEN = [[120, 100, 250, '½', 'Very slow'], [140, 120, 275, '1', 'Very slow'], [150, 130, 300, '2', 'Slow'], [170, 150, 325, '3', 'Moderately slow'], [180, 160, 350, '4', 'Moderate'],
+    [190, 170, 375, '5', 'Moderately hot'], [200, 180, 400, '6', 'Hot'], [220, 200, 425, '7', 'Hot'], [230, 210, 450, '8', 'Very hot'], [240, 220, 475, '9', 'Very hot']];
+  const COOK = [
+    { id: 'ml', label: 'Millilitres (mL)', ...lin(1, 4) }, { id: 'l', label: 'Litres (L)', ...lin(1000, 4) },
+    { id: 'tsp', label: 'Teaspoons (5 mL)', ...lin(5, 3) }, { id: 'tbsp', label: 'Tablespoons – Australian (20 mL)', ...lin(20, 3) },
+    { id: 'tbspus', label: 'Tablespoons – US / UK (15 mL)', ...lin(14.787, 3) }, { id: 'cup', label: 'Cups – Australian metric (250 mL)', ...lin(250, 3) },
+    { id: 'cupus', label: 'Cups – US (237 mL)', ...lin(236.588, 3) }, { id: 'flozus', label: 'Fluid ounces – US', ...lin(29.5735, 3) },
+    { id: 'flozuk', label: 'Fluid ounces – UK', ...lin(28.4131, 3) }, { id: 'pt', label: 'Pints – UK / AU (568 mL)', ...lin(568.261, 3) },
+  ];
+  const WEIGHT = [
+    { id: 'g', label: 'Grams (g)', ...lin(1, 2) }, { id: 'kg', label: 'Kilograms (kg)', ...lin(1000, 4) },
+    { id: 'oz', label: 'Ounces (oz)', ...lin(28.349523, 2) }, { id: 'lb', label: 'Pounds (lb)', ...lin(453.59237, 3) },
+  ];
+  // base = conventional °C. Fan-forced ovens run about 20 °C lower for the same recipe.
+  const OVENT = [
+    { id: 'c', label: '°C – conventional oven (recipe says)', toBase: (v) => v, fromBase: (b) => b, d: 0 },
+    { id: 'fan', label: '°C – fan-forced oven (set it to)', toBase: (v) => v + 20, fromBase: (b) => b - 20, d: 0 },
+    { id: 'f', label: '°F', toBase: (v) => (v - 32) / 1.8, fromBase: (b) => b * 1.8 + 32, d: 0 },
+  ];
+  WT.cookData = { ING, OVEN, COOK, lin };
+
+  // ---- quantities: parse "1 1/2", "1/2", "0.5"; show cup/spoon amounts as kitchen fractions
+  function parseQty(s) {
+    s = String(s).trim(); if (!s) return null;
+    let m = s.match(/^(\d+)[\s-]+(\d+)\/(\d+)$/); if (m) return +m[1] + m[2] / m[3];
+    m = s.match(/^(\d+)\/(\d+)$/); if (m) return m[1] / m[2];
+    const v = parseFloat(s); return isNaN(v) ? null : v;
+  }
+  const FR = [[0, ''], [1 / 8, '⅛'], [1 / 4, '¼'], [1 / 3, '⅓'], [3 / 8, '⅜'], [1 / 2, '½'], [5 / 8, '⅝'], [2 / 3, '⅔'], [3 / 4, '¾'], [7 / 8, '⅞'], [1, '']];
+  function kitchenFrac(v) {
+    if (v == null || isNaN(v)) return '–';
+    let w = Math.floor(v); const f = v - w;
+    const best = FR.reduce((a, b) => (Math.abs(b[0] - f) < Math.abs(a[0] - f) ? b : a));
+    if (best[0] === 1) w += 1;
+    const part = best[0] === 1 ? '' : best[1];
+    if (!w && !part) return v > 0 ? '<⅛' : '0';
+    return `${w || ''}${part}`;
+  }
+  const amt = (v) => (v >= 100 ? fmt(v, 0) : v >= 10 ? fmt(v, 1) : fmt(v, 2));
+
+  // ---- converter tab: by ingredient
+  function byIngredient($el) {
+    const st = WT.store.get('cook.ing', { i: 1, k: 'cup', v: '1' });
+    $el.innerHTML = `<form class="calc" onsubmit="return false">
+      <label>Ingredient<select id="ci">${ING.map((r, i) => `<option value="${i}">${esc(r[0])}</option>`).join('')}</select></label>
+      <label>Grams (g)<input data-k="g" inputmode="decimal"></label>
+      <label>Millilitres (mL)<input data-k="ml" inputmode="decimal"></label>
+      <label>Cups – Australian (250 mL)<input data-k="cup" inputmode="decimal"></label>
+      <label>Tablespoons – Australian (20 mL)<input data-k="tbsp" inputmode="decimal"></label>
+      <label>Teaspoons (5 mL)<input data-k="tsp" inputmode="decimal"></label></form>`;
+    const $i = $el.querySelector('#ci'), ins = [...$el.querySelectorAll('input')];
+    const ML = { ml: 1, cup: 250, tbsp: 20, tsp: 5 };
+    $i.value = st.i;
+    const gPerMl = () => ING[+$i.value][1] / 250;
+    const toMl = (k, v) => (k === 'g' ? v / gPerMl() : v * ML[k]);
+    const fromMl = (k, ml) => (k === 'g' ? ml * gPerMl() : ml / ML[k]);
+    const D = { g: 0, ml: 0, cup: 2, tbsp: 2, tsp: 1 };
+    function update(src) {
+      const v = parseQty(src.value), ml = v == null ? null : toMl(src.dataset.k, v);
+      WT.store.set('cook.ing', { i: +$i.value, k: src.dataset.k, v: src.value });
+      ins.forEach((x) => { if (x !== src) x.value = ml == null ? '' : fmt(fromMl(x.dataset.k, ml), D[x.dataset.k]); });
+    }
+    ins.forEach((x) => x.addEventListener('input', () => update(x)));
+    const last = ins.find((x) => x.dataset.k === st.k) || ins[2];
+    $i.addEventListener('change', () => update(last.value ? last : ins.find((x) => x.dataset.k === 'cup')));
+    last.value = st.v; update(last);
+    $el.insertAdjacentHTML('beforeend', '<p class="foot">Grams come from the grams-per-cup table below (rounded cookery figures; packing changes the weight). Type fractions like 1/2 or 1 1/2 if you like.</p>');
+  }
+
+  function converter($el) {
+    $el.innerHTML = `<h3 class="sub">By ingredient – cups, spoons ↔ grams</h3><div id="c-ing"></div>
+      <h3 class="sub">Volume</h3><div id="c-vol"></div>
+      <h3 class="sub">Weight</h3><div id="c-wt"></div>
+      <h3 class="sub">Oven temperature</h3><div id="c-tmp"></div>
+      <table class="tbl"><thead><tr><th>°C</th><th>Fan °C</th><th>°F</th><th>Gas</th><th></th></tr></thead><tbody>
+      ${OVEN.map((o) => `<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${o[2]}</td><td>${o[3]}</td><td><small>${o[4]}</small></td></tr>`).join('')}</tbody></table>
+      <h3 class="sub">Grams per cup <small>(Australian 250 mL cup)</small></h3>
+      <table class="tbl"><thead><tr><th>Ingredient</th><th>1</th><th>½</th><th>⅓</th><th>¼</th></tr></thead><tbody>
+      ${ING.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody></table>
+      <p class="foot">Australian recipes use a 20 mL tablespoon (4 tsp) and 250 mL cup; US and UK use 15 mL and about 237 mL. Teaspoon is 5 mL everywhere. Fan-forced ovens run about 20 °C lower. °F and gas marks are the usual recipe roundings (180 °C ≈ 350 °F, gas 4). Grams per cup: kitchentotable.com.au chart (rounded cookery figures).</p>`;
+    byIngredient($el.querySelector('#c-ing'));
+    WT.unitConverter($el.querySelector('#c-vol'), COOK, 'ckvol');
+    WT.unitConverter($el.querySelector('#c-wt'), WEIGHT, 'ckwt');
+    WT.unitConverter($el.querySelector('#c-tmp'), OVENT, 'cktmp');
+  }
+
+  // ---- recipe scaler
+  const SU = [['g', 'g'], ['kg', 'kg'], ['ml', 'mL'], ['l', 'L'], ['tsp', 'tsp'], ['tbsp', 'tbsp'], ['cup', 'cup'], ['oz', 'oz'], ['lb', 'lb'], ['ea', 'each']];
+  function showAmt(v, u) {
+    if (u === 'cup' || u === 'tsp' || u === 'tbsp') return `${kitchenFrac(v)} ${u === 'cup' ? (v > 1.0625 ? 'cups' : 'cup') : u}`;
+    if (u === 'ea') return fmt(v, 2);
+    return `${amt(v)} ${u === 'ml' ? 'mL' : u === 'l' ? 'L' : u}`;
+  }
+  function equiv(v, u) { // metric equivalent, where there is one
+    if (u === 'cup') return `${fmt(v * 250, 0)} mL`;
+    if (u === 'tbsp') return `${fmt(v * 20, 0)} mL`;
+    if (u === 'tsp') return `${fmt(v * 5, 1)} mL`;
+    if (u === 'oz') return `${fmt(v * 28.35, 0)} g`;
+    if (u === 'lb') return `${fmt(v * 453.6, 0)} g`;
+    if (u === 'g' && v >= 1000) return `${fmt(v / 1000, 2)} kg`;
+    if (u === 'kg' && v < 1) return `${fmt(v * 1000, 0)} g`;
+    if (u === 'ml' && v >= 1000) return `${fmt(v / 1000, 2)} L`;
+    if (u === 'l' && v < 1) return `${fmt(v * 1000, 0)} mL`;
+    return '';
+  }
+  function scaler($el) {
+    const st = WT.store.get('cook.scale', { from: '4', to: '6', rows: [{ n: 'Plain flour', q: '1 1/2', u: 'cup' }, { n: 'Butter', q: '125', u: 'g' }, { n: 'Eggs', q: '2', u: 'ea' }] });
+    $el.innerHTML = `<form class="calc" onsubmit="return false">
+      <div class="row2"><label>Recipe makes (serves)<input id="sf" inputmode="decimal"></label><label>I want (serves)<input id="st" inputmode="decimal"></label></div>
+      <h3 class="sub">Ingredients <small>(as written in the recipe)</small></h3><div id="srows"></div>
+      <button class="btn" id="sadd" type="button">+ Add ingredient</button></form><div id="sout" style="margin-top:14px"></div>`;
+    const $f = $el.querySelector('#sf'), $t = $el.querySelector('#st'), $r = $el.querySelector('#srows'), $o = $el.querySelector('#sout');
+    $f.value = st.from; $t.value = st.to;
+    const rowHtml = (r) => `<div class="row2 srow"><input class="sn" placeholder="Ingredient" value="${esc(r.n)}"><input class="sq" inputmode="decimal" placeholder="Qty" value="${esc(r.q)}">
+      <select class="su">${SU.map((u) => `<option value="${u[0]}"${u[0] === r.u ? ' selected' : ''}>${u[1]}</option>`).join('')}</select><button class="btn sx" type="button" aria-label="Remove ingredient">✕</button></div>`;
+    $r.innerHTML = st.rows.map(rowHtml).join('');
+    function read() {
+      return { from: $f.value, to: $t.value, rows: [...$r.querySelectorAll('.srow')].map((d) => ({ n: d.querySelector('.sn').value, q: d.querySelector('.sq').value, u: d.querySelector('.su').value })) };
+    }
+    function out() {
+      const s = read(); WT.store.set('cook.scale', s);
+      const a = parseQty(s.from), b = parseQty(s.to);
+      if (!a || !b || a <= 0 || b <= 0) { $o.innerHTML = '<p class="empty">Enter how many it serves now and how many you want.</p>'; return; }
+      const k = b / a, rows = s.rows.filter((r) => parseQty(r.q) != null);
+      $o.innerHTML = `<div class="out"><div class="kv hl"><span>Scale factor</span><b>× ${fmt(k, 3)}</b></div></div>
+        <table class="tbl wrapf"><thead><tr><th>Ingredient</th><th>Original</th><th>Scaled</th></tr></thead><tbody>
+        ${rows.map((r) => { const q = parseQty(r.q), v = q * k, e = equiv(v, r.u); return `<tr><td>${esc(r.n || '–')}</td><td>${esc(showAmt(q, r.u))}</td><td><b>${esc(showAmt(v, r.u))}</b>${e ? `<br><small>≈ ${esc(e)}</small>` : ''}</td></tr>`; }).join('')}</tbody></table>
+        <p class="foot">Quantities scale in a straight line. Baking time, tin size, salt, spices and raising agents often need judgement when you change the batch size a lot. Cups are Australian 250 mL, tablespoons 20 mL, teaspoons 5 mL. Cup and spoon amounts are rounded to the nearest ⅛.</p>`;
+    }
+    $el.addEventListener('input', out);
+    $el.addEventListener('change', out);
+    $el.querySelector('#sadd').addEventListener('click', () => { $r.insertAdjacentHTML('beforeend', rowHtml({ n: '', q: '', u: 'g' })); out(); $r.lastElementChild.querySelector('.sn').focus(); });
+    $r.addEventListener('click', (e) => { const x = e.target.closest('.sx'); if (!x) return; x.closest('.srow').remove(); out(); });
+    out();
+  }
+
+  const TABS = [{ key: 'conv', label: 'Converter' }, { key: 'scale', label: 'Recipe scaler' }];
+  async function cooking() {
+    WT.setHeader('Cooking', true);
+    let tab = WT.store.get('cook.tab', 'conv');
+    WT.$view.innerHTML = `${WT.chips(TABS, tab)}<div id="pane"></div>`;
+    const $p = WT.$view.querySelector('#pane');
+    function render() {
+      WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
+      if (tab === 'scale') scaler($p); else converter($p);
+    }
+    WT.$view.querySelector('.chips').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('cook.tab', tab); render();
+    });
+    render();
+  }
+
+  WT.section('cooking', { name: 'Cooking', desc: 'Cups, spoons, grams, oven temps, recipe scaler', group: 'Cooking' }, cooking);
+})();

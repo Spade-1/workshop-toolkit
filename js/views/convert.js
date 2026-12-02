@@ -33,14 +33,8 @@
   }
 
   // ---- kitchen reference
-  // grams per 1 / ½ / ⅓ / ¼ Australian metric cup (250 mL). Source: kitchentotable.com.au chart (AU cookery, rounded).
-  const ING = [['Water / milk', 250, 125, 85, 60], ['Flour, plain / self-raising', 150, 75, 50, 40], ['Sugar, white', 225, 110, 80, 60], ['Sugar, caster', 220, 115, 80, 60],
-    ['Sugar, brown (firmly packed)', 200, 100, 70, 55], ['Sugar, icing', 150, 80, 60, 45], ['Butter', 250, 125, 80, 60], ['Rice, uncooked', 200, 100, 70, 50],
-    ['Cheese, grated', 80, 40, 35, 25], ['Coconut, desiccated', 85, 45, 35, 20], ['Breadcrumbs, dry', 90, 45, 30, 25], ['Choc bits', 190, 95, 70, 55],
-    ['Sour cream', 235, 125, 85, 65], ['Yoghurt', 260, 130, 90, 70], ['Sultanas', 170, 90, 65, 45]];
-  // conventional °C, fan-forced °C (−20), °F (usual recipe rounding), gas mark (standard UK scale)
-  const OVEN = [[120, 100, 250, '½', 'Very slow'], [140, 120, 275, '1', 'Very slow'], [150, 130, 300, '2', 'Slow'], [170, 150, 325, '3', 'Moderately slow'], [180, 160, 350, '4', 'Moderate'],
-    [190, 170, 375, '5', 'Moderately hot'], [200, 180, 400, '6', 'Hot'], [220, 200, 425, '7', 'Hot'], [230, 210, 450, '8', 'Very hot'], [240, 220, 475, '9', 'Very hot']];
+  // Shared cooking data (grams per cup, oven temps, kitchen volume units) lives in cooking.js.
+  const { ING, OVEN, COOK } = WT.cookData;
   function kitchen($el) {
     const st = WT.store.get('conv.kit', { ing: 1, cups: '1', g: '' });
     $el.insertAdjacentHTML('beforeend', `
@@ -116,13 +110,6 @@
     { id: 'g', label: 'Grams (g)', ...lin(0.001, 4) }, { id: 'kg', label: 'Kilograms (kg)', ...lin(1, 4) },
     { id: 't', label: 'Tonnes (t)', ...lin(1000, 5) }, { id: 'oz', label: 'Ounces (oz)', ...lin(0.028349523, 4) },
     { id: 'lb', label: 'Pounds (lb)', ...lin(0.45359237, 4) }, { id: 'st', label: 'Stone (st)', ...lin(6.35029318, 4) },
-  ];
-  const COOK = [
-    { id: 'ml', label: 'Millilitres (mL)', ...lin(1, 4) }, { id: 'l', label: 'Litres (L)', ...lin(1000, 4) },
-    { id: 'tsp', label: 'Teaspoons (5 mL)', ...lin(5, 3) }, { id: 'tbsp', label: 'Tablespoons – Australian (20 mL)', ...lin(20, 3) },
-    { id: 'tbspus', label: 'Tablespoons – US / UK (15 mL)', ...lin(14.787, 3) }, { id: 'cup', label: 'Cups – Australian metric (250 mL)', ...lin(250, 3) },
-    { id: 'cupus', label: 'Cups – US (237 mL)', ...lin(236.588, 3) }, { id: 'flozus', label: 'Fluid ounces – US', ...lin(29.5735, 3) },
-    { id: 'flozuk', label: 'Fluid ounces – UK', ...lin(28.4131, 3) }, { id: 'pt', label: 'Pints – UK / AU (568 mL)', ...lin(568.261, 3) },
   ];
   const TEMP = [
     { id: 'c', label: '°C', toBase: (v) => v, fromBase: (b) => b, d: 1 },
@@ -212,6 +199,6 @@
     await render();
   }
 
-  WT.section('convert', { name: 'Conversions', desc: 'Drill chart, length, area, weight, cooking', group: 'Conversions' }, convert);
-  WT.toFraction = toFraction; WT.parseInches = parseInches;
+  WT.section('convert', { name: 'Conversions', desc: 'Drill chart, length, area, weight, torque, pressure', group: 'Calculators' }, convert);
+  WT.toFraction = toFraction; WT.parseInches = parseInches; WT.unitConverter = unitConverter; WT.lin = lin;
 })();
