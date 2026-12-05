@@ -1,4 +1,4 @@
-// Cooking: kitchen converter (by ingredient, volume, weight, oven temps) and recipe scaler.
+// Cooking: kitchen converter (by ingredient, volume, weight, oven temps) recipe scaler and pizza dough.
 // Shared cooking data lives here (WT.cookData) and is also used by the Conversions > Cooking tab.
 (function () {
   'use strict';
@@ -147,7 +147,44 @@
     out();
   }
 
-  const TABS = [{ key: 'conv', label: 'Converter' }, { key: 'scale', label: 'Recipe scaler' }];
+  // ---- pizza dough (recipe as supplied to Aaron; baker's % are fixed, weights scale with size, count and thickness)
+  const PZ_BASE = 1509.797685 * (480 / 425), PZ_BALL = 2550 / 1509.797685;
+  const PZ_THICK = [{ key: '1.8', label: 'Thin' }, { key: '2.11', label: 'Regular' }, { key: '2.75', label: 'Thick' }];
+  const PZ_ING = [['Bread flour', '12–14 % protein', 1], ['Water', 'Cold, under 15.6 °C', 0.62], ['Yeast', 'Active dry', 0.004], ['Salt', '', 0.025], ['Sugar', '', 0.02], ['Olive oil', '', 0.033]];
+  const PZ_STEPS = ['Cool water to under 15.6 °C', 'Mix water + active dry yeast', 'Add flour + olive oil, mix 2 min', 'Add sugar and salt on low', 'Mix 10 more minutes', 'Cover, rest 1–3 hours', 'Shape into balls, seal seam', 'Cold ferment in the fridge (3 °C) 2–4 days, 3 ideal', 'Bring to room temperature before using'];
+  function pizza($el) {
+    const st = WT.store.get('cook.pizza', { cm: 40, n: 6, t: '2.11' });
+    $el.innerHTML = `<form class="calc" onsubmit="return false">
+      <label><span>Pizza diameter: <b id="pcmv"></b></span><input id="pcm" type="range" min="25" max="51" step="1"></label>
+      <label><span>Number of pizzas: <b id="pnv"></b></span><input id="pn" type="range" min="1" max="10" step="1"></label></form>
+      <h3 class="sub">Crust thickness</h3><div id="pt"></div><div id="pout" style="margin-top:14px"></div>`;
+    const $c = $el.querySelector('#pcm'), $n = $el.querySelector('#pn'), $t = $el.querySelector('#pt'), $o = $el.querySelector('#pout');
+    $c.value = st.cm; $n.value = st.n;
+    let t = st.t, text = '';
+    function out() {
+      const cm = +$c.value, n = +$n.value, size = `${cm} cm (${fmt(cm / 2.54, 1)} in)`;
+      const flour = PZ_BASE * Math.pow(cm / 2.54 / 16, 2) * (n / 6) * (+t / 2.11), ball = Math.round(flour * PZ_BALL / n);
+      const rows = PZ_ING.map(([name, note, k]) => ({ name, note, a: `${name === 'Yeast' ? (flour * k).toFixed(1) : Math.round(flour * k)} g`, pc: `${fmt(k * 100, 1)} %` }));
+      const thick = PZ_THICK.find((x) => x.key === t).label;
+      WT.store.set('cook.pizza', { cm, n, t });
+      $el.querySelector('#pcmv').textContent = size; $el.querySelector('#pnv').textContent = n;
+      $t.innerHTML = WT.chips(PZ_THICK, t);
+      $o.innerHTML = `<div class="out">${WT.row('Dough ball', `${ball} g × ${n}`, 'hl')}${WT.row('Cold ferment', '2–4 days (3 ideal)')}</div>
+        <table class="tbl wrapf"><thead><tr><th>Ingredient</th><th>Amount</th><th>Baker's %</th></tr></thead><tbody>
+        ${rows.map((r) => `<tr><td>${r.name}${r.note ? `<br><small>${r.note}</small>` : ''}</td><td><b>${r.a}</b></td><td>${r.pc}</td></tr>`).join('')}</tbody></table>
+        <h3 class="sub">Method</h3><table class="tbl wrapl"><thead><tr><th>Step</th><th>Do this</th></tr></thead><tbody>
+        ${PZ_STEPS.map((x, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${x}</td></tr>`).join('')}</tbody></table>
+        <button class="btn" id="pcopy" type="button">Copy recipe</button>`;
+      text = `PIZZA DOUGH\n${n} × ${size}, ${thick.toLowerCase()}. Dough balls ${ball} g\n\n${rows.map((r) => `${r.name}: ${r.a} (${r.pc})`).join('\n')}\n\n${PZ_STEPS.map((x, i) => `${i + 1}. ${x}`).join('\n')}`;
+    }
+    // listeners sit on this tab's own elements so they go away when the tab changes
+    $c.addEventListener('input', out); $n.addEventListener('input', out);
+    $t.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; t = b.dataset.k; out(); });
+    $o.addEventListener('click', async (e) => { const b = e.target.closest('#pcopy'); if (!b) return; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Copy unavailable'; } });
+    out();
+  }
+
+  const TABS = [{ key: 'conv', label: 'Converter' }, { key: 'scale', label: 'Recipe scaler' }, { key: 'pizza', label: 'Pizza dough' }];
   async function cooking() {
     WT.setHeader('Cooking', true);
     let tab = WT.store.get('cook.tab', 'conv');
@@ -155,7 +192,8 @@
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      if (tab === 'scale') scaler($p); else converter($p);
+      const $c = document.createElement('div'); $p.replaceChildren($c);
+      if (tab === 'scale') scaler($c); else if (tab === 'pizza') pizza($c); else converter($c);
     }
     WT.$view.querySelector('.chips').addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('cook.tab', tab); render();
@@ -163,5 +201,5 @@
     render();
   }
 
-  WT.section('cooking', { name: 'Cooking', desc: 'Cups, spoons, grams, oven temps, recipe scaler', group: 'Cooking' }, cooking);
+  WT.section('cooking', { name: 'Cooking', desc: 'Cups, spoons, grams, oven temps, recipe scaler, pizza dough', group: 'Cooking' }, cooking);
 })();
