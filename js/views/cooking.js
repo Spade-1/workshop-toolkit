@@ -199,22 +199,52 @@
       <p class="foot">Baker's % is each weight against the total flour of 1000 g (poolish plus dough), taking 1 mL of water as 1 g. Water 70 % overall. Total about 1745 g.</p>`;
   }
 
-  const TABS = [{ key: 'conv', label: 'Converter' }, { key: 'scale', label: 'Recipe scaler' }, { key: 'pizza', label: 'Pizza calculator' }, { key: 'poolish', label: 'Poolish pizza' }];
+  // ---- Uncle P beef (slow-cooked brisket; cleaned-up wording)
+  const BEEF = {
+    sum: 'Slow-cooked brisket. Oven 90–100 °C, 12–18 h.',
+    ing: [['Beef brisket', '1.5–2 kg (Woolworths or Coles)'], ['Carrots', '3'], ['Celery', '3 sticks'], ['Garlic', '3 cloves'], ['Brown onion', '½'],
+      ['Olive oil', '1–1.5 tbsp for the pot, plus a light coating on the beef'], ['Cracked pepper and salt', 'to coat the beef'], ['Water', '200 mL'], ['Casserole dish with a lid', '']],
+    steps: ['Preheat the oven to 90–100 °C.', 'Rub the beef all over with olive oil, then coat with cracked pepper and salt.', 'Grate or dice the vegetables. Keep the garlic and onion separate from the carrot and celery.',
+      'Heat 1–1.5 tbsp olive oil in the casserole on the hotplate.', 'Add the garlic and onion. Cook 2–4 min until the onion is translucent.', 'Add the carrot and celery and mix through. Take the dish off the heat.',
+      'Add the beef and 200 mL water.', 'Put the lid on and place the dish in the oven.', 'Cook for at least 10 h.', 'If the lid seal is loose, check at about 6 h and top up the water if it has evaporated.',
+      'After 12–18 h the beef should fall apart under a knife and fork.', 'Serve with the liquid and vegetables as a jus.'],
+  };
+  function beef($el) {
+    $el.innerHTML = `<h3 class="sub">Uncle P beef</h3><p>${BEEF.sum}</p>
+      <table class="tbl wrapf"><thead><tr><th>Ingredient</th><th>Amount</th></tr></thead><tbody>${BEEF.ing.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
+      <h3 class="sub">Method</h3><table class="tbl wrapl"><thead><tr><th>Step</th><th>Do this</th></tr></thead><tbody>${BEEF.steps.map((t, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${t}</td></tr>`).join('')}</tbody></table>`;
+  }
+
+  // Cooking > Recipes (first) and Cooking > Calculators
+  const TOP = [{ key: 'rec', label: 'Recipes' }, { key: 'calc', label: 'Calculators' }];
+  const REC = [{ key: 'poolish', label: 'Poolish pizza' }, { key: 'beef', label: 'Uncle P beef' }];
+  const CALC = [{ key: 'conv', label: 'Converter' }, { key: 'scale', label: 'Recipe scaler' }, { key: 'pizza', label: 'Pizza calculator' }];
+  const pick = (list, k) => (list.some((t) => t.key === k) ? k : list[0].key);
   async function cooking() {
     WT.setHeader('Cooking', true);
-    let tab = WT.store.get('cook.tab', 'conv');
-    WT.$view.innerHTML = `${WT.chips(TABS, tab)}<div id="pane"></div>`;
-    const $p = WT.$view.querySelector('#pane');
+    let top = pick(TOP, WT.store.get('cook.top', 'rec'));
+    let rec = pick(REC, WT.store.get('cook.rec', 'poolish'));
+    let calc = pick(CALC, WT.store.get('cook.calc', 'conv'));
+    WT.$view.innerHTML = `${WT.chips(TOP, top)}<div id="sub"></div><div id="pane"></div>`;
+    const $s = WT.$view.querySelector('#sub'), $p = WT.$view.querySelector('#pane');
     function render() {
-      WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
+      WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === top));
+      const list = top === 'rec' ? REC : CALC, cur = top === 'rec' ? rec : calc;
+      $s.innerHTML = WT.chips(list, cur).replace('class="chips"', 'class="chips small"');
       const $c = document.createElement('div'); $p.replaceChildren($c);
-      if (tab === 'scale') scaler($c); else if (tab === 'pizza') pizza($c); else if (tab === 'poolish') poolish($c); else converter($c);
+      if (top === 'rec') { if (rec === 'beef') beef($c); else poolish($c); }
+      else if (calc === 'scale') scaler($c); else if (calc === 'pizza') pizza($c); else converter($c);
     }
-    WT.$view.querySelector('.chips').addEventListener('click', (e) => {
-      const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('cook.tab', tab); render();
+    WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return; top = b.dataset.k; WT.store.set('cook.top', top); render();
+    });
+    $s.addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      if (top === 'rec') { rec = b.dataset.k; WT.store.set('cook.rec', rec); } else { calc = b.dataset.k; WT.store.set('cook.calc', calc); }
+      render();
     });
     render();
   }
 
-  WT.section('cooking', { name: 'Cooking', desc: 'Cups, spoons, grams, oven temps, recipe scaler, pizza dough', group: 'Cooking' }, cooking);
+  WT.section('cooking', { name: 'Cooking', desc: 'Recipes, cups, spoons, grams, oven temps, recipe scaler, pizza dough', group: 'Cooking' }, cooking);
 })();
