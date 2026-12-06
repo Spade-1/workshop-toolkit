@@ -184,16 +184,16 @@
     out();
   }
 
-  // ---- poolish pizza dough (family recipe sheet, full 2-page version; cleaned wording; baker's % on 1000 g total flour)
+  // ---- poolish pizza dough: MASTER = family recipe sheet PDF (2 pages), wording kept close to it; baker's % on 1000 g total flour
   const PL = [
     { h: 'Day 1 – Poolish <small>(first ferment)</small>', ing: [['300 mL water, room temperature (21–23 °C)', '30 %'], ['5 g honey', '0.5 %'], ['5 g dry yeast', '0.5 %'], ['300 g “00” flour', '30 %']],
-      steps: ['In a large plastic bowl, stir the water, honey and yeast until dissolved.', 'Add the flour and mix with the spoon for about 5 min.', 'Cover with the lid and leave 1 h at room temperature so the yeast activates.', 'Put in the fridge for 16–24 h.'] },
+      steps: ['Mix the water with the honey and yeast until all melted together, in a large plastic bowl with a spoon.', 'Then mix in all the flour for about 5 minutes with the spoon.', 'Cover with the lid and leave for 1 hour at room temperature to activate the yeast, then put it in the fridge for 16 to 24 hours.'] },
     { h: 'Day 2 – Pizza dough <small>(second ferment)</small>', ing: [['400 mL water, room temperature', '40 %'], ['700 g “00” flour', '70 %'], ['25 g fine sea salt', '2.5 %'], ['10 g olive oil', '1 %']],
-      steps: ['Take the poolish out of the fridge and rest it about 1 h, until it reaches room temperature.', 'Stir the poolish, then put it in the dough mixer.', 'Add the 400 mL water and mix.', 'Add the 10 g olive oil and mix.', 'Add the 25 g salt and mix.',
-        'Add the 700 g flour bit by bit, mixing on speed 1. Do not let the dough go above 26 °C.', 'Once mixed, increase to speed 2, then speed 3.', 'Tip the dough onto the bench and work it by hand. If it is sticky, oil your hands.',
-        'When smooth, shape into a ball. Cover and leave 20 min on the bench.', 'Uncover. With oiled hands, reshape the ball until smooth.', 'Put it in a larger plastic container with a little olive oil and cover with the lid.', 'Fridge for 16–24 h.'] },
-    { h: 'Day 3 – Dough balls', ing: [],
-      steps: ['Rest the dough about 1–2 h until it reaches room temperature.', 'Turn it out onto a bench with a small amount of flour.', 'Divide into 280 g balls.', 'Re-close (reshape) each ball and place in the dough box.', 'Rest the balls 2–4 h before stretching.'] },
+      steps: ['Remove the poolish from the fridge and let it rest for approximately 1 hour, until room temperature.', 'Mix the poolish prior to mixing the other ingredients.', 'Place the mix into the dough mixer.', 'Add the 400 mL of room temperature water and mix.', 'Add the 10 g olive oil and mix.', 'Add the 25 g of sea salt and mix.',
+        'Add the 700 g of “00” flour bit by bit and mix.', 'Mix in the mixer on speed 1. Do not let the dough go past 26 °C.', 'Once mixed, increase to speed 2, then 3.', 'Place the dough on the counter and mix. If sticky, add olive oil to your hands.',
+        'Once smooth, make it into a dough ball.', 'Cover the dough ball for 20 minutes on the counter top.', 'Uncover, put some olive oil in your hands and make the dough ball smooth.', 'Place in a larger plastic container with olive oil and cover with the lid.', 'Place the container in the fridge for 16 to 24 hours.'] },
+    { h: 'Day 3 – Making dough balls', ing: [],
+      steps: ['Let rest for approximately 1–2 hours to room temperature.', 'Remove the dough from the bowl onto the counter top with a small amount of flour.', 'Divide the dough into small dough balls of 280 grams each.', 'Reclose the dough balls prior to placing them into the dough box.', 'Rest the dough balls for 2–4 hours before use.'] },
   ];
   function poolish($el) {
     $el.innerHTML = `<h3 class="sub">Pizza dough with poolish, double fermented</h3>
