@@ -49,6 +49,16 @@
     if (tile) WT.tiles.push({ id, ...tile });
   };
 
+
+  /** Copy text to the clipboard; resolves true/false. Works offline (clipboard API, textarea fallback). */
+  WT.copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fall through */ }
+    try {
+      const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok;
+    } catch (e) { return false; }
+  };
+
   /** Simple tab bar: tabs=[{key,label}], returns html. */
   WT.chips = (tabs, active) => `<div class="chips" role="tablist">${tabs.map((t) =>
     `<button class="chip" role="tab" data-k="${t.key}" aria-selected="${t.key === active}">${t.label}</button>`).join('')}</div>`;

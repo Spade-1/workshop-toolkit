@@ -286,3 +286,21 @@ h2.group:first-child { margin-top: 2px; }
 .net-run .cord { stroke: #2f7de1; stroke-width: 5; stroke-linecap: round; fill: none; }
 .net-run .wall { stroke: var(--accent); stroke-width: 5; fill: none; }
 .net-run .brc { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+/* Linux cheat sheet */
+.lx-sum { max-width: 48%; white-space: normal; text-align: right; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+.item-head:has(.lx-sum) { gap: 8px; }
+.lx-say { margin: 4px 0 8px; }
+.cmdbox { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 0 0 10px; }
+.cmdbox.keys { flex-wrap: wrap; gap: 6px; }
+.cmd { flex: 1; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; color: var(--accent); overflow-wrap: anywhere; }
+.copy { background: var(--accent); color: #1a1a1a; border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 650; font-size: 13px; min-width: 64px; min-height: 40px; }
+kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 3px 8px; color: var(--accent); }
+.then { color: var(--muted); font-size: 12px; } .plus { color: var(--muted); margin: 0 3px; }
+.tbl.parts th { position: static; }
+.tbl.parts td:first-child, .tbl.parts td:last-child { white-space: normal; }
+.tbl.parts td:first-child { min-width: 4.5em; overflow-wrap: anywhere; } .tbl.parts td:nth-child(2) { color: var(--muted); font-size: 12.5px; }
+.tbl.parts code { color: var(--accent); }
+.lx-notes { margin: 8px 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+.lx-src { color: var(--muted); font-size: 12px; margin: 8px 0 0; } .lx-src a { color: var(--accent); overflow-wrap: anywhere; }
+.lx-menu { margin: 0 0 8px; }
+.item-head:disabled { opacity: .5; }

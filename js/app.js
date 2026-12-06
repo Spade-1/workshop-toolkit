@@ -4,7 +4,7 @@
   const GROUPS = [
     { name: 'Cooking', ids: ['cooking'] },
     { name: 'Threads & fasteners', ids: ['taps', 'drillcheck', 'fasteners'] },
-    { name: 'Workshop', ids: ['welding', 'metal', 'knots'] },
+    { name: 'Workshop', ids: ['welding', 'metal', 'knots', 'linux'] },
     { name: 'Calculators', ids: ['elec', 'trig', 'area', 'convert'] },
     { name: 'Automotive', ids: ['auto', 'autoelec', 'solar', 'tyres'] },
     { name: 'Radio & networking', ids: ['radio', 'network'] },
@@ -27,6 +27,7 @@
     solar: 'solar panel mppt sun hours yield caravan 12v',
     tyres: 'tyre tire size speedo load index speed rating fitment stud pattern pcd centre bore offset',
     radio: 'radio uhf cb channel 40 18 10 29 emergency 5 35 repeater duplex 27mhz hf fm am station frequency callsign abc triple j amateur ham callsign foundation band 2m 70cm 40m repeater allocation spectrum wifi gps marine airband dab faq',
+    linux: 'linux terminal command line bash shell cd ls pwd rm kill vim nano less man ssh ctrl stuck frozen exit quit stop back up folder directory sudo pid',
     knots: 'knot knots bowline hitch lashing rope climbing rescue prusik munter figure eight clove sheet bend whipping unconfirmed',
     network: 'network networking ethernet rj45 cat5e cat6 cat6a cat8 cable lan t568a t568b pinout crossover straight through patch lead poe krone 110 punch down keystone jack wall socket run length internet nbn gaming',
     reselec: 'house mains 230 tps twin earth cable rating breaker circuit conduit fill',

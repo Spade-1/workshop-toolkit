@@ -1,0 +1,1269 @@
+{
+ "_meta": {
+  "schema": 1,
+  "title": "Linux",
+  "checked": "2026-12-07",
+  "note": "Linux beginner cheat sheet, Phase 1 demo page. Every entry: task, command/keys, parts, contexts, caution, source, confidence.",
+  "confidence": {
+   "high": "confirmed in the program's own manual or primary documentation",
+   "medium": "secondary sources only, or sources that stop short of the exact claim",
+   "low": "unverified"
+  },
+  "contexts": {
+   "all": "applies everywhere",
+   "server": "home server / NUC",
+   "embedded": "embedded boards (Radxa / Armbian)",
+   "desktop": "desktop / WSL",
+   "security": "security tools"
+  },
+  "roles": {
+   "command": "the program you run",
+   "flag": "an option, starts with -",
+   "argument": "what you point it at, or a value you fill in",
+   "key": "a keyboard key",
+   "typed": "characters you type"
+  },
+  "groups": [
+   {
+    "id": "lost",
+    "title": "Lost in the folders",
+    "guide": "moving"
+   },
+   {
+    "id": "stop",
+    "title": "Stop what's running",
+    "guide": "stuck"
+   },
+   {
+    "id": "leave",
+    "title": "Get out of a program",
+    "guide": "stuck"
+   },
+   {
+    "id": "frozen",
+    "title": "Screen frozen or connection dead",
+    "guide": "stuck"
+   },
+   {
+    "id": "deleted",
+    "title": "Deleted the wrong thing",
+    "guide": "stuck"
+   }
+  ],
+  "guides": [
+   {
+    "id": "moving",
+    "title": "Moving around",
+    "desc": "Where am I, up, back, home",
+    "ready": true
+   },
+   {
+    "id": "stuck",
+    "title": "Stuck / stop",
+    "desc": "Stop a program, leave vim, frozen screen",
+    "ready": true
+   },
+   {
+    "id": "files",
+    "title": "Files",
+    "desc": "Find, copy, move, read, edit",
+    "ready": false
+   },
+   {
+    "id": "delete",
+    "title": "Before you delete",
+    "desc": "What rm really does",
+    "ready": false
+   },
+   {
+    "id": "perms",
+    "title": "Permissions and sudo",
+    "desc": "Permission denied, and what to do",
+    "ready": false
+   },
+   {
+    "id": "install",
+    "title": "Install and update",
+    "desc": "apt and friends",
+    "ready": false
+   },
+   {
+    "id": "errors",
+    "title": "Read the error",
+    "desc": "Error messages, man, --help",
+    "ready": false
+   },
+   {
+    "id": "procnet",
+    "title": "Processes and network",
+    "desc": "What's running, SSH, finding an IP",
+    "ready": false
+   },
+   {
+    "id": "device",
+    "title": "Your device",
+    "desc": "NUC, Armbian board, WSL",
+    "ready": false
+   },
+   {
+    "id": "security",
+    "title": "Security tools",
+    "desc": "Second deployment",
+    "ready": false
+   }
+  ]
+ },
+ "entries": [
+  {
+   "id": "nav-where",
+   "group": "lost",
+   "task": "Where am I?",
+   "type": "command",
+   "command": "pwd",
+   "keys": null,
+   "short": null,
+   "say": "Prints the full address of the folder you're in, from the top of the tree down.",
+   "parts": [
+    {
+     "token": "pwd",
+     "role": "command",
+     "meaning": "Print Working Directory. Linux says 'directory' where Windows says 'folder'."
+    }
+   ],
+   "notes": [
+    "Your prompt often shows just the last folder name. This shows the whole path, for example /home/yourname/projects."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Shell Builtin Commands",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html"
+    },
+    {
+     "name": "Ubuntu bash source – builtins/cd.def",
+     "url": "https://bazaar.launchpad.net/~ubuntu-branches/ubuntu/trusty/bash/trusty-security/revision/67/builtins/cd.def"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "nav-look",
+   "group": "lost",
+   "task": "What's in this folder?",
+   "type": "command",
+   "command": "ls",
+   "keys": null,
+   "short": null,
+   "say": "Lists the files and folders in the folder you're in.",
+   "parts": [
+    {
+     "token": "ls",
+     "role": "command",
+     "meaning": "LiSt. Shows what is in a folder."
+    }
+   ],
+   "notes": [
+    "Put a folder path after it to look in that folder instead. With nothing after it, ls looks at the folder you're in."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU coreutils – ls",
+     "url": "https://www.gnu.org/software/coreutils/ls"
+    },
+    {
+     "name": "ls(1) – man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/ls.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "nav-up",
+   "group": "lost",
+   "task": "Go up one folder (back out of this one)",
+   "type": "command",
+   "command": "cd ..",
+   "keys": null,
+   "short": null,
+   "say": "Moves you one step up the tree, into the folder this one sits inside.",
+   "parts": [
+    {
+     "token": "cd",
+     "role": "command",
+     "meaning": "Change Directory. Moves you into another folder."
+    },
+    {
+     "token": "..",
+     "role": "argument",
+     "meaning": "Two dots mean 'the folder above this one' (the parent)."
+    }
+   ],
+   "notes": [
+    "Linux has no Back button. cd .. takes you up a level; cd - (below) takes you back to the last folder you were in.",
+    "There is a space between cd and the two dots."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Shell Builtin Commands",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html"
+    },
+    {
+     "name": "Linux man-pages – path_resolution(7)",
+     "url": "https://man.archlinux.org/man/path_resolution.7.en"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "nav-back",
+   "group": "lost",
+   "task": "Go back to the folder I was just in",
+   "type": "command",
+   "command": "cd -",
+   "keys": null,
+   "short": null,
+   "say": "Jumps back to the previous folder, like a Back button. It prints the folder it took you to.",
+   "parts": [
+    {
+     "token": "cd",
+     "role": "command",
+     "meaning": "Change Directory."
+    },
+    {
+     "token": "-",
+     "role": "argument",
+     "meaning": "A lone dash means 'the folder I was in before this one'."
+    }
+   ],
+   "notes": [
+    "Run it again to flip back and forth between two folders."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Shell Builtin Commands",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html"
+    },
+    {
+     "name": "bash built-in commands man page (cd, OLDPWD)",
+     "url": "https://www.unix.com/man-page/centos/1/cd/"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "nav-home",
+   "group": "lost",
+   "task": "Go to my home folder",
+   "type": "command",
+   "command": "cd",
+   "keys": null,
+   "short": "cd  (or  cd ~)",
+   "say": "With nothing after it, cd takes you to your home folder.",
+   "parts": [
+    {
+     "token": "cd",
+     "role": "command",
+     "meaning": "Change Directory. With no folder given, it goes to your home folder."
+    }
+   ],
+   "notes": [
+    "cd ~ does the same thing. The ~ (tilde) is shorthand for your home folder, so cd ~/Downloads would go to the Downloads folder inside it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "bash-builtins(7) – Debian manpages",
+     "url": "https://dyn.manpages.debian.org/buster/bash/bash-builtins.7.en.html"
+    },
+    {
+     "name": "GNU Bash manual – Tilde Expansion",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Tilde-Expansion.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "nav-top",
+   "group": "lost",
+   "task": "Go to the very top of the folder tree",
+   "type": "command",
+   "command": "cd /",
+   "keys": null,
+   "short": null,
+   "say": "Takes you to the root folder, the top that every other folder sits under.",
+   "parts": [
+    {
+     "token": "cd",
+     "role": "command",
+     "meaning": "Change Directory."
+    },
+    {
+     "token": "/",
+     "role": "argument",
+     "meaning": "A single slash is the root: the top of the whole tree. A path that starts with / always begins there."
+    }
+   ],
+   "notes": [],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Shell Builtin Commands",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html"
+    },
+    {
+     "name": "path_resolution(7) – Debian manpages",
+     "url": "https://manpages.debian.org/trixie/manpages/path_resolution.7.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "stop-ctrlc",
+   "group": "stop",
+   "task": "Stop a program that's running",
+   "type": "keys",
+   "command": "Ctrl+C",
+   "keys": [
+    [
+     "Ctrl",
+     "C"
+    ]
+   ],
+   "short": null,
+   "say": "Sends an interrupt to the program running in front. It stops and you get your prompt back.",
+   "parts": [
+    {
+     "token": "Ctrl",
+     "role": "key",
+     "meaning": "Hold this down..."
+    },
+    {
+     "token": "C",
+     "role": "key",
+     "meaning": "...and tap this once. This is 'stop', not 'copy'."
+    }
+   ],
+   "notes": [
+    "This is the standard setting on Linux. It can be changed with the stty command, so a very unusual setup might differ.",
+    "If it won't stop, pause it with Ctrl+Z and then kill it (both below)."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "stty(1) – man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/stty.1.html"
+    },
+    {
+     "name": "GNU coreutils manual – stty special characters",
+     "url": "https://www.gnu.org/software/coreutils/manual/html_node/Characters.html"
+    },
+    {
+     "name": "Linux kernel – default control characters (INIT_C_CC)",
+     "url": "https://tomoyo.sourceforge.net/cgi-bin/lxr/source/include/linux/termios_internal.h"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "stop-pause",
+   "group": "stop",
+   "task": "Pause a program and get my prompt back",
+   "type": "keys",
+   "command": "Ctrl+Z",
+   "keys": [
+    [
+     "Ctrl",
+     "Z"
+    ]
+   ],
+   "short": null,
+   "say": "Freezes the running program in place and gives you the prompt. It is paused, not closed.",
+   "parts": [
+    {
+     "token": "Ctrl",
+     "role": "key",
+     "meaning": "Hold this down..."
+    },
+    {
+     "token": "Z",
+     "role": "key",
+     "meaning": "...and tap this once."
+    }
+   ],
+   "notes": [
+    "Type jobs to see what you've paused. Each one gets a number like [1].",
+    "Bring it back with fg (next entry), or end it with kill %1."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "A paused program is still there. If you exit while jobs are paused, bash warns you once; exit again and they are terminated (see Close this terminal session).",
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Job Control Basics",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html"
+    },
+    {
+     "name": "stty(1) – man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/stty.1.html"
+    },
+    {
+     "name": "Linux kernel – default control characters (INIT_C_CC)",
+     "url": "https://tomoyo.sourceforge.net/cgi-bin/lxr/source/include/linux/termios_internal.h"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "stop-resume",
+   "group": "stop",
+   "task": "Bring a paused program back to the front",
+   "type": "command",
+   "command": "fg",
+   "keys": null,
+   "short": null,
+   "say": "Resumes the paused program in the foreground, as if you'd never left.",
+   "parts": [
+    {
+     "token": "fg",
+     "role": "command",
+     "meaning": "ForeGround. Resumes a paused job in front. With several jobs it picks the current one."
+    }
+   ],
+   "notes": [
+    "fg %2 brings back job number 2. The % means 'job number', as listed by jobs.",
+    "bg carries the paused job on in the background instead, so you keep your prompt."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Job Control Builtins",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html"
+    },
+    {
+     "name": "GNU Bash manual – Job Control Basics",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "stop-find",
+   "group": "stop",
+   "task": "Find the number (PID) of a program",
+   "type": "command",
+   "command": "pgrep -a NAME",
+   "keys": null,
+   "short": null,
+   "say": "Lists running programs whose name matches NAME, each with its number (PID) and full command.",
+   "parts": [
+    {
+     "token": "pgrep",
+     "role": "command",
+     "meaning": "Looks up running programs by name."
+    },
+    {
+     "token": "-a",
+     "role": "flag",
+     "meaning": "Also shows the full command line, not just the number."
+    },
+    {
+     "token": "NAME",
+     "role": "argument",
+     "meaning": "Part of the program's name. You fill this in."
+    }
+   ],
+   "notes": [
+    "PID is the Process ID: the number Linux uses to point at one running program. You need it for kill.",
+    "Replace the CAPITALS before you run it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "pgrep(1) / pkill(1) – man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/pgrep.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "stop-kill",
+   "group": "stop",
+   "task": "Ask a program to stop (by its PID)",
+   "type": "command",
+   "command": "kill PID",
+   "keys": null,
+   "short": null,
+   "say": "Asks the program to finish up and close. Try this before anything harsher.",
+   "parts": [
+    {
+     "token": "kill",
+     "role": "command",
+     "meaning": "Sends a signal to a program. With no option the signal is TERM, which asks it to end."
+    },
+    {
+     "token": "PID",
+     "role": "argument",
+     "meaning": "The number from pgrep -a. You fill this in."
+    }
+   ],
+   "notes": [
+    "The program is allowed to tidy up before it closes."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Check the PID first. A wrong number stops the wrong program.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "kill(1) – Debian manpages (procps)",
+     "url": "https://manpages.debian.org/unstable/procps/kill.1.en.html"
+    },
+    {
+     "name": "kill(1) – TERM vs KILL, clean-up",
+     "url": "https://www.nevis.columbia.edu/cgi-bin/man.sh?man=1+kill"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "stop-kill9",
+   "group": "stop",
+   "task": "Force a stuck program to die",
+   "type": "command",
+   "command": "kill -9 PID",
+   "keys": null,
+   "short": null,
+   "say": "Forces the program to end straight away. For when kill PID didn't work.",
+   "parts": [
+    {
+     "token": "kill",
+     "role": "command",
+     "meaning": "Sends a signal to a program."
+    },
+    {
+     "token": "-9",
+     "role": "flag",
+     "meaning": "Signal number 9, called KILL. The forceful one. -KILL and -SIGKILL mean the same."
+    },
+    {
+     "token": "PID",
+     "role": "argument",
+     "meaning": "The number from pgrep -a. You fill this in."
+    }
+   ],
+   "notes": [
+    "Try kill PID first. This is the last resort."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "The program gets no chance to save or tidy up. Unsaved work in it is gone.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "kill(1) – Debian manpages (procps)",
+     "url": "https://manpages.debian.org/unstable/procps/kill.1.en.html"
+    },
+    {
+     "name": "kill(1) – TERM vs KILL, clean-up",
+     "url": "https://www.nevis.columbia.edu/cgi-bin/man.sh?man=1+kill"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "stop-pkill",
+   "group": "stop",
+   "task": "Stop a program by name",
+   "type": "command",
+   "command": "pkill NAME",
+   "keys": null,
+   "short": null,
+   "say": "Asks every program matching NAME to stop. No PID needed.",
+   "parts": [
+    {
+     "token": "pkill",
+     "role": "command",
+     "meaning": "Like kill, but picks programs by name. Default signal is TERM (asks nicely)."
+    },
+    {
+     "token": "NAME",
+     "role": "argument",
+     "meaning": "Part of the program's name. You fill this in."
+    }
+   ],
+   "notes": [
+    "Run pgrep -a NAME first to see exactly what it would hit.",
+    "Replace the CAPITALS before you run it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "It matches by pattern, so it can stop more than one program. Check with pgrep -a first.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "pgrep(1) / pkill(1) – man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/pgrep.1.html"
+    },
+    {
+     "name": "pkill(1) – Debian manpages (default signal SIGTERM)",
+     "url": "https://dyn.manpages.debian.org/jessie/procps/pkill.1.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "stop-killjob",
+   "group": "stop",
+   "task": "End a paused program for good",
+   "type": "command",
+   "command": "kill %1",
+   "keys": null,
+   "short": null,
+   "say": "Ends job number 1, the one you paused with Ctrl+Z.",
+   "parts": [
+    {
+     "token": "kill",
+     "role": "command",
+     "meaning": "Sends a signal to a program (default TERM: asks it to end)."
+    },
+    {
+     "token": "%1",
+     "role": "argument",
+     "meaning": "Job number 1 from the jobs list. The % means 'job number', not PID. Use %2, %3 for other jobs."
+    }
+   ],
+   "notes": [
+    "Type jobs first to see the numbers."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Check the job number with jobs first, or you'll end the wrong one.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Job Control Basics",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Basics.html"
+    },
+    {
+     "name": "GNU Bash manual – Job Control Builtins",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html"
+    },
+    {
+     "name": "kill(1) – Debian manpages (procps)",
+     "url": "https://manpages.debian.org/unstable/procps/kill.1.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "leave-vim",
+   "group": "leave",
+   "task": "Leave vim WITHOUT saving",
+   "type": "keys",
+   "command": "Esc → :q! → Enter",
+   "keys": [
+    [
+     "Esc"
+    ],
+    [
+     ":q!"
+    ],
+    [
+     "Enter"
+    ]
+   ],
+   "short": null,
+   "say": "Quits vim and throws away any changes you made since the last save.",
+   "parts": [
+    {
+     "token": "Esc",
+     "role": "key",
+     "meaning": "Escape. Gets you out of typing mode into Normal mode, where : commands work. Tap it twice if unsure."
+    },
+    {
+     "token": ":",
+     "role": "typed",
+     "meaning": "Starts a command."
+    },
+    {
+     "token": "q",
+     "role": "typed",
+     "meaning": "Short for quit."
+    },
+    {
+     "token": "!",
+     "role": "typed",
+     "meaning": "'Do it anyway'. Overrides vim's refusal to quit with unsaved changes. The changes are lost."
+    },
+    {
+     "token": "Enter",
+     "role": "key",
+     "meaning": "Runs the command."
+    }
+   ],
+   "notes": [
+    "vim has separate modes. If your typing isn't showing up as text, you're in Normal mode. If it is, press Esc first.",
+    "Esc comes from tutorials; :q! is confirmed in the Vim manual."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Throws away every change since you last saved.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "Vim manual – editing.txt (writing and quitting)",
+     "url": "https://vimdoc.sourceforge.net/htmldoc/editing.html"
+    },
+    {
+     "name": "freeCodeCamp – How to exit Vim (secondary)",
+     "url": "https://www.freecodecamp.org/news/how-to-exit-vim/"
+    },
+    {
+     "name": "Built In – How to exit Vim (secondary)",
+     "url": "https://builtin.com/articles/how-to-exit-vim"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "leave-vim-save",
+   "group": "leave",
+   "task": "Leave vim and KEEP my changes",
+   "type": "keys",
+   "command": "Esc → :wq → Enter",
+   "keys": [
+    [
+     "Esc"
+    ],
+    [
+     ":wq"
+    ],
+    [
+     "Enter"
+    ]
+   ],
+   "short": null,
+   "say": "Saves the file, then quits vim.",
+   "parts": [
+    {
+     "token": "Esc",
+     "role": "key",
+     "meaning": "Escape. Gets you into Normal mode."
+    },
+    {
+     "token": ":",
+     "role": "typed",
+     "meaning": "Starts a command."
+    },
+    {
+     "token": "w",
+     "role": "typed",
+     "meaning": "Write: save the file."
+    },
+    {
+     "token": "q",
+     "role": "typed",
+     "meaning": "Quit."
+    },
+    {
+     "token": "Enter",
+     "role": "key",
+     "meaning": "Runs the command."
+    }
+   ],
+   "notes": [
+    ":x and ZZ (capitals, from Normal mode) also save and quit; they only write if something changed."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "Vim manual – editing.txt (writing and quitting)",
+     "url": "https://vimdoc.sourceforge.net/htmldoc/editing.html"
+    },
+    {
+     "name": "freeCodeCamp – How to exit Vim (secondary)",
+     "url": "https://www.freecodecamp.org/news/how-to-exit-vim/"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "leave-less",
+   "group": "leave",
+   "task": "Leave a paged screen (less, man pages)",
+   "type": "keys",
+   "command": "q",
+   "keys": [
+    [
+     "q"
+    ]
+   ],
+   "short": null,
+   "say": "Closes the page viewer and takes you back to your prompt.",
+   "parts": [
+    {
+     "token": "q",
+     "role": "key",
+     "meaning": "Quit. Just the letter, no Ctrl and no Enter."
+    }
+   ],
+   "notes": [
+    "man shows manual pages in a pager, normally less. Press q to get out.",
+    "Press h inside less to see all its keys."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "less help summary (less.hlp)",
+     "url": "https://ftp.riken.jp/NetBSD/NetBSD-current/src/external/bsd/less/dist/less.hlp"
+    },
+    {
+     "name": "less(1) – man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/less.1.html"
+    },
+    {
+     "name": "man(1) – man7.org (pager)",
+     "url": "https://man7.org/linux/man-pages/man1/man.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "leave-nano",
+   "group": "leave",
+   "task": "Leave nano",
+   "type": "keys",
+   "command": "Ctrl+X",
+   "keys": [
+    [
+     "Ctrl",
+     "X"
+    ]
+   ],
+   "short": null,
+   "say": "Exits nano. If you've changed the file it asks whether to save first.",
+   "parts": [
+    {
+     "token": "Ctrl",
+     "role": "key",
+     "meaning": "Hold this down..."
+    },
+    {
+     "token": "X",
+     "role": "key",
+     "meaning": "...and tap this once. Shown as ^X at the bottom of the screen."
+    },
+    {
+     "token": "Y",
+     "role": "key",
+     "meaning": "If asked 'Save modified buffer?': yes, save."
+    },
+    {
+     "token": "N",
+     "role": "key",
+     "meaning": "No, leave without saving (your changes are lost)."
+    },
+    {
+     "token": "Ctrl+C",
+     "role": "key",
+     "meaning": "Cancel, and stay in nano."
+    }
+   ],
+   "notes": [
+    "Ctrl+X is confirmed by nano's maintainer and manual. The Y / N / Ctrl+C answers are from tutorials only, not yet checked against nano's own help screen (Ctrl+G)."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "nano maintainer, help-nano list: default exit is Ctrl+X",
+     "url": "https://lists.nongnu.org/archive/html/help-nano/2008-12/msg00005.html"
+    },
+    {
+     "name": "GNU nano manual",
+     "url": "https://nano-editor.org/dist/v7/nano.html"
+    },
+    {
+     "name": "Linuxize – nano save and exit (secondary)",
+     "url": "https://linuxize.com/post/nano-save-and-exit/"
+    },
+    {
+     "name": "MonoVM – save and exit nano (secondary)",
+     "url": "https://monovm.com/blog/how-to-save-and-exit-in-nano-editor/"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "leave-exit",
+   "group": "leave",
+   "task": "Close this terminal session (log out)",
+   "type": "command",
+   "command": "exit",
+   "keys": null,
+   "short": null,
+   "say": "Ends the shell you're typing into.",
+   "parts": [
+    {
+     "token": "exit",
+     "role": "command",
+     "meaning": "Exits the shell."
+    }
+   ],
+   "notes": [],
+   "contexts": [
+    "all"
+   ],
+   "caution": "If you have paused programs (Ctrl+Z), bash warns you once. Type exit again and they are terminated.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Shell Builtin Commands",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html"
+    },
+    {
+     "name": "GNU Bash manual, Job Control (older edition)",
+     "url": "https://ftp.gnu.org/old-gnu/Manuals/bash/html_chapter/bashref_7.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "leave-ctrld",
+   "group": "leave",
+   "task": "Same thing from the keyboard",
+   "type": "keys",
+   "command": "Ctrl+D",
+   "keys": [
+    [
+     "Ctrl",
+     "D"
+    ]
+   ],
+   "short": null,
+   "say": "At an empty prompt, Ctrl+D means 'no more input' and the shell exits.",
+   "parts": [
+    {
+     "token": "Ctrl",
+     "role": "key",
+     "meaning": "Hold this down..."
+    },
+    {
+     "token": "D",
+     "role": "key",
+     "meaning": "...and tap this once. D for 'done'. Also called end-of-file (EOF)."
+    }
+   ],
+   "notes": [
+    "Do it with an empty prompt. It is the same as typing exit."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "stty(1) – man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/stty.1.html"
+    },
+    {
+     "name": "Linux kernel – default control characters (INIT_C_CC)",
+     "url": "https://tomoyo.sourceforge.net/cgi-bin/lxr/source/include/linux/termios_internal.h"
+    },
+    {
+     "name": "GNU Bash manual – Interactive Shell Behavior (EOF / ignoreeof)",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Interactive-Shell-Behavior.html"
+    },
+    {
+     "name": "bug-bash list: EOF to an interactive shell runs exit",
+     "url": "https://lists.gnu.org/archive/html/bug-bash/2015-03/msg00135.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "frozen-ctrlq",
+   "group": "frozen",
+   "task": "The terminal froze and nothing I type shows",
+   "type": "keys",
+   "command": "Ctrl+Q",
+   "keys": [
+    [
+     "Ctrl",
+     "Q"
+    ]
+   ],
+   "short": null,
+   "say": "Un-pauses the screen. You probably hit Ctrl+S by habit; in a terminal that pauses the output.",
+   "parts": [
+    {
+     "token": "Ctrl",
+     "role": "key",
+     "meaning": "Hold this down..."
+    },
+    {
+     "token": "Q",
+     "role": "key",
+     "meaning": "...and tap this once. Restarts the output (XON)."
+    },
+    {
+     "token": "Ctrl+S",
+     "role": "key",
+     "meaning": "What froze it (XOFF: stop the output). Don't press this."
+    }
+   ],
+   "notes": [
+    "Ctrl+S is 'Save' in Windows apps. In a terminal it pauses the screen.",
+    "An extra Ctrl+Q does no harm."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "stty(1) – man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/stty.1.html"
+    },
+    {
+     "name": "Linux kernel – default control characters (INIT_C_CC)",
+     "url": "https://tomoyo.sourceforge.net/cgi-bin/lxr/source/include/linux/termios_internal.h"
+    },
+    {
+     "name": "Learning Unix for Mac OS X – The Unresponsive Terminal",
+     "url": "https://oreilly.com/library/view/learning-unix-for/0596004702/ch01s04.html"
+    },
+    {
+     "name": "Stanford – what to do if you get stuck in a Unix login session",
+     "url": "https://pangea.stanford.edu/computing/unix/shell/loginstuck.php"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "frozen-ssh",
+   "group": "frozen",
+   "task": "My SSH connection froze and won't respond",
+   "type": "keys",
+   "command": "Enter → ~ → .",
+   "keys": [
+    [
+     "Enter"
+    ],
+    [
+     "~"
+    ],
+    [
+     "."
+    ]
+   ],
+   "short": null,
+   "say": "Closes the stuck connection from your side so you get your own prompt back.",
+   "parts": [
+    {
+     "token": "Enter",
+     "role": "key",
+     "meaning": "Start a fresh line. The escape only works at the start of a line."
+    },
+    {
+     "token": "~",
+     "role": "typed",
+     "meaning": "The ssh escape character (tilde). Nothing shows on screen when you press it."
+    },
+    {
+     "token": ".",
+     "role": "typed",
+     "meaning": "A full stop: close the connection."
+    }
+   ],
+   "notes": [
+    "Press the three keys one after the other, not together.",
+    "You'll have to ssh back in afterwards."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "ssh(1) escape characters – OpenSSH manual",
+     "url": "https://man.netbsd.org/NetBSD-9.3/ssh.1"
+    },
+    {
+     "name": "ssh(1) – man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/ssh.1.html"
+    },
+    {
+     "name": "ssh escape sequences – Micro Focus",
+     "url": "https://microfocus.com/documentation/rsit-server-client-unix/8-4-0/unix-guide/ssh_escape_ap.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "undo-rm",
+   "group": "deleted",
+   "task": "Undo rm (I deleted the wrong thing)",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "No undo",
+   "say": "You can't undo it. rm removes the file straight away; there is no undo command.",
+   "parts": [],
+   "notes": [
+    "The rm manual warns that deleted contents may still be recoverable with special tools. That is a rescue job, not an undo.",
+    "Sources differ on how likely recovery is: GNU says 'usually possible', Debian's man page says 'might be possible' with expertise and time.",
+    "If it mattered, check your backups first.",
+    "Neither source says 'no undo' in those words. This is why the badge is amber."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU coreutils – rm",
+     "url": "https://www.gnu.org/software/coreutils/rm"
+    },
+    {
+     "name": "rm(1) – Debian manpages (coreutils)",
+     "url": "https://manpages.debian.org/bullseye/coreutils/rm.1.en.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "rm-i",
+   "group": "deleted",
+   "task": "Next time: make rm ask first",
+   "type": "command",
+   "command": "rm -i NAME",
+   "keys": null,
+   "short": null,
+   "say": "Asks yes or no before it removes each file.",
+   "parts": [
+    {
+     "token": "rm",
+     "role": "command",
+     "meaning": "Remove (unlink) files."
+    },
+    {
+     "token": "-i",
+     "role": "flag",
+     "meaning": "Interactive: prompt before every removal."
+    },
+    {
+     "token": "NAME",
+     "role": "argument",
+     "meaning": "The file to remove. You fill this in."
+    }
+   ],
+   "notes": [
+    "rm -I asks just once, if you name more than three files or delete a folder's contents.",
+    "By default rm won't remove folders. -r makes it remove a folder and everything in it. That is the dangerous one.",
+    "Run ls first so you know the name is right. Replace the CAPITALS before you run it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Permanent. No undo.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "GNU coreutils – rm",
+     "url": "https://www.gnu.org/software/coreutils/rm"
+    },
+    {
+     "name": "rm(1) – GNU coreutils man page",
+     "url": "https://man.archlinux.org/man/rm.1.en.txt"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  }
+ ]
+}
