@@ -12,7 +12,7 @@
   ];
   // extra search words per section (tabs and common terms)
   const KW = {
-    cooking: 'cook cooking pizza dough yeast hydration ferment kitchen recipe scale scaler cup cups tablespoon teaspoon tbsp tsp gram grams flour sugar butter oven temperature fan forced gas mark fahrenheit ml litre ounce pound serves',
+    cooking: 'cook cooking pizza poolish honey 00 dough yeast hydration ferment kitchen recipe scale scaler cup cups tablespoon teaspoon tbsp tsp gram grams flour sugar butter oven temperature fan forced gas mark fahrenheit ml litre ounce pound serves',
     taps: 'tap drill thread metric fine unc unf bsw bsf bsp pipe clearance hole common m3 m4 m5 m6 m8 m10 m12 spanner allen forming',
     drillcheck: 'thread percent engagement drill check material',
     fasteners: 'bolt torque grade 8.8 10.9 12.9 stainless a2 a4 strength kg shear pull imperial sae nut',

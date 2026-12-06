@@ -184,7 +184,22 @@
     out();
   }
 
-  const TABS = [{ key: 'conv', label: 'Converter' }, { key: 'scale', label: 'Recipe scaler' }, { key: 'pizza', label: 'Pizza dough' }];
+  // ---- poolish pizza dough (family recipe sheet, copied as written; baker's % on 1000 g total flour)
+  const PL = [
+    { h: 'Poolish <small>(first ferment)</small>', ing: [['300 mL water, room temperature (21–23 °C)', '30 %'], ['5 g honey', '0.5 %'], ['5 g dry yeast', '0.5 %'], ['300 g “00” flour', '30 %']],
+      steps: ['Mix water with honey and yeast until all melted together in a large plastic bowl with spoon.', 'After mix flour altogether for about 5 minutes with spoon.', 'Cover with lid and leave for 1 hour at room temperature to activate the leavened then put it in the fridge 16 to 24 hours.'] },
+    { h: 'Pizza dough <small>(second ferment)</small>', ing: [['400 mL of room temperature water', '40 %'], ['700 g of “00” flour', '70 %'], ['25 g sea salt, fine', '2.5 %'], ['10 g olive oil', '1 %']],
+      steps: ['Remove poolish from fridge and let rest for approximately 1 hour until room temperature.', 'Mix poolish prior to mixing ingredients.', 'Place mix into dough mixer.', 'Add 400 mL of room temperature water and mix.', 'Add 10 g olive oil and mix.', 'Add 25 g of sea salt and mix.', 'Add 700 g of “00” flour bit by bit and mix.', 'Mix ingredients in mixer setting number speed 1 (do not let dough go past 26 °C).', 'Put the dough in the fridge 16 to 24 hours (second ferment).'] },
+  ];
+  function poolish($el) {
+    $el.innerHTML = `<h3 class="sub">Pizza dough with poolish, double fermented</h3>
+      ${PL.map((x) => `<h3 class="sub">${x.h}</h3>
+      <table class="tbl wrapf"><thead><tr><th>Ingredient</th><th>Baker's %</th></tr></thead><tbody>${x.ing.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
+      <table class="tbl wrapl"><thead><tr><th>Step</th><th>Method</th></tr></thead><tbody>${x.steps.map((t, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${t}</td></tr>`).join('')}</tbody></table>`).join('')}
+      <p class="foot">Baker's % is each weight against the total flour of 1000 g (poolish plus dough), taking 1 mL of water as 1 g. Water 70 % overall. Total about 1745 g.</p>`;
+  }
+
+  const TABS = [{ key: 'conv', label: 'Converter' }, { key: 'scale', label: 'Recipe scaler' }, { key: 'pizza', label: 'Pizza calculator' }, { key: 'poolish', label: 'Poolish pizza' }];
   async function cooking() {
     WT.setHeader('Cooking', true);
     let tab = WT.store.get('cook.tab', 'conv');
@@ -193,7 +208,7 @@
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
       const $c = document.createElement('div'); $p.replaceChildren($c);
-      if (tab === 'scale') scaler($c); else if (tab === 'pizza') pizza($c); else converter($c);
+      if (tab === 'scale') scaler($c); else if (tab === 'pizza') pizza($c); else if (tab === 'poolish') poolish($c); else converter($c);
     }
     WT.$view.querySelector('.chips').addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('cook.tab', tab); render();
