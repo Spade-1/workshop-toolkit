@@ -184,19 +184,23 @@
     out();
   }
 
-  // ---- poolish pizza dough (family recipe sheet, copied as written; baker's % on 1000 g total flour)
+  // ---- poolish pizza dough (family recipe sheet, full 2-page version; cleaned wording; baker's % on 1000 g total flour)
   const PL = [
-    { h: 'Poolish <small>(first ferment)</small>', ing: [['300 mL water, room temperature (21–23 °C)', '30 %'], ['5 g honey', '0.5 %'], ['5 g dry yeast', '0.5 %'], ['300 g “00” flour', '30 %']],
-      steps: ['Mix water with honey and yeast until all melted together in a large plastic bowl with spoon.', 'After mix flour altogether for about 5 minutes with spoon.', 'Cover with lid and leave for 1 hour at room temperature to activate the leavened then put it in the fridge 16 to 24 hours.'] },
-    { h: 'Pizza dough <small>(second ferment)</small>', ing: [['400 mL of room temperature water', '40 %'], ['700 g of “00” flour', '70 %'], ['25 g sea salt, fine', '2.5 %'], ['10 g olive oil', '1 %']],
-      steps: ['Remove poolish from fridge and let rest for approximately 1 hour until room temperature.', 'Mix poolish prior to mixing ingredients.', 'Place mix into dough mixer.', 'Add 400 mL of room temperature water and mix.', 'Add 10 g olive oil and mix.', 'Add 25 g of sea salt and mix.', 'Add 700 g of “00” flour bit by bit and mix.', 'Mix ingredients in mixer setting number speed 1 (do not let dough go past 26 °C).', 'Put the dough in the fridge 16 to 24 hours (second ferment).'] },
+    { h: 'Day 1 – Poolish <small>(first ferment)</small>', ing: [['300 mL water, room temperature (21–23 °C)', '30 %'], ['5 g honey', '0.5 %'], ['5 g dry yeast', '0.5 %'], ['300 g “00” flour', '30 %']],
+      steps: ['In a large plastic bowl, stir the water, honey and yeast until dissolved.', 'Add the flour and mix with the spoon for about 5 min.', 'Cover with the lid and leave 1 h at room temperature so the yeast activates.', 'Put in the fridge for 16–24 h.'] },
+    { h: 'Day 2 – Pizza dough <small>(second ferment)</small>', ing: [['400 mL water, room temperature', '40 %'], ['700 g “00” flour', '70 %'], ['25 g fine sea salt', '2.5 %'], ['10 g olive oil', '1 %']],
+      steps: ['Take the poolish out of the fridge and rest it about 1 h, until it reaches room temperature.', 'Stir the poolish, then put it in the dough mixer.', 'Add the 400 mL water and mix.', 'Add the 10 g olive oil and mix.', 'Add the 25 g salt and mix.',
+        'Add the 700 g flour bit by bit, mixing on speed 1. Do not let the dough go above 26 °C.', 'Once mixed, increase to speed 2, then speed 3.', 'Tip the dough onto the bench and work it by hand. If it is sticky, oil your hands.',
+        'When smooth, shape into a ball. Cover and leave 20 min on the bench.', 'Uncover. With oiled hands, reshape the ball until smooth.', 'Put it in a larger plastic container with a little olive oil and cover with the lid.', 'Fridge for 16–24 h.'] },
+    { h: 'Day 3 – Dough balls', ing: [],
+      steps: ['Rest the dough about 1–2 h until it reaches room temperature.', 'Turn it out onto a bench with a small amount of flour.', 'Divide into 280 g balls.', 'Re-close (reshape) each ball and place in the dough box.', 'Rest the balls 2–4 h before stretching.'] },
   ];
   function poolish($el) {
     $el.innerHTML = `<h3 class="sub">Pizza dough with poolish, double fermented</h3>
       ${PL.map((x) => `<h3 class="sub">${x.h}</h3>
-      <table class="tbl wrapf"><thead><tr><th>Ingredient</th><th>Baker's %</th></tr></thead><tbody>${x.ing.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
+      ${x.ing.length ? `<table class="tbl wrapf"><thead><tr><th>Ingredient</th><th>Baker's %</th></tr></thead><tbody>${x.ing.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>` : ''}
       <table class="tbl wrapl"><thead><tr><th>Step</th><th>Method</th></tr></thead><tbody>${x.steps.map((t, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${t}</td></tr>`).join('')}</tbody></table>`).join('')}
-      <p class="foot">Baker's % is each weight against the total flour of 1000 g (poolish plus dough), taking 1 mL of water as 1 g. Water 70 % overall. Total about 1745 g.</p>`;
+      <p class="foot">Baker's % is each weight against the total flour of 1000 g (poolish plus dough), taking 1 mL of water as 1 g. Water 70 % overall. Total about 1745 g, which is 6 balls of 280 g with about 65 g left over.</p>`;
   }
 
   // ---- Uncle P beef (slow-cooked brisket; cleaned-up wording)
