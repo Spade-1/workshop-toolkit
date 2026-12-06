@@ -1,0 +1,113 @@
+{
+  "as_of": "Dec 2026",
+  "speeds": [
+    { "k": "1", "label": "1 Gbps" },
+    { "k": "2.5", "label": "2.5 Gbps" },
+    { "k": "5", "label": "5 Gbps" },
+    { "k": "10", "label": "10 Gbps" },
+    { "k": "25", "label": "25 / 40 Gbps" }
+  ],
+  "cats": [
+    { "k": "5e", "name": "Cat5e", "mhz": 100, "top": "1 Gbps at 100 m. 2.5 / 5 Gbps on newer gear.", "conf": "high" },
+    { "k": "6", "name": "Cat6", "mhz": 250, "top": "1 to 5 Gbps at 100 m. 10 Gbps only on short runs (about 55 m).", "conf": "high" },
+    { "k": "6a", "name": "Cat6A", "mhz": 500, "top": "10 Gbps at the full 100 m.", "conf": "high" },
+    { "k": "8", "name": "Cat8", "mhz": 2000, "top": "25 / 40 Gbps, 30 m maximum. Made for data-centre racks.", "conf": "high" }
+  ],
+  "cats_note": "Cat7 / 7A are ISO-only categories that rarely use RJ45 plugs. Left out on purpose.",
+  "cats_src": [
+    ["Cat5e/6/6A/8 MHz and reach (BICSI study guide)", "https://open-exam-prep.com/study-guides/bicsi-technician/chapter-2/cat5e-6-6a-performance"],
+    ["Cat6 10G: 37 m sure, 37-55 m depends on noise (TSB-155-A via ICC)", "https://icc.com/?p=44338"],
+    ["Cat8 25/40G 30 m (L-com)", "https://www.l-com.com/resources/blog/cat8-ethernet-cable-25g-40g-data-center"],
+    ["2.5G / 5G on Cat5e or better to 100 m (Wikipedia 2.5GBASE-T)", "https://en.wikipedia.org/wiki/2.5GBASE-T_and_5GBASE-T"]
+  ],
+  "reach": {
+    "1":   { "5e": [100], "6": [100], "6a": [100], "8": [100, null, "low"] },
+    "2.5": { "5e": [100], "6": [100], "6a": [100], "8": [100, null, "low"] },
+    "5":   { "5e": [100, null, "medium"], "6": [100], "6a": [100], "8": [100, null, "low"] },
+    "10":  { "5e": null, "6": [55, 37, "medium"], "6a": [100], "8": [100, null, "low"] },
+    "25":  { "5e": null, "6": null, "6a": null, "8": [30] }
+  },
+  "reach_notes": {
+    "6@10": "Up to 37 m is sure. From 37 to 55 m it depends on how noisy the cable bundle is.",
+    "5@5": "Works on many runs but can drop speed in a crowded bundle.",
+    "8@low": "Cat8 slows to Cat6A-level beyond 30 m. One retailer source only."
+  },
+  "poe": [
+    { "n": "PoE", "std": "802.3af", "dev": "12.95 W", "src": "15.4 W", "pairs": "2 pairs" },
+    { "n": "PoE+", "std": "802.3at", "dev": "25.5 W", "src": "30 W", "pairs": "2 pairs" },
+    { "n": "PoE++ type 3", "std": "802.3bt", "dev": "up to 51 W", "src": "up to 60 W", "pairs": "2 or 4 pairs" },
+    { "n": "PoE++ type 4", "std": "802.3bt", "dev": "up to 71.3 W", "src": "up to 90 W", "pairs": "4 pairs" }
+  ],
+  "poe_src": [
+    ["PoE types, source and device watts (DigiKey)", "https://www.digikey.com/en/articles/design-in-high-power-poe-ieee-8023bt-solutions"],
+    ["802.3bt classes: device 40 / 51 / 62 / 71.3 W (Ethernet Alliance)", "https://ethernetalliance.org/wp-content/uploads/2019/12/WP_EA_Overview8023bt_V2p1_FINAL.pdf"],
+    ["Spare pairs 4, 5, 7, 8 = Mode B (Microchip)", "https://developerhelp.microchip.com/xwiki/bin/view/applications/ethernet/poe/terminology/"],
+    ["12.95 W left at the device on a full 100 m run (Perle)", "https://perle.com/supportfiles/poe-power-management-controller-benefits.shtml"]
+  ],
+  "tips": [
+    { "t": "Same standard at both ends. A at one end and B at the other makes a crossover, which you rarely want.", "conf": "high", "src": ["FOA termination guide", "https://www.thefoa.org/Ted/term.html"] },
+    { "t": "Keep the pairs twisted right up to the plug or jack. No more than 13 mm (half an inch) untwisted.", "conf": "high", "src": ["Black Box installation guidelines", "https://blackbox.com/en-au/insights/black-box-explains/copper-cable/copper-cable-installation-guidelines"] },
+    { "t": "Solid cable is for fixed runs (in walls, punch-down). Stranded cable is for patch leads. Buy plugs made for the type you have.", "conf": "medium", "src": ["Rapid Online colour-code guide", "https://www.rapidonline.com/news/ethernet-cable-colour-codes"] },
+    { "t": "Don't kink it or yank it. Keep bends gentle (about 4 times the cable width) and pull no harder than 110 N (about 11 kg).", "conf": "medium", "src": ["TIA-568 text, bend radius and pulling tension", "https://angsila.cs.buu.ac.th/~pusit/cisco/ansi/1/1_19/content.htm"] },
+    { "t": "Indoors keep data cable at least 50 mm from mains cable, or put a solid barrier between them.", "conf": "medium", "src": ["AS/CA S009:2020 clause 16.3.1 and Table G1 (read via text extraction)", "https://www.austelco.org.au/wp-content/uploads/2025/06/S009_2020.pdf"] }
+  ],
+  "faults": [
+    ["No link light", "Plug not pushed all the way in, wires in the wrong order, or a broken wire. Test each wire with a cable tester."],
+    ["Stuck at 100 Mbps, not 1 Gbps", "Gigabit uses all 8 wires. One damaged wire or a bad crimp drops it back to 100 Mbps."],
+    ["Drops in and out", "Loose or broken clip, a poor crimp, or a cable that has been bent or pinched."]
+  ],
+  "faults_src": ["All four pairs carry data at gigabit and above (Wikipedia, PoE)", "https://www.wikipedia.org/wiki/PoE"],
+  "au": [
+    {
+      "q": "Which pinout does Australia use?",
+      "a": "AS/CA S009 Appendix C (informative, not a rule) shows T568A as the recommended socket pair assignment. T568B is also common and is fine as long as both ends match.",
+      "conf": "medium",
+      "src": ["AS/CA S009:2020 Appendix C (read via text extraction)", "https://www.austelco.org.au/wp-content/uploads/2025/06/S009_2020.pdf"]
+    },
+    {
+      "q": "Who can install cabling?",
+      "a": "The ACMA rules cover customer cabling that connects, or can connect, to a telecommunications network. That work needs a registered cabler, or someone properly supervised by one. Whether your own LAN job is covered depends on the job. Ask the ACMA or a registrar.",
+      "conf": "medium",
+      "src": ["ACMA cabling FAQ", "https://www.acma.gov.au/Industry/Telco/Infrastructure/Cabling-rules/frequently-asked-cabling-questions"]
+    },
+    {
+      "q": "Can I crimp plugs on fixed cable?",
+      "a": "S009 clause 5.9.1 says plug-terminated cabling must not be installed as fixed or concealed cabling, with two exceptions. Clause 5.9.2 says a cabling provider must not make patch leads from loose parts. These are written for cabling work. For leads you make for your own use, ask the ACMA.",
+      "conf": "medium",
+      "src": ["AS/CA S009:2020 clauses 5.9.1 and 5.9.2 (read via text extraction)", "https://www.austelco.org.au/wp-content/uploads/2025/06/S009_2020.pdf"]
+    },
+    {
+      "q": "How far from mains cable?",
+      "a": "Indoors S009 gives 50 mm from low-voltage power cable (or a durable barrier) and 150 mm from power terminations. High-voltage cable needs much more. Check Table 2 and Table G1 in the standard before relying on these.",
+      "conf": "low",
+      "src": ["AS/CA S009:2020 clauses 9.1.2.3, 16.3.1, 16.4 and Table G1 (read via text extraction, Table 2 garbled)", "https://www.austelco.org.au/wp-content/uploads/2025/06/S009_2020.pdf"]
+    }
+  ],
+  "punch": [
+    "Look at the wiring legend printed beside the slots on the back of the jack. Many jacks show A and B. Use the one that matches the plugs at the other end.",
+    "The slots do not follow plug pin order. Always follow the jack's own colours.",
+    "Each pair goes in white (striped) wire first, then the solid wire of the same colour.",
+    "Many jacks take both 110 and Krone punch-down tools. Check the pack.",
+    "Keep the untwist short, same 13 mm limit as a plug."
+  ],
+  "punch_src": [
+    ["Jack legends, A and B at each slot (Ideal / manufacturer sheets)", "https://pdf.lowes.com/productdocuments/1a454acd-f058-4b5e-802e-7a34b5cd2e76/14145444.pdf"],
+    ["Jack IDC order differs from plug order; punch-down pair order (FOA)", "https://www.thefoa.org/Ted/term.html"],
+    ["Jacks compatible with 110 and Krone tools (datasheet)", "https://s3.amazonaws.com/assets.mhint/downloads/54649/167116_datasheet_english.pdf"]
+  ],
+  "pin_src": [
+    ["T568A / T568B pin colours (Schneider Electric)", "https://se.com/za/en/faqs/FA158594"],
+    ["Only pairs 2 and 3 swap (FOA)", "https://FoA.org/tech/ref/premises/term.html"],
+    ["Pair numbers and S009 pin pairs (AS/CA S009 App. C)", "https://www.austelco.org.au/wp-content/uploads/2025/06/S009_2020.pdf"]
+  ],
+  "run_src": [
+    ["90 m permanent link + 10 m patch leads = 100 m channel (FOA)", "https://thefoa.org/tech/ref/premises/design.html"],
+    ["Same rule, TIA-568 (Siemon)", "https://www.siemon.com/en/no-more-guesswork-the-truth-about-extended-reach-network-cabling-solutions/"]
+  ],
+  "to_check": [
+    "Krone telephone block pair order (not sourced, left out)",
+    "S009 Table 2 separation values (table garbled in the text I could read)",
+    "Cat8 reach at 10 Gbps and below (one retailer source)",
+    "Pin roles at 10/100 (send on 1, 2 and receive on 3, 6): general knowledge, not retrieved"
+  ]
+}
