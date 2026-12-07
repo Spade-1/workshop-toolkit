@@ -12,6 +12,7 @@ import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOAD_FIRST = ['taps.js', 'cooking.js', 'geom.js']  # views others depend on (convert.js reads cooking.js; area.js reads geom.js); rest load alphabetically
+NOT_CACHED_DIRS = ('data/recipes/',)  # draft recipe cards, not wired into the app yet: remove this line when they are
 NOT_CACHED = {'data/welding/razor205_door_chart.json'}  # on disk but never fetched by the app
 
 
@@ -20,7 +21,7 @@ def paths():
     names = [n for n in LOAD_FIRST if n in names] + [n for n in names if n not in LOAD_FIRST]
     views = ['js/views/' + n for n in names]
     data = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'data').rglob('*.json'))
-    return views, [d for d in data if d not in NOT_CACHED]
+    return views, [d for d in data if d not in NOT_CACHED and not d.startswith(NOT_CACHED_DIRS)]
 
 
 def block(text, start, end, body):
