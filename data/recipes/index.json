@@ -1,0 +1,67 @@
+{
+ "_meta": {
+  "note": "Generated from cards/*.json. Never edit by hand.",
+  "spec": "recipe-card-v1.md"
+ },
+ "recipes": [
+  {
+   "id": "eggplant-parmigiana",
+   "title": "Eggplant parmigiana",
+   "kind": "food",
+   "course": "main",
+   "mainIngredient": "vegetarian",
+   "methodTags": [
+    "fry",
+    "oven"
+   ],
+   "totalMin": 60,
+   "serves": 6,
+   "sourceType": "book",
+   "sourcePerson": null,
+   "status": "draft",
+   "tags": [
+    "italian",
+    "eggplant"
+   ]
+  },
+  {
+   "id": "play-dough",
+   "title": "Play dough",
+   "kind": "non-food",
+   "course": null,
+   "mainIngredient": null,
+   "methodTags": [
+    "stovetop"
+   ],
+   "totalMin": null,
+   "serves": null,
+   "sourceType": "family",
+   "sourcePerson": "Mum",
+   "status": "draft",
+   "tags": [
+    "kids",
+    "family"
+   ]
+  },
+  {
+   "id": "tiramisu-nonna",
+   "title": "Tiramisu (Nonna's)",
+   "kind": "food",
+   "course": "dessert",
+   "mainIngredient": "vegetarian",
+   "methodTags": [
+    "no-bake",
+    "make-ahead"
+   ],
+   "totalMin": null,
+   "serves": null,
+   "sourceType": "family",
+   "sourcePerson": "Nonna",
+   "status": "draft",
+   "tags": [
+    "italian",
+    "family"
+   ]
+  }
+ ]
+}

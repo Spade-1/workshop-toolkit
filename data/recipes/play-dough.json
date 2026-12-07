@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "play-dough",
+  "title": "Play dough",
+  "summary": "Cooked salt-and-flour play dough for kids, coloured with food colour. Not edible.",
+  "kind": "non-food",
+  "course": null,
+  "mainIngredient": null,
+  "methodTags": ["stovetop"],
+  "tags": ["kids", "family"],
+  "source": {
+    "type": "family",
+    "person": "Mum",
+    "detail": "Family recipe book, page headed PLAY DOUGH, handwritten by Mum. Aaron's pre-school and play group recipe.",
+    "medium": "handwritten page",
+    "ingested": "2026-12-07"
+  },
+  "original": {
+    "text": "Aaron loved the stuff.\nPLAY DOUGH\n[Aaron's pre. school + play group recipe] [We had to take turns at making it]\n\nINGREDIENTS\n* 2 cups of PLAIN flour\n* 1 cup of salt\n* 2 cups of water\n* 2 tablespoons of oil\n* 4 tablespoons of cream of tartar [Woolies & Coles sell it]\n* Food Colour (own choice)\n\nMETHOD\n* Mix ingredients together & cook gently until thick. Stirring constantly while cooking.\n* Knead slightly until smooth\n* KEEP IN AN AIR TIGHT container\n\nOn [?Oh] & Don't get it onto carpet.\nIt really sticks.",
+    "images": ["play-dough-page1.jpg"]
+  },
+  "serves": { "value": null, "unit": "batches", "basis": "none" },
+  "time": { "prepMin": null, "cookMin": null, "restMin": null, "totalMin": null },
+  "equipment": [],
+  "ingredients": [
+    {
+      "group": null,
+      "items": [
+        { "item": "plain flour", "qty": 2, "unit": "cup", "mL": 500, "prep": null, "note": null, "asWritten": "2 cups of PLAIN flour" },
+        { "item": "salt", "qty": 1, "unit": "cup", "mL": 250, "prep": null, "note": null, "asWritten": "1 cup" },
+        { "item": "water", "qty": 500, "unit": "mL", "prep": null, "note": null, "asWritten": "2 cups" },
+        { "item": "oil", "qty": 40, "unit": "mL", "prep": null, "note": null, "asWritten": "2 tablespoons" },
+        { "item": "cream of tartar", "qty": 4, "unit": "tbsp", "mL": 80, "prep": null, "note": "Woolworths and Coles sell it.", "asWritten": "4 tablespoons" },
+        { "item": "food colour", "qty": null, "unit": null, "prep": null, "note": "Own choice. No amount given.", "asWritten": "(own choice)" }
+      ]
+    }
+  ],
+  "steps": [
+    { "group": null, "text": "Mix the ingredients together and cook gently until thick. Stir constantly while cooking." },
+    { "group": null, "text": "Knead slightly until smooth." },
+    { "group": null, "text": "Keep in an airtight container." }
+  ],
+  "notes": [
+    { "type": "family", "text": "Aaron loved the stuff.", "by": "Mum" },
+    { "type": "family", "text": "Aaron's pre-school and play group recipe. We had to take turns at making it.", "by": "Mum" },
+    { "type": "tip", "text": "Woolies and Coles sell cream of tartar.", "by": null },
+    { "type": "warning", "text": "Don't get it onto carpet. It really sticks.", "by": "Mum" }
+  ],
+  "nutrition": null,
+  "derived": [
+    "Aaron said (7 Dec 2026) that Mum wrote this page.",
+    "2 cups flour = 500 mL, 1 cup salt = 250 mL, 2 cups water = 500 mL (AU cup 250 mL).",
+    "2 tablespoons oil = 40 mL and 4 tablespoons cream of tartar = 80 mL (AU tablespoon 20 mL).",
+    "Woolies and Coles read as Woolworths and Coles supermarkets.",
+    "Word before 'Don't get it onto carpet' is hard to read: On or Oh. Treated as 'Oh', an aside."
+  ],
+  "openItems": [
+    "No cooking time or heat setting given, only 'gently until thick'.",
+    "No amount of food colour given."
+  ],
+  "status": "draft",
+  "created": "2026-12-07",
+  "updated": "2026-12-07"
+}

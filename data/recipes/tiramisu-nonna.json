@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "tiramisu-nonna",
+  "title": "Tiramisu (Nonna's)",
+  "summary": "No-bake layered dessert of coffee and Marsala sponge fingers with a mascarpone cream, chilled.",
+  "kind": "food",
+  "course": "dessert",
+  "mainIngredient": "vegetarian",
+  "methodTags": ["no-bake", "make-ahead"],
+  "tags": ["italian", "family"],
+  "source": {
+    "type": "family",
+    "person": "Nonna",
+    "detail": "Family recipe book, page headed TIRA MISU, handwritten by Mum. Recipe is Nonna's.",
+    "medium": "handwritten page",
+    "ingested": "2026-12-07"
+  },
+  "original": {
+    "text": "TIRA MISU\nNonna used the 'bach of pach' recipe'\n\nINGREDIENTS\n• 2 cups Strong Black Coffee\n• ½ cup Marsala\n• 3 eggs seperated.\n• ⅓ cup caster sugar\n• 250 g of Mascarpone cheese\n• 300 ml thickened cream – whipped (light) [a big 'no no' for nonna']\n• 1 large packet of Italian sponge fingers [Savoiardi]\n• Cocoa or chocolate for dusting – (you can also put extra grated chocolate between the layers.\n\nSide notes:\nNonna sometimes put extra grated chocolate on top\n[sketch of a layered slab labelled TIRA MISU, arrow pointing to the top layer]\nNonna's 'cheat'\nNonna made double this & sometimes froze it. Anyway she used ½ Philly cheese & half Mascarpone\nme no like frozen version.\n\nMETHOD\n• Pour coffee & Mascla into a shallow bowl & set aside\n• Beat egg yolk & sugar with electric beaters until pale & thick. gently add the mascarpone & whipped cream, mixing gently until just combined. squish lumps.\n• Beat egg whites in a medium bowl until soft peaks form. Using a large metal spoon gently fold in egg whites into mascarpone mixture\n\nLAST BIT\n• Dip enough biscuits into the coffee mixture to cover the base of a 20cm square ceramic dish (or just use anything that you have)\nCover the biscuits with one third of the mascarpone mixture. Repeat with the rest of the cream.\nDone\nOh put in fridge.",
+    "images": ["tiramisu-nonna-page1.jpg"]
+  },
+  "serves": { "value": null, "unit": "serves", "basis": "none" },
+  "time": { "prepMin": null, "cookMin": null, "restMin": null, "totalMin": null },
+  "equipment": [
+    "20 cm square ceramic dish, or anything that you have",
+    "Electric beaters",
+    "Large metal spoon"
+  ],
+  "ingredients": [
+    {
+      "group": null,
+      "items": [
+        { "item": "strong black coffee", "qty": 500, "unit": "mL", "prep": null, "note": null, "asWritten": "2 cups" },
+        { "item": "Marsala", "qty": 125, "unit": "mL", "prep": null, "note": null, "asWritten": "½ cup" },
+        { "item": "eggs", "qty": 3, "unit": "each", "prep": "separated", "note": null, "asWritten": "3" },
+        { "item": "caster sugar", "qty": 0.333, "unit": "cup", "mL": 83, "prep": null, "note": null, "asWritten": "⅓ cup" },
+        { "item": "mascarpone", "qty": 250, "unit": "g", "prep": null, "note": null, "asWritten": "250 g" },
+        { "item": "thickened cream", "qty": 300, "unit": "mL", "prep": "whipped", "note": "Not light cream. The page marks (light) as a big no no for Nonna.", "asWritten": "300 ml" },
+        { "item": "Italian sponge fingers (Savoiardi)", "qty": 1, "unit": "packet", "prep": null, "note": "Large packet.", "asWritten": "1 large packet" },
+        { "item": "cocoa or chocolate", "qty": null, "unit": null, "prep": "for dusting", "note": "Extra grated chocolate can also go between the layers.", "asWritten": null }
+      ]
+    }
+  ],
+  "steps": [
+    { "group": null, "text": "Pour the coffee and Marsala into a shallow bowl and set aside." },
+    { "group": null, "text": "Beat the egg yolks and sugar with electric beaters until pale and thick. Gently add the mascarpone and whipped cream, mixing gently until just combined. Squish out any lumps." },
+    { "group": null, "text": "Beat the egg whites in a medium bowl until soft peaks form. Using a large metal spoon, gently fold the egg whites into the mascarpone mixture." },
+    { "group": "Last bit", "text": "Dip enough sponge fingers into the coffee mixture to cover the base of a 20 cm square ceramic dish." },
+    { "group": "Last bit", "text": "Cover the biscuits with one third of the mascarpone mixture." },
+    { "group": "Last bit", "text": "Repeat with the rest of the cream, layering until you run out." },
+    { "group": "Last bit", "text": "Put in the fridge." },
+    { "group": "Last bit", "text": "Once set, dust the top with cocoa or chocolate." }
+  ],
+  "notes": [
+    { "type": "family", "text": "Nonna used the back of pack recipe.", "by": "Nonna" },
+    { "type": "variation", "text": "Nonna sometimes put extra grated chocolate on top.", "by": "Nonna" },
+    { "type": "variation", "text": "Nonna's cheat: she made double this batch, sometimes froze it, and used half Philly cheese and half mascarpone.", "by": "Nonna" },
+    { "type": "family", "text": "Me no like frozen version.", "by": "Mum" },
+    { "type": "sketch", "text": "Sketch of a layered slab labelled TIRA MISU, with an arrow pointing to the top.", "by": null }
+  ],
+  "nutrition": null,
+  "derived": [
+    "Aaron said (7 Dec 2026) that Mum wrote the page. source.person stays Nonna because it is her recipe.",
+    "2 cups = 500 mL and ½ cup = 125 mL (AU cup 250 mL).",
+    "⅓ cup caster sugar = 83 mL by volume. The source gives no weight.",
+    "Mascla in the method read as Marsala.",
+    "bach of pach read as back of pack.",
+    "Philly cheese read as Philadelphia cream cheese.",
+    "(light) beside the cream read as light cream, which the page says is a big no no.",
+    "Aaron's ruling (7 Dec 2026): layer until the mixture runs out. There is no fixed layer count, so the number of layers depends on the dish size.",
+    "Aaron's ruling (7 Dec 2026): dusting goes on top after the tiramisu has set. The last step was added from this ruling, it is not in the source.",
+    "The original gives one method line for the first two stages and a LAST BIT heading for the layering. The steps keep that split, with the first bullet of each stage broken into sentences."
+  ],
+  "openItems": [
+    "No chill time given.",
+    "No serves figure given."
+  ],
+  "status": "draft",
+  "created": "2026-12-07",
+  "updated": "2026-12-07"
+}

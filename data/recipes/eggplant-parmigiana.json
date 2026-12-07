@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "eggplant-parmigiana",
+  "title": "Eggplant parmigiana",
+  "summary": "Crumbed, shallow-fried eggplant layered with tomato pasta sauce, mozzarella, parmesan and oregano, then baked.",
+  "kind": "food",
+  "course": "main",
+  "mainIngredient": "vegetarian",
+  "methodTags": ["fry", "oven"],
+  "tags": ["italian", "eggplant"],
+  "source": {
+    "type": "book",
+    "person": null,
+    "detail": "Printed page headed eggplant parmigiana, torn out of an old cookbook. Book title and page number not known.",
+    "medium": "printed page (torn out of a book)",
+    "ingested": "2026-12-07"
+  },
+  "original": {
+    "text": "eggplant parmigiana\nPREP + COOK TIME 1 HOUR • SERVES 6\n\nThis is Italian cooking at its rich and gorgeous best. And it's worth every kilojoule.\n\n2 large eggplants (1kg)\nolive oil, for shallow-frying\n½ cup (75g) plain flour\n4 eggs, beaten lightly\n2 cups (200g) packaged breadcrumbs\n750ml bottled tomato pasta sauce\n1 cup (100g) coarsely grated mozzarella cheese\n¼ cup (20g) finely grated parmesan cheese\n⅓ cup loosely packed fresh oregano leaves\n\n1 Using vegetable peeler, peel random strips of skin from eggplants; discard skins. Slice eggplants thinly.\n2 Heat oil in large frying pan.\n3 Coat eggplant in flour; shake off excess. Dip in egg, then in breadcrumbs. Shallow-fry eggplant, in batches, until browned lightly. Drain on absorbent paper.\n4 Preheat oven to 200°C/180°C fan-forced.\n5 Spread about one-third of the pasta sauce over base of greased 2.5-litre (10-cup) ovenproof dish. Top with about one-third of the eggplant, one-third of the cheeses and one-third of the oregano. Repeat layering.\n6 Bake eggplant, covered, 20 minutes. Uncover; bake about 10 minutes or until browned lightly.\nnutritional count per serving 27.5g total fat (6.8g saturated fat); 2257kJ (540 cal); 49.4g carbohydrate; 19.9g protein; 8.3g fibre",
+    "images": ["eggplant-parmigiana-page1.jpg"]
+  },
+  "serves": { "value": 6, "unit": "serves", "basis": "stated" },
+  "time": { "prepMin": null, "cookMin": null, "restMin": null, "totalMin": 60 },
+  "equipment": [
+    "Vegetable peeler",
+    "Large frying pan",
+    "Absorbent paper",
+    "2.5 litre (10-cup) ovenproof dish, greased"
+  ],
+  "ingredients": [
+    {
+      "group": null,
+      "items": [
+        { "item": "large eggplants", "qty": 2, "unit": "each", "prep": null, "note": "About 1 kg in total.", "asWritten": "2 large (1kg)" },
+        { "item": "olive oil", "qty": null, "unit": null, "prep": null, "note": "For shallow-frying. No amount given.", "asWritten": null },
+        { "item": "plain flour", "qty": 75, "unit": "g", "prep": null, "note": null, "asWritten": "½ cup (75g)" },
+        { "item": "eggs", "qty": 4, "unit": "each", "prep": "beaten lightly", "note": null, "asWritten": "4" },
+        { "item": "packaged breadcrumbs", "qty": 200, "unit": "g", "prep": null, "note": null, "asWritten": "2 cups (200g)" },
+        { "item": "bottled tomato pasta sauce", "qty": 750, "unit": "mL", "prep": null, "note": null, "asWritten": "750ml" },
+        { "item": "mozzarella cheese", "qty": 100, "unit": "g", "prep": "coarsely grated", "note": null, "asWritten": "1 cup (100g)" },
+        { "item": "parmesan cheese", "qty": 20, "unit": "g", "prep": "finely grated", "note": null, "asWritten": "¼ cup (20g)" },
+        { "item": "fresh oregano leaves", "qty": 0.333, "unit": "cup", "mL": 83, "prep": null, "note": "Loosely packed.", "asWritten": "⅓ cup loosely packed" }
+      ]
+    }
+  ],
+  "steps": [
+    { "group": null, "text": "Using a vegetable peeler, peel random strips of skin from the eggplants. Discard the skins. Slice the eggplants thinly." },
+    { "group": null, "text": "Heat the oil in a large frying pan." },
+    { "group": null, "text": "Coat the eggplant in flour and shake off the excess. Dip in egg, then in breadcrumbs. Shallow-fry the eggplant in batches until lightly browned. Drain on absorbent paper." },
+    { "group": null, "text": "Preheat the oven to 200°C (180°C fan-forced).", "tempC": { "conventional": 200, "fan": 180 } },
+    { "group": null, "text": "Spread about one-third of the pasta sauce over the base of a greased 2.5 litre (10-cup) ovenproof dish. Top with about one-third of the eggplant, one-third of the cheeses and one-third of the oregano. Repeat the layering." },
+    { "group": null, "text": "Bake, covered, for 20 minutes. Uncover and bake for about 10 minutes, or until lightly browned." }
+  ],
+  "notes": [],
+  "nutrition": {
+    "basis": "per serving",
+    "energyKJ": 2257,
+    "energyCal": 540,
+    "fatG": 27.5,
+    "saturatedFatG": 6.8,
+    "carbohydrateG": 49.4,
+    "proteinG": 19.9,
+    "fibreG": 8.3
+  },
+  "derived": [
+    "Aaron said (7 Dec 2026) that the page is torn out of an old book and the title is not known, so the source detail stays blank.",
+    "The source gives both cup and gram amounts. Grams are stored because the source printed them. ⅓ cup oregano has no weight, so it is stored as 83 mL by volume.",
+    "Prep + cook time 1 hour is stored as totalMin 60. The source gives no separate prep and cook times.",
+    "'one-third' for each of three layers implies three layers in total. The source says 'Repeat layering'.",
+    "Oven temperature is given as 200°C conventional and 180°C fan-forced.",
+    "The book's intro line (This is Italian cooking at its rich and gorgeous best...) has no note type in layout v1, so it is kept in original.text only."
+  ],
+  "openItems": [],
+  "status": "draft",
+  "created": "2026-12-07",
+  "updated": "2026-12-07"
+}
