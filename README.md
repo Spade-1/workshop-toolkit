@@ -27,3 +27,10 @@ Values are built from the relevant standards (ISO 261/724, ASME B1.1, BS EN 1022
 
 ## Install
 Open the GitHub Pages URL in Chrome on Android → menu → Install app.
+
+## Adding a section
+1. Add `js/views/<name>.js` (register with `WT.section`) and any `data/<folder>/*.json`.
+2. Run `python3 tools/sync_assets.py`. It rewrites the offline file list in `sw.js` and the view `<script>` tags in `index.html` (only between the AUTO markers). `--check` reports without changing anything.
+3. If one view needs another loaded first, add it to `LOAD_FIRST` in that script.
+4. Register the tile in `js/app.js` (GROUPS and KW), then bump `VERSION` in `sw.js` last, after pulling and rebasing.
+After a rebase conflict in `sw.js` or `index.html`, keep either side and rerun the script.
