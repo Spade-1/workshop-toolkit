@@ -12,7 +12,7 @@ import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOAD_FIRST = ['taps.js', 'cooking.js', 'geom.js']  # views others depend on (convert.js reads cooking.js; area.js reads geom.js); rest load alphabetically
-NOT_CACHED_DIRS = ('data/recipes/',)  # draft recipe cards, not wired into the app yet: remove this line when they are
+NOT_CACHED_DIRS = ()  # recipe cards are wired in (Cooking > Recipes) and cached
 NOT_CACHED = {'data/welding/razor205_door_chart.json'}  # on disk but never fetched by the app
 
 
