@@ -1,0 +1,1192 @@
+{
+  "entries": [
+    {
+      "id": "f-find-name",
+      "group": "find",
+      "task": "find a file when I know its name",
+      "type": "command",
+      "command": "find . -name 'NAME'",
+      "keys": null,
+      "short": "find . -name 'NAME'",
+      "say": "Searches the current folder and everything inside it for files or folders with that exact name.",
+      "parts": [
+        {
+          "token": "find",
+          "role": "command",
+          "meaning": "The search-for-files tool."
+        },
+        {
+          "token": ".",
+          "role": "argument",
+          "meaning": "Where to start looking. A single dot means 'the folder I'm in now'. Use / to search the whole system, or a folder path like ~/projects."
+        },
+        {
+          "token": "-name",
+          "role": "flag",
+          "meaning": "Match on the file's name (the last part of its path, not the folders above it)."
+        },
+        {
+          "token": "'NAME'",
+          "role": "typed",
+          "meaning": "The name to look for. Keep the single quotes so that a * or ? you type is read by find, not by the shell."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Wildcards work inside the quotes: find . -name '*.txt' finds every .txt file.",
+        "-name cares about capital letters. Use -iname instead to ignore them.",
+        "To search a folder you don't own, you may get 'Permission denied' lines. That is normal noise.",
+        "There is also a separate command called locate that searches a pre-built list, so it is quick but can be out of date. If you type it and get 'command not found', it isn't installed. Just use find."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU findutils manual (find)",
+          "url": "https://www.gnu.org/software/findutils/manual/html_mono/find.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-grep-text",
+      "group": "find",
+      "task": "find which files contain some text",
+      "type": "command",
+      "command": "grep -rn 'TEXT' FOLDER",
+      "keys": null,
+      "short": "grep -rn 'TEXT' FOLDER",
+      "say": "Looks inside every file in a folder (and its sub-folders) and prints each line that contains your text, with the file name and line number.",
+      "parts": [
+        {
+          "token": "grep",
+          "role": "command",
+          "meaning": "The search-inside-files tool."
+        },
+        {
+          "token": "-r",
+          "role": "flag",
+          "meaning": "Recursive: also go into every sub-folder."
+        },
+        {
+          "token": "-n",
+          "role": "flag",
+          "meaning": "Show the line number of each match."
+        },
+        {
+          "token": "'TEXT'",
+          "role": "typed",
+          "meaning": "The words you're looking for, in quotes."
+        },
+        {
+          "token": "FOLDER",
+          "role": "argument",
+          "meaning": "Where to look. Use . for the current folder."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Add -i to ignore capital letters: grep -rni 'text' .",
+        "Add -l to list only the names of files that match, instead of every matching line.",
+        "Without a folder, grep -r searches the folder you are in.",
+        "Always put the text in quotes, especially if it has spaces or symbols."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU grep manual",
+          "url": "https://www.gnu.org/s/grep/manual/grep.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-wildcards",
+      "group": "find",
+      "task": "match lots of files at once (wildcards)",
+      "type": "info",
+      "command": null,
+      "keys": null,
+      "short": "Wildcards: * and ?",
+      "say": "A * stands for any run of characters and a ? stands for exactly one character, so one command can act on many files.",
+      "parts": [],
+      "notes": [
+        "* matches anything, including nothing: ls *.txt lists every file ending in .txt.",
+        "? matches exactly one character: ls photo?.jpg matches photo1.jpg and photoA.jpg but not photo10.jpg.",
+        "The shell swaps the pattern for the matching file names before the command runs.",
+        "Names that start with a dot are not matched by * unless you type the dot yourself (.*).",
+        "If nothing matches, the pattern is left as typed, so the command may complain it can't find a file called *.xyz.",
+        "Inside find -name or grep, put the pattern in single quotes so find or grep gets it, not the shell."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU Bash manual: Pattern Matching",
+          "url": "https://www.gnu.org/s/bash/manual/html_node/Pattern-Matching.html"
+        },
+        {
+          "name": "GNU Bash manual: Filename Expansion",
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-tab-complete",
+      "group": "find",
+      "task": "save typing and avoid typos in names",
+      "type": "keys",
+      "command": "Tab",
+      "keys": [
+        [
+          "Tab"
+        ],
+        [
+          "Tab",
+          "Tab"
+        ]
+      ],
+      "short": "Tab, Tab Tab",
+      "say": "Press Tab and the shell finishes the file or folder name for you; press Tab twice quickly to see all the choices when more than one fits.",
+      "parts": [
+        {
+          "token": "Tab",
+          "role": "key",
+          "meaning": "Completes the name you've started typing, as far as it can be worked out."
+        }
+      ],
+      "notes": [
+        "Type the first few letters, then Tab. If only one name fits, it is filled in.",
+        "If several names fit, tapping Tab a second time shows the list. Type a few more letters and press Tab again.",
+        "If nothing happens at all, nothing matches what you've typed.",
+        "Capital letters matter when you type the start of the name."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU Bash manual: Commands For Completion",
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Commands-For-Completion.html"
+        },
+        {
+          "name": "Debian man page: readline(3)",
+          "url": "https://manpages.debian.org/trixie/readline-common/readline.3readline.en.html"
+        }
+      ],
+      "confidence": "medium",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-paths",
+      "group": "find",
+      "task": "understand absolute and relative paths",
+      "type": "info",
+      "command": null,
+      "keys": null,
+      "short": "Absolute vs relative path",
+      "say": "A path starting with / is an absolute address that works from anywhere; one that doesn't is worked out from the folder you are currently in.",
+      "parts": [],
+      "notes": [
+        "/home/aaron/notes.txt is absolute: it starts at the very top (/) and always means the same file.",
+        "notes.txt or docs/notes.txt is relative: it means 'from the folder I'm in now'. Run pwd to see where that is.",
+        ". means the current folder and .. means the folder above it, so ../notes.txt is a file in the parent folder.",
+        "~ stands for your home folder, so ~/notes.txt works from anywhere.",
+        "When a command says 'No such file or directory', check you are in the folder you think you are."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "man7.org path_resolution(7)",
+          "url": "https://www.man7.org/linux/man-pages/man7/path_resolution.7.html"
+        },
+        {
+          "name": "Ubuntu docs: The Linux command line for beginners",
+          "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-ls-long",
+      "group": "look",
+      "task": "see what is in a folder, with sizes",
+      "type": "command",
+      "command": "ls -lh",
+      "keys": null,
+      "short": "ls -lh",
+      "say": "Lists the files in the current folder one per line, with permissions, owner, size, and date.",
+      "parts": [
+        {
+          "token": "ls",
+          "role": "command",
+          "meaning": "List what is in a folder."
+        },
+        {
+          "token": "-l",
+          "role": "flag",
+          "meaning": "Long format: one file per line with type, permissions, owner, group, size and date."
+        },
+        {
+          "token": "-h",
+          "role": "flag",
+          "meaning": "Human-readable sizes, like 4.0K or 12M, instead of raw byte counts. Use it together with -l."
+        }
+      ],
+      "notes": [
+        "Add a folder name to list that folder instead: ls -lh /var/log",
+        "Plain ls just lists the names.",
+        "Sizes are shown in K, M and G because of the -h."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU coreutils manual: ls, what information is listed",
+          "url": "https://www.gnu.org/s/coreutils/manual/html_node/What-information-is-listed.html"
+        },
+        {
+          "name": "Debian man page: ls(1)",
+          "url": "https://manpages.debian.org/trixie/coreutils/ls.1.en.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-ls-hidden",
+      "group": "look",
+      "task": "see hidden files too",
+      "type": "command",
+      "command": "ls -a",
+      "keys": null,
+      "short": "ls -a",
+      "say": "Lists everything in the folder including hidden files, which are the ones whose names start with a dot.",
+      "parts": [
+        {
+          "token": "ls",
+          "role": "command",
+          "meaning": "List what is in a folder."
+        },
+        {
+          "token": "-a",
+          "role": "flag",
+          "meaning": "All: also show names that start with a dot, including . and .."
+        }
+      ],
+      "notes": [
+        "Use ls -A to leave out the . and .. entries.",
+        "Combine with the long list: ls -lah",
+        "Config files such as .bashrc live here."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "Debian man page: ls(1)",
+          "url": "https://manpages.debian.org/trixie/coreutils/ls.1.en.html"
+        },
+        {
+          "name": "Ubuntu docs: The Linux command line for beginners",
+          "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-dotfiles",
+      "group": "look",
+      "task": "know why some files are hidden (leading dot)",
+      "type": "info",
+      "command": null,
+      "keys": null,
+      "short": "A leading dot = hidden",
+      "say": "A file or folder whose name starts with a dot is skipped by a normal ls, so settings files stay out of the way.",
+      "parts": [],
+      "notes": [
+        "It is only a naming habit, not security. The file is not locked or protected.",
+        "Show them with ls -a.",
+        "A * wildcard skips them too. Type .* to match them.",
+        "Don't confuse it with . and .. on their own: those mean 'this folder' and 'the folder above'."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "Ubuntu docs: The Linux command line for beginners",
+          "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+        },
+        {
+          "name": "Debian man page: ls(1)",
+          "url": "https://manpages.debian.org/trixie/coreutils/ls.1.en.html"
+        },
+        {
+          "name": "GNU Bash manual: Filename Expansion",
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-cat",
+      "group": "look",
+      "task": "show a short file on screen",
+      "type": "command",
+      "command": "cat FILE",
+      "keys": null,
+      "short": "cat FILE",
+      "say": "Prints the whole file straight to the screen.",
+      "parts": [
+        {
+          "token": "cat",
+          "role": "command",
+          "meaning": "Prints file contents. Its other job is joining files end to end."
+        },
+        {
+          "token": "FILE",
+          "role": "typed",
+          "meaning": "The name of the file to show."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Good for short files. For a long one, use less so you can scroll.",
+        "Give it several names to print them one after another: cat a.txt b.txt"
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "Ubuntu docs: The Linux command line for beginners",
+          "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-less",
+      "group": "look",
+      "task": "read a long file a page at a time",
+      "type": "command",
+      "command": "less FILE",
+      "keys": null,
+      "short": "less FILE",
+      "say": "Opens the file in a scrollable viewer. You can read it but can't change it.",
+      "parts": [
+        {
+          "token": "less",
+          "role": "command",
+          "meaning": "A pager: shows a file one screen at a time."
+        },
+        {
+          "token": "FILE",
+          "role": "typed",
+          "meaning": "The file to read."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Space: next page. b: back a page. Arrow keys: one line at a time.",
+        "g jumps to the top, G jumps to the bottom.",
+        "/word searches forward. n goes to the next match.",
+        "h shows help. q quits and takes you back to the prompt."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "man7.org less(1)",
+          "url": "https://man7.org/linux/man-pages/man1/less.1.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-head",
+      "group": "look",
+      "task": "see just the start of a file",
+      "type": "command",
+      "command": "head -n 20 FILE",
+      "keys": null,
+      "short": "head -n 20 FILE",
+      "say": "Prints the first 20 lines of a file.",
+      "parts": [
+        {
+          "token": "head",
+          "role": "command",
+          "meaning": "Show the start of a file."
+        },
+        {
+          "token": "-n 20",
+          "role": "flag",
+          "meaning": "How many lines to show. Change 20 to any number."
+        },
+        {
+          "token": "FILE",
+          "role": "typed",
+          "meaning": "The file to look at."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Without -n you get the first 10 lines.",
+        "tail is the opposite: tail -n 20 FILE shows the last 20 lines (10 if you leave -n out)."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "Debian man page: head(1)",
+          "url": "https://manpages.debian.org/trixie/coreutils/head.1.en.html"
+        },
+        {
+          "name": "Debian man page: tail(1)",
+          "url": "https://manpages.debian.org/trixie/coreutils/tail.1.en.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-tail-f",
+      "group": "look",
+      "task": "watch a log file as it grows",
+      "type": "command",
+      "command": "tail -f FILE",
+      "keys": null,
+      "short": "tail -f FILE",
+      "say": "Shows the end of a file and keeps printing new lines as they are added.",
+      "parts": [
+        {
+          "token": "tail",
+          "role": "command",
+          "meaning": "Show the end of a file."
+        },
+        {
+          "token": "-f",
+          "role": "flag",
+          "meaning": "Follow: keep running and print anything new added to the file."
+        },
+        {
+          "token": "FILE",
+          "role": "typed",
+          "meaning": "The file to watch, for example a log file."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "It doesn't finish on its own. Press Ctrl+C to stop and get your prompt back.",
+        "Use tail -F instead if the file gets replaced (log rotation): it keeps trying by name.",
+        "Use Ctrl+C to get out when you have seen enough."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "Debian man page: tail(1)",
+          "url": "https://manpages.debian.org/trixie/coreutils/tail.1.en.html"
+        }
+      ],
+      "confidence": "medium",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-du",
+      "group": "look",
+      "task": "check how big a file or folder is",
+      "type": "command",
+      "command": "du -sh FOLDER",
+      "keys": null,
+      "short": "du -sh FOLDER",
+      "say": "Prints one total size for a folder and everything inside it, in KB, MB or GB.",
+      "parts": [
+        {
+          "token": "du",
+          "role": "command",
+          "meaning": "Disk usage: measures space used."
+        },
+        {
+          "token": "-s",
+          "role": "flag",
+          "meaning": "Summary: one total line, not a line per sub-folder."
+        },
+        {
+          "token": "-h",
+          "role": "flag",
+          "meaning": "Human-readable sizes, like 340M."
+        },
+        {
+          "token": "FOLDER",
+          "role": "typed",
+          "meaning": "The folder (or file) to measure. Use . for the folder you're in."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "For the size of single files in a folder, ls -lh is easier.",
+        "du counts the space on disk, which can be a bit more than the file's byte count.",
+        "Leave out the name and du measures the current folder (with a line for each sub-folder)."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU coreutils manual: du invocation",
+          "url": "https://www.gnu.org/s/coreutils/manual/html_node/du-invocation.html"
+        },
+        {
+          "name": "GNU coreutils manual: ls, what information is listed",
+          "url": "https://www.gnu.org/s/coreutils/manual/html_node/What-information-is-listed.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-mkdir",
+      "group": "make",
+      "task": "make a new folder",
+      "type": "command",
+      "command": "mkdir NAME",
+      "keys": null,
+      "short": "mkdir NAME",
+      "say": "Creates an empty folder with that name in the current folder.",
+      "parts": [
+        {
+          "token": "mkdir",
+          "role": "command",
+          "meaning": "Make directory (folder)."
+        },
+        {
+          "token": "NAME",
+          "role": "typed",
+          "meaning": "The name for the new folder."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "You get an error if a folder with that name is already there.",
+        "You also get an error if a folder above it is missing. Use mkdir -p for that (next entry)."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU coreutils manual: mkdir invocation",
+          "url": "https://www.gnu.org/software/coreutils/manual/html_node/mkdir-invocation.html"
+        },
+        {
+          "name": "Ubuntu docs: The Linux command line for beginners",
+          "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-mkdir-p",
+      "group": "make",
+      "task": "make a folder inside folders that don't exist yet",
+      "type": "command",
+      "command": "mkdir -p ONE/TWO/THREE",
+      "keys": null,
+      "short": "mkdir -p ONE/TWO/THREE",
+      "say": "Creates the whole chain of folders in one go, making any missing ones along the way.",
+      "parts": [
+        {
+          "token": "mkdir",
+          "role": "command",
+          "meaning": "Make directory (folder)."
+        },
+        {
+          "token": "-p",
+          "role": "flag",
+          "meaning": "Parents: create any missing folders in the path, and don't complain if one already exists."
+        },
+        {
+          "token": "ONE/TWO/THREE",
+          "role": "typed",
+          "meaning": "The path you want. Each name is a folder inside the one before it."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "It is safe to run twice: existing folders are left alone."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU coreutils manual: mkdir invocation",
+          "url": "https://www.gnu.org/software/coreutils/manual/html_node/mkdir-invocation.html"
+        },
+        {
+          "name": "Ubuntu docs: The Linux command line for beginners",
+          "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-touch",
+      "group": "make",
+      "task": "make an empty file",
+      "type": "command",
+      "command": "touch NAME",
+      "keys": null,
+      "short": "touch NAME",
+      "say": "Creates an empty file if there isn't one with that name.",
+      "parts": [
+        {
+          "token": "touch",
+          "role": "command",
+          "meaning": "Makes a new empty file, or updates the 'last changed' time of an existing one."
+        },
+        {
+          "token": "NAME",
+          "role": "typed",
+          "meaning": "The file name to create."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "If the file already exists, its contents are left alone. Only its date is updated.",
+        "Add -c to stop it creating anything: touch -c NAME only updates a file that exists."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU coreutils manual: touch invocation",
+          "url": "https://www.gnu.org/software/coreutils/manual/html_node/touch-invocation.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-cp",
+      "group": "make",
+      "task": "copy a file",
+      "type": "command",
+      "command": "cp -i FROM TO",
+      "keys": null,
+      "short": "cp -i FROM TO",
+      "say": "Makes a copy of a file. FROM stays where it is.",
+      "parts": [
+        {
+          "token": "cp",
+          "role": "command",
+          "meaning": "Copy."
+        },
+        {
+          "token": "-i",
+          "role": "flag",
+          "meaning": "Interactive: ask before replacing a file that already exists at the destination."
+        },
+        {
+          "token": "FROM",
+          "role": "typed",
+          "meaning": "The file you want to copy."
+        },
+        {
+          "token": "TO",
+          "role": "typed",
+          "meaning": "The new name, or a folder to put the copy in."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "If TO is a folder, the copy keeps its original name inside it. If TO is a new name, the copy gets that name.",
+        "Without -i, cp silently replaces an existing file at TO.",
+        "cp won't copy a folder unless you add -r (next entry)."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": "If a file with the destination name already exists, a plain cp replaces it with no warning. The -i flag makes it ask first.",
+      "destructive": true,
+      "source": [
+        {
+          "name": "GNU coreutils manual: cp invocation",
+          "url": "https://www.gnu.org/software/coreutils/manual/html_node/cp-invocation.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-cp-r",
+      "group": "make",
+      "task": "copy a whole folder",
+      "type": "command",
+      "command": "cp -r FROM TO",
+      "keys": null,
+      "short": "cp -r FROM TO",
+      "say": "Copies a folder and everything inside it.",
+      "parts": [
+        {
+          "token": "cp",
+          "role": "command",
+          "meaning": "Copy."
+        },
+        {
+          "token": "-r",
+          "role": "flag",
+          "meaning": "Recursive: go into the folder and copy everything under it."
+        },
+        {
+          "token": "FROM",
+          "role": "typed",
+          "meaning": "The folder to copy."
+        },
+        {
+          "token": "TO",
+          "role": "typed",
+          "meaning": "Where the copy goes (a new folder name)."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Without -r, cp refuses to copy a folder.",
+        "Add -i to be asked before any file is replaced: cp -ri FROM TO"
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": "Files with the same name inside TO are replaced without asking, unless you add -i.",
+      "destructive": true,
+      "source": [
+        {
+          "name": "GNU coreutils manual: cp invocation",
+          "url": "https://www.gnu.org/software/coreutils/manual/html_node/cp-invocation.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-mv",
+      "group": "make",
+      "task": "move or rename a file",
+      "type": "command",
+      "command": "mv -i OLD NEW",
+      "keys": null,
+      "short": "mv -i OLD NEW",
+      "say": "Renames a file, or moves it to another folder. There is no separate rename command.",
+      "parts": [
+        {
+          "token": "mv",
+          "role": "command",
+          "meaning": "Move, which is also how you rename."
+        },
+        {
+          "token": "-i",
+          "role": "flag",
+          "meaning": "Interactive: ask before replacing a file that already exists."
+        },
+        {
+          "token": "OLD",
+          "role": "typed",
+          "meaning": "The file or folder you're moving or renaming."
+        },
+        {
+          "token": "NEW",
+          "role": "typed",
+          "meaning": "The new name, or a folder to move it into."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Same folder, new name = rename. Different folder = move.",
+        "It works on folders too, with no -r needed.",
+        "Move several things at once by putting a folder last: mv a.txt b.txt docs/"
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": "If NEW already exists, a plain mv replaces it and the old contents are gone. -i makes it ask first.",
+      "destructive": true,
+      "source": [
+        {
+          "name": "GNU coreutils manual: mv invocation",
+          "url": "https://www.gnu.org/software/coreutils/manual/html_node/mv-invocation.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-spaces",
+      "group": "make",
+      "task": "use a file name that has spaces in it",
+      "type": "command",
+      "command": "cat 'MY FILE.txt'",
+      "keys": null,
+      "short": "cat 'MY FILE.txt'",
+      "say": "Wraps the name in quotes so the shell treats it as one name, not two.",
+      "parts": [
+        {
+          "token": "cat",
+          "role": "command",
+          "meaning": "Any command works the same way. cat is just the example."
+        },
+        {
+          "token": "'MY FILE.txt'",
+          "role": "typed",
+          "meaning": "The full name inside single quotes (double quotes also work)."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Without quotes, the shell splits at each space and thinks you named two files.",
+        "The other way: put a backslash before each space, like MY\\ FILE.txt. The backslash says 'treat the next character as plain text'.",
+        "Easiest of all is to avoid spaces: use dashes or underscores when you name files."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU Bash manual: Escape Character",
+          "url": "https://www.gnu.org/s/bash/manual/html_node/Escape-Character.html"
+        },
+        {
+          "name": "GNU Bash manual: Quoting",
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Quoting.html"
+        }
+      ],
+      "confidence": "medium",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-dash-name",
+      "group": "make",
+      "task": "use a file name that starts with a dash",
+      "type": "command",
+      "command": "ls -- -FILENAME",
+      "keys": null,
+      "short": "ls -- -FILENAME",
+      "say": "Tells the command that options have ended, so a name starting with a dash is read as a file name.",
+      "parts": [
+        {
+          "token": "ls",
+          "role": "command",
+          "meaning": "Any command works the same way. ls is the safe example."
+        },
+        {
+          "token": "--",
+          "role": "flag",
+          "meaning": "Two dashes mean 'no more options after this point'."
+        },
+        {
+          "token": "-FILENAME",
+          "role": "typed",
+          "meaning": "The file whose name starts with a dash."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Without the --, the command thinks -FILENAME is an option and gives an error.",
+        "Another way is to give the path starting with ./ like ./-FILENAME. Then the name no longer starts with a dash.",
+        "The -- rule is in the GNU coreutils manual. The ./ trick is a standard side effect of how relative paths work."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU coreutils manual: Common options",
+          "url": "https://www.gnu.org/s/coreutils/manual/html_node/Common-options.html"
+        },
+        {
+          "name": "man7.org path_resolution(7)",
+          "url": "https://www.man7.org/linux/man-pages/man7/path_resolution.7.html"
+        }
+      ],
+      "confidence": "medium",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-case",
+      "group": "make",
+      "task": "know that capital letters matter in names",
+      "type": "info",
+      "command": null,
+      "keys": null,
+      "short": "Case sensitive names",
+      "say": "On Linux, Notes.txt, notes.txt and NOTES.TXT are three different files.",
+      "parts": [],
+      "notes": [
+        "If a command says 'No such file or directory' and you're sure the file is there, check the capitals.",
+        "The same goes for commands themselves: LS is not ls.",
+        "Simplest habit: use lowercase names."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "Ubuntu docs: The Linux command line for beginners",
+          "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+        }
+      ],
+      "confidence": "medium",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-nano-open",
+      "group": "edit",
+      "task": "open a file to edit it",
+      "type": "command",
+      "command": "nano FILE",
+      "keys": null,
+      "short": "nano FILE",
+      "say": "Opens the file in nano, a simple text editor that works in the terminal. If the file doesn't exist, you get a blank new one with that name.",
+      "parts": [
+        {
+          "token": "nano",
+          "role": "command",
+          "meaning": "The beginner-friendly terminal text editor."
+        },
+        {
+          "token": "FILE",
+          "role": "typed",
+          "meaning": "The file to open or create."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Type to edit. The arrow keys move the cursor.",
+        "The bar at the bottom lists the main shortcuts. ^ means the Ctrl key, so ^X is Ctrl+X.",
+        "Ctrl+G opens help. Ctrl+K cuts a line, Ctrl+U pastes it, Ctrl+W searches.",
+        "Ctrl+X leaves nano (see next entry)."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU nano manual",
+          "url": "https://nano-editor.org/dist/v7/nano.html"
+        },
+        {
+          "name": "Ubuntu Community Help Wiki: Nano",
+          "url": "https://help.ubuntu.com/community/Nano"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-nano-save",
+      "group": "edit",
+      "task": "save and leave nano",
+      "type": "keys",
+      "command": "Ctrl+O then Ctrl+X",
+      "keys": [
+        [
+          "Ctrl",
+          "O"
+        ],
+        [
+          "Ctrl",
+          "X"
+        ]
+      ],
+      "short": "Ctrl+O, Ctrl+X",
+      "say": "Ctrl+O saves the file (Write Out). Ctrl+X closes nano.",
+      "parts": [
+        {
+          "token": "Ctrl+O",
+          "role": "key",
+          "meaning": "Write Out: saves. It asks you for the file name to write to."
+        },
+        {
+          "token": "Ctrl+X",
+          "role": "key",
+          "meaning": "Exit nano. If you have unsaved changes it asks whether to save first."
+        }
+      ],
+      "notes": [
+        "The exit question: press Y to save or N to leave without saving.",
+        "Saving first with Ctrl+O is not strictly needed, since Ctrl+X will offer to save, but it keeps you safe.",
+        "If you edit a file by mistake, Ctrl+X then N leaves the file as it was."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": "Saving replaces the file's old contents with what is on screen.",
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU nano manual",
+          "url": "https://nano-editor.org/dist/v7/nano.html"
+        },
+        {
+          "name": "Ubuntu Community Help Wiki: Nano",
+          "url": "https://help.ubuntu.com/community/Nano"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-redirect",
+      "group": "edit",
+      "task": "send a command's output into a file",
+      "type": "command",
+      "command": "ls > FILENAME",
+      "keys": null,
+      "short": "ls > FILENAME",
+      "say": "Runs the command but puts its output in a file instead of on the screen. Any old contents of the file are wiped.",
+      "parts": [
+        {
+          "token": "ls",
+          "role": "command",
+          "meaning": "Any command works. ls is just the example."
+        },
+        {
+          "token": ">",
+          "role": "typed",
+          "meaning": "Send the output into the file that follows, starting the file from scratch."
+        },
+        {
+          "token": "FILENAME",
+          "role": "typed",
+          "meaning": "The file to write to. It is created if missing."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "Use >> to add to the end instead (next entry).",
+        "You can put it after any command, for example ls -l > list.txt."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": "A single > empties the file first. If FILENAME already exists, everything in it is lost. Check the name twice, or use >> to add instead.",
+      "destructive": true,
+      "source": [
+        {
+          "name": "GNU Bash manual: Redirections",
+          "url": "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "f-append",
+      "group": "edit",
+      "task": "add to the end of a file without wiping it",
+      "type": "command",
+      "command": "ls >> FILENAME",
+      "keys": null,
+      "short": "ls >> FILENAME",
+      "say": "Runs the command and adds its output to the end of the file. What was already in there stays.",
+      "parts": [
+        {
+          "token": "ls",
+          "role": "command",
+          "meaning": "Any command works. ls is just the example."
+        },
+        {
+          "token": ">>",
+          "role": "typed",
+          "meaning": "Add the output to the end of the file that follows."
+        },
+        {
+          "token": "FILENAME",
+          "role": "typed",
+          "meaning": "The file to add to. It is created if missing."
+        }
+      ],
+      "notes": [
+        "Replace the CAPITAL words with your own names.",
+        "One arrow > overwrites. Two arrows >> adds. Mixing them up is a classic way to lose a file.",
+        "Handy for building up a log or notes file over time."
+      ],
+      "contexts": [
+        "all"
+      ],
+      "caution": null,
+      "destructive": false,
+      "source": [
+        {
+          "name": "GNU Bash manual: Redirections",
+          "url": "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+        }
+      ],
+      "confidence": "high",
+      "checked": "2026-12-07"
+    }
+  ]
+}

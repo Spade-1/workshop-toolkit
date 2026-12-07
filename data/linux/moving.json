@@ -1,0 +1,240 @@
+{
+ "entries": [
+  {
+   "id": "nav-where",
+   "group": "where",
+   "task": "Where am I?",
+   "type": "command",
+   "command": "pwd",
+   "keys": null,
+   "short": null,
+   "say": "Prints the full address of the folder you're in, from the top of the tree down.",
+   "parts": [
+    {
+     "token": "pwd",
+     "role": "command",
+     "meaning": "Print Working Directory. Linux says 'directory' where Windows says 'folder'."
+    }
+   ],
+   "notes": [
+    "Your prompt often shows just the last folder name. This shows the whole path, for example /home/yourname/projects."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Shell Builtin Commands",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html"
+    },
+    {
+     "name": "Ubuntu bash source – builtins/cd.def",
+     "url": "https://bazaar.launchpad.net/~ubuntu-branches/ubuntu/trusty/bash/trusty-security/revision/67/builtins/cd.def"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "nav-look",
+   "group": "where",
+   "task": "What's in this folder?",
+   "type": "command",
+   "command": "ls",
+   "keys": null,
+   "short": null,
+   "say": "Lists the files and folders in the folder you're in.",
+   "parts": [
+    {
+     "token": "ls",
+     "role": "command",
+     "meaning": "LiSt. Shows what is in a folder."
+    }
+   ],
+   "notes": [
+    "Put a folder path after it to look in that folder instead. With nothing after it, ls looks at the folder you're in."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU coreutils – ls",
+     "url": "https://www.gnu.org/software/coreutils/ls"
+    },
+    {
+     "name": "ls(1) – man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/ls.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "nav-up",
+   "group": "where",
+   "task": "Go up one folder (back out of this one)",
+   "type": "command",
+   "command": "cd ..",
+   "keys": null,
+   "short": null,
+   "say": "Moves you one step up the tree, into the folder this one sits inside.",
+   "parts": [
+    {
+     "token": "cd",
+     "role": "command",
+     "meaning": "Change Directory. Moves you into another folder."
+    },
+    {
+     "token": "..",
+     "role": "argument",
+     "meaning": "Two dots mean 'the folder above this one' (the parent)."
+    }
+   ],
+   "notes": [
+    "Linux has no Back button. cd .. takes you up a level; cd - (below) takes you back to the last folder you were in.",
+    "There is a space between cd and the two dots."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Shell Builtin Commands",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html"
+    },
+    {
+     "name": "Linux man-pages – path_resolution(7)",
+     "url": "https://man.archlinux.org/man/path_resolution.7.en"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "nav-back",
+   "group": "where",
+   "task": "Go back to the folder I was just in",
+   "type": "command",
+   "command": "cd -",
+   "keys": null,
+   "short": null,
+   "say": "Jumps back to the previous folder, like a Back button. It prints the folder it took you to.",
+   "parts": [
+    {
+     "token": "cd",
+     "role": "command",
+     "meaning": "Change Directory."
+    },
+    {
+     "token": "-",
+     "role": "argument",
+     "meaning": "A lone dash means 'the folder I was in before this one'."
+    }
+   ],
+   "notes": [
+    "Run it again to flip back and forth between two folders."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Shell Builtin Commands",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html"
+    },
+    {
+     "name": "bash built-in commands man page (cd, OLDPWD)",
+     "url": "https://www.unix.com/man-page/centos/1/cd/"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "nav-home",
+   "group": "where",
+   "task": "Go to my home folder",
+   "type": "command",
+   "command": "cd",
+   "keys": null,
+   "short": "cd  (or  cd ~)",
+   "say": "With nothing after it, cd takes you to your home folder.",
+   "parts": [
+    {
+     "token": "cd",
+     "role": "command",
+     "meaning": "Change Directory. With no folder given, it goes to your home folder."
+    }
+   ],
+   "notes": [
+    "cd ~ does the same thing. The ~ (tilde) is shorthand for your home folder, so cd ~/Downloads would go to the Downloads folder inside it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "bash-builtins(7) – Debian manpages",
+     "url": "https://dyn.manpages.debian.org/buster/bash/bash-builtins.7.en.html"
+    },
+    {
+     "name": "GNU Bash manual – Tilde Expansion",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Tilde-Expansion.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "nav-top",
+   "group": "where",
+   "task": "Go to the very top of the folder tree",
+   "type": "command",
+   "command": "cd /",
+   "keys": null,
+   "short": null,
+   "say": "Takes you to the root folder, the top that every other folder sits under.",
+   "parts": [
+    {
+     "token": "cd",
+     "role": "command",
+     "meaning": "Change Directory."
+    },
+    {
+     "token": "/",
+     "role": "argument",
+     "meaning": "A single slash is the root: the top of the whole tree. A path that starts with / always begins there."
+    }
+   ],
+   "notes": [],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual – Shell Builtin Commands",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html"
+    },
+    {
+     "name": "path_resolution(7) – Debian manpages",
+     "url": "https://manpages.debian.org/trixie/manpages/path_resolution.7.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  }
+ ]
+}

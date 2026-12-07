@@ -1,0 +1,1447 @@
+{
+ "entries": [
+  {
+   "id": "n-ps-aux",
+   "group": "procs",
+   "task": "see every program running right now",
+   "type": "command",
+   "command": "ps aux",
+   "keys": null,
+   "short": "list all processes",
+   "say": "Prints a snapshot list of every program running on the machine, whoever owns it.",
+   "parts": [
+    {
+     "token": "ps",
+     "role": "command",
+     "meaning": "Short for 'process status'. Prints a list of running programs once, then stops."
+    },
+    {
+     "token": "aux",
+     "role": "flag",
+     "meaning": "Three letters with no dash: a = include other people's programs, u = show the owner and CPU/memory columns, x = include programs not attached to a terminal."
+    }
+   ],
+   "notes": [
+    "Alternative that does the same job: ps -ef (-e = every process, -f = full details).",
+    "The man page says to avoid ps -aux with a dash because it mixes two styles; type it as aux with no dash.",
+    "The list is long. Add | less to scroll it (q to quit).",
+    "To find one program by name, use pgrep -a (covered in the Stuck guide).",
+    "Stopping a program is covered elsewhere in the cheat sheet."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "ps(1) man page (man7.org)",
+     "url": "https://www.man7.org/linux/man-pages/man1/ps.1.html"
+    },
+    {
+     "name": "ps(1) man page, Debian (EXAMPLES)",
+     "url": "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-top",
+   "group": "procs",
+   "task": "watch what is using the CPU and memory, live",
+   "type": "command",
+   "command": "top",
+   "keys": null,
+   "short": "live view",
+   "say": "Opens a live screen that refreshes every few seconds showing which programs are busiest.",
+   "parts": [
+    {
+     "token": "top",
+     "role": "command",
+     "meaning": "Live process viewer. It keeps updating until you quit it."
+    }
+   ],
+   "notes": [
+    "Quit with q (Ctrl+C also works).",
+    "The top lines show how long the machine has been up and the load average for 1, 5 and 15 minutes, plus memory.",
+    "Inside top: press h or ? for help. The < and > keys move the sort column.",
+    "Handy tip: leave it with q, do not close the terminal window on a server."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "top(1) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/top.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-htop",
+   "group": "procs",
+   "task": "use a nicer live view (htop)",
+   "type": "command",
+   "command": "htop",
+   "keys": null,
+   "short": "friendlier top",
+   "say": "Opens htop, a friendlier live process viewer with scrolling and mouse support.",
+   "parts": [
+    {
+     "token": "htop",
+     "role": "command",
+     "meaning": "An extra program that works like top but easier to read and scroll."
+    }
+   ],
+   "notes": [
+    "htop is an optional extra, not always installed. If you get 'command not found', install it with your package manager first.",
+    "Quit with q or F10.",
+    "F6 chooses the sort column and F4 filters the list.",
+    "F9 in htop is a kill menu. Be careful which process is highlighted.",
+    "Confidence is medium because the man page does not say whether htop comes pre-installed."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "htop(1) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/htop.1.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-systemctl-status",
+   "group": "services",
+   "task": "check whether a service is running",
+   "type": "command",
+   "command": "systemctl status NAME",
+   "keys": null,
+   "short": "service status",
+   "say": "Shows whether a service is running, and the last few log lines from it.",
+   "parts": [
+    {
+     "token": "systemctl",
+     "role": "command",
+     "meaning": "The tool that controls services on systemd machines."
+    },
+    {
+     "token": "status",
+     "role": "argument",
+     "meaning": "Show the current state of one service."
+    },
+    {
+     "token": "NAME",
+     "role": "typed",
+     "meaning": "The service name, for example ssh or nginx."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "It shows 10 recent log lines by default, then you are back at the prompt (or in a pager: press q).",
+    "Look for 'active (running)' in green, or 'failed' in red."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "systemctl(1) man page (freedesktop.org, systemd 259)",
+     "url": "https://www.freedesktop.org/software/systemd/man/259/systemctl.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-systemctl-start",
+   "group": "services",
+   "task": "start or restart a service",
+   "type": "command",
+   "command": "sudo systemctl restart NAME",
+   "keys": null,
+   "short": "start / restart",
+   "say": "Starts a service, or stops and starts it again so it picks up new settings.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the next command with administrator rights."
+    },
+    {
+     "token": "systemctl",
+     "role": "command",
+     "meaning": "The tool that controls services."
+    },
+    {
+     "token": "restart",
+     "role": "argument",
+     "meaning": "Stop then start the service. If it was not running, it just starts."
+    },
+    {
+     "token": "NAME",
+     "role": "typed",
+     "meaning": "The service name."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "To only start a service, use start in place of restart.",
+    "Starting does not make it come back after a reboot. That is what enable does.",
+    "The man page does not spell out the need for sudo. Starting a system service as a normal user is normally refused."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Do not restart ssh or the network service while you are connected over SSH unless you have another way in. A restart can drop your session.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "systemctl(1) man page (freedesktop.org, systemd 259)",
+     "url": "https://www.freedesktop.org/software/systemd/man/259/systemctl.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-systemctl-stop",
+   "group": "services",
+   "task": "stop a service",
+   "type": "command",
+   "command": "sudo systemctl stop NAME",
+   "keys": null,
+   "short": "stop service",
+   "say": "Shuts down a running service for now. It will start again after a reboot if it is enabled.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the command as administrator."
+    },
+    {
+     "token": "systemctl",
+     "role": "command",
+     "meaning": "The tool that controls services."
+    },
+    {
+     "token": "stop",
+     "role": "argument",
+     "meaning": "Shut the service down now."
+    },
+    {
+     "token": "NAME",
+     "role": "typed",
+     "meaning": "The service name."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "stop does not stop it coming back at boot. Use disable for that.",
+    "The man page does not spell out the need for sudo, but system services normally need it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "If you stop ssh (or the service your remote session depends on) while connected over SSH, you lock yourself out and need physical access to fix it.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "systemctl(1) man page (freedesktop.org, systemd 259)",
+     "url": "https://www.freedesktop.org/software/systemd/man/259/systemctl.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-systemctl-enable",
+   "group": "services",
+   "task": "make a service start at every boot",
+   "type": "command",
+   "command": "sudo systemctl enable NAME",
+   "keys": null,
+   "short": "start at boot",
+   "say": "Sets a service to start automatically at boot. It does not start it right now.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the command as administrator."
+    },
+    {
+     "token": "systemctl",
+     "role": "command",
+     "meaning": "The tool that controls services."
+    },
+    {
+     "token": "enable",
+     "role": "argument",
+     "meaning": "Turn on start-at-boot."
+    },
+    {
+     "token": "NAME",
+     "role": "typed",
+     "meaning": "The service name."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "enable and start are separate jobs: enable = next boot, start = right now.",
+    "Add --now to do both in one go: sudo systemctl enable --now NAME.",
+    "The man page does not spell out the need for sudo, but changing boot settings normally needs it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "systemctl(1) man page (freedesktop.org, systemd 259)",
+     "url": "https://www.freedesktop.org/software/systemd/man/259/systemctl.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-systemctl-disable",
+   "group": "services",
+   "task": "stop a service starting at boot",
+   "type": "command",
+   "command": "sudo systemctl disable NAME",
+   "keys": null,
+   "short": "no start at boot",
+   "say": "Stops a service starting automatically at boot. It does not stop it if it is running now.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the command as administrator."
+    },
+    {
+     "token": "systemctl",
+     "role": "command",
+     "meaning": "The tool that controls services."
+    },
+    {
+     "token": "disable",
+     "role": "argument",
+     "meaning": "Turn off start-at-boot. Does not stop the running service."
+    },
+    {
+     "token": "NAME",
+     "role": "typed",
+     "meaning": "The service name."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "To stop it now as well, add --now, or run stop separately."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Do not disable ssh or networking on a machine you only reach remotely. After the next reboot you could not get back in.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "systemctl(1) man page (freedesktop.org, systemd 259)",
+     "url": "https://www.freedesktop.org/software/systemd/man/259/systemctl.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-systemctl-failed",
+   "group": "services",
+   "task": "list services that have failed",
+   "type": "command",
+   "command": "systemctl --failed",
+   "keys": null,
+   "short": "failed services",
+   "say": "Lists every service that tried to run and failed.",
+   "parts": [
+    {
+     "token": "systemctl",
+     "role": "command",
+     "meaning": "The tool that controls services."
+    },
+    {
+     "token": "--failed",
+     "role": "flag",
+     "meaning": "Only show units in the failed state."
+    }
+   ],
+   "notes": [
+    "No sudo needed to look.",
+    "An empty result means nothing has failed.",
+    "Then use systemctl status NAME and journalctl -u NAME to find out why."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "systemctl(1) man page (freedesktop.org, systemd 259)",
+     "url": "https://www.freedesktop.org/software/systemd/man/259/systemctl.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-journalctl-unit",
+   "group": "services",
+   "task": "read a service's log",
+   "type": "command",
+   "command": "sudo journalctl -u NAME -e",
+   "keys": null,
+   "short": "service log",
+   "say": "Opens the log for one service, already jumped to the newest lines at the bottom.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Lets you read the whole log. Normal users can only read their own."
+    },
+    {
+     "token": "journalctl",
+     "role": "command",
+     "meaning": "The tool that reads the system log."
+    },
+    {
+     "token": "-u",
+     "role": "flag",
+     "meaning": "Only show messages for one service (unit)."
+    },
+    {
+     "token": "NAME",
+     "role": "typed",
+     "meaning": "The service name."
+    },
+    {
+     "token": "-e",
+     "role": "flag",
+     "meaning": "Jump to the end of the log, where the newest lines are."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "It opens in a pager called less. Press q to quit, Space for next page, b for back, G for the end.",
+    "The man page says root and members of the systemd-journal, adm or wheel groups can read all logs. If you are in one of those, sudo is not needed."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "journalctl(1) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+    },
+    {
+     "name": "less(1) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/less.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-journalctl-follow",
+   "group": "services",
+   "task": "watch a service's log live",
+   "type": "command",
+   "command": "sudo journalctl -u NAME -f",
+   "keys": null,
+   "short": "live log",
+   "say": "Shows the latest log lines for a service and keeps printing new ones as they arrive.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Lets you read the whole log."
+    },
+    {
+     "token": "journalctl",
+     "role": "command",
+     "meaning": "The tool that reads the system log."
+    },
+    {
+     "token": "-u",
+     "role": "flag",
+     "meaning": "Only this service."
+    },
+    {
+     "token": "NAME",
+     "role": "typed",
+     "meaning": "The service name."
+    },
+    {
+     "token": "-f",
+     "role": "flag",
+     "meaning": "Follow: keep waiting for new lines."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "Stop it with Ctrl+C.",
+    "Good for watching a service while you restart it in a second window."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "journalctl(1) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-journalctl-since",
+   "group": "services",
+   "task": "read only recent log lines",
+   "type": "command",
+   "command": "sudo journalctl -u NAME --since today",
+   "keys": null,
+   "short": "recent log",
+   "say": "Shows only log lines from a service since the start of today.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Lets you read the whole log."
+    },
+    {
+     "token": "journalctl",
+     "role": "command",
+     "meaning": "The tool that reads the system log."
+    },
+    {
+     "token": "-u",
+     "role": "flag",
+     "meaning": "Only this service."
+    },
+    {
+     "token": "NAME",
+     "role": "typed",
+     "meaning": "The service name."
+    },
+    {
+     "token": "--since",
+     "role": "flag",
+     "meaning": "Only show lines after this time."
+    },
+    {
+     "token": "today",
+     "role": "argument",
+     "meaning": "Midnight today. Also accepted: yesterday, now, or a date such as 2026-12-07 09:00."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "If you leave the time off a date, it counts as 00:00:00. If you leave the date off, it means today.",
+    "Opens in a pager. Press q to quit."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "journalctl(1) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-wsl-systemd",
+   "group": "services",
+   "task": "turn on systemd in WSL",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "WSL and systemd",
+   "say": "On WSL, systemctl only works if systemd is switched on, which takes a one-off setting and a restart of WSL.",
+   "parts": [],
+   "notes": [
+    "Check your WSL version with wsl --version in PowerShell. Microsoft says you need 0.67.6 or newer, otherwise run wsl --update.",
+    "Inside Ubuntu, edit /etc/wsl.conf and add the two lines [boot] and systemd=true.",
+    "Then run wsl.exe --shutdown in PowerShell and reopen Ubuntu.",
+    "Check with systemctl status. It should show a running state.",
+    "On Debian, Ubuntu or Kali, Microsoft also says to make sure the systemd-sysv package is installed."
+   ],
+   "contexts": [
+    "desktop"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "Microsoft Learn: Use systemd to manage Linux services with WSL",
+     "url": "https://learn.microsoft.com/en-us/windows/wsl/systemd"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-ip-addr",
+   "group": "net",
+   "task": "see this machine's IP address",
+   "type": "command",
+   "command": "ip a",
+   "keys": null,
+   "short": "my IP address",
+   "say": "Lists each network connection on the machine and the IP address it has.",
+   "parts": [
+    {
+     "token": "ip",
+     "role": "command",
+     "meaning": "The tool for looking at and changing network settings."
+    },
+    {
+     "token": "a",
+     "role": "argument",
+     "meaning": "Short for address. ip addr and ip address mean the same."
+    }
+   ],
+   "notes": [
+    "Look for the line starting 'inet' under your connection (for example eth0, enp3s0 or wlan0). Ignore lo, the machine talking to itself.",
+    "For a short table, use ip -br a.",
+    "ip a only shows, it does not change anything."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "ip-address(8) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+    },
+    {
+     "name": "ip(8) man page (man7.org)",
+     "url": "https://www.man7.org/linux/man-pages/man8/ip.8.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-hostname-i",
+   "group": "net",
+   "task": "print just my IP address",
+   "type": "command",
+   "command": "hostname -I",
+   "keys": null,
+   "short": "IP addresses only",
+   "say": "Prints this machine's IP addresses on one line, nothing else.",
+   "parts": [
+    {
+     "token": "hostname",
+     "role": "command",
+     "meaning": "Normally shows the machine's name."
+    },
+    {
+     "token": "-I",
+     "role": "flag",
+     "meaning": "Capital i. Print every address configured on the machine."
+    }
+   ],
+   "notes": [
+    "It leaves out the loopback address and IPv6 link-local ones.",
+    "Use capital I. The man page warns against lowercase -i because it depends on the name resolving.",
+    "The order of addresses is not guaranteed. If you have several, use ip a to see which is which."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "hostname(1) man page (Debian)",
+     "url": "https://manpages.debian.org/trixie/hostname/hostname.1.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-ping",
+   "group": "net",
+   "task": "check the network is up",
+   "type": "command",
+   "command": "ping -c 4 HOST",
+   "keys": null,
+   "short": "is network up",
+   "say": "Sends 4 test packets to another machine and tells you if it answers.",
+   "parts": [
+    {
+     "token": "ping",
+     "role": "command",
+     "meaning": "Sends small test packets and waits for replies."
+    },
+    {
+     "token": "-c",
+     "role": "flag",
+     "meaning": "Count: stop after this many packets."
+    },
+    {
+     "token": "4",
+     "role": "argument",
+     "meaning": "Send 4 packets."
+    },
+    {
+     "token": "HOST",
+     "role": "typed",
+     "meaning": "A name like example.com or an IP address like 192.168.1.1."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "Without -c, ping carries on until you press Ctrl+C, then prints a summary.",
+    "Try your router's address first. If that works but a website name does not, it is probably a DNS problem.",
+    "'Replies' means the path works. 100% packet loss means no answer (could also be blocked by a firewall).",
+    "Confidence is medium because the man pages imply, but do not state outright, that ping runs until interrupted."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "ping(8) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man8/ping.8.html"
+    },
+    {
+     "name": "ping(8) man page (Debian)",
+     "url": "https://manpages.debian.org/testing/iputils-ping/ping.8.en.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-ss-listening",
+   "group": "net",
+   "task": "see what is listening on this machine",
+   "type": "command",
+   "command": "sudo ss -tulpn",
+   "keys": null,
+   "short": "listening ports",
+   "say": "Lists every program waiting for network connections, with the port number and program name.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Needed to see program names for other users' services."
+    },
+    {
+     "token": "ss",
+     "role": "command",
+     "meaning": "Shows network sockets (connections and listeners)."
+    },
+    {
+     "token": "-t",
+     "role": "flag",
+     "meaning": "TCP connections."
+    },
+    {
+     "token": "-u",
+     "role": "flag",
+     "meaning": "UDP connections."
+    },
+    {
+     "token": "-l",
+     "role": "flag",
+     "meaning": "Only ones listening, waiting for a connection."
+    },
+    {
+     "token": "-p",
+     "role": "flag",
+     "meaning": "Show which program owns each one."
+    },
+    {
+     "token": "-n",
+     "role": "flag",
+     "meaning": "Show port numbers, not names."
+    }
+   ],
+   "notes": [
+    "The five letters are one bundle: -tulpn is the same as -t -u -l -p -n.",
+    "Look at the Local Address column. 0.0.0.0 or [::] means open to the network; 127.0.0.1 means this machine only.",
+    "Without sudo it still runs, but you see less detail. The ss man page does not say exactly what is hidden, so this part rests on a secondary guide."
+   ],
+   "contexts": [
+    "server",
+    "security"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "ss(8) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+    },
+    {
+     "name": "Akamai/Linode guide: ss (secondary)",
+     "url": "https://www.akamai.com/cloud/guides/ss/"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-dns-check",
+   "group": "net",
+   "task": "check a name turns into an IP address",
+   "type": "command",
+   "command": "getent hosts NAME",
+   "keys": null,
+   "short": "DNS lookup",
+   "say": "Looks up a name the same way the system does, and prints the IP address it finds.",
+   "parts": [
+    {
+     "token": "getent",
+     "role": "command",
+     "meaning": "Looks things up in the system's own databases."
+    },
+    {
+     "token": "hosts",
+     "role": "argument",
+     "meaning": "The database of machine names."
+    },
+    {
+     "token": "NAME",
+     "role": "typed",
+     "meaning": "A name like example.com."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "If it prints nothing and exits with status 2, the name was not found.",
+    "On machines using systemd-resolved, resolvectl query NAME does the same job. It needs systemd-resolved to be running."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "getent(1) man page (man7.org)",
+     "url": "https://www.man7.org/linux/man-pages/man1/getent.1.html"
+    },
+    {
+     "name": "resolvectl(1) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/resolvectl.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-curl-head",
+   "group": "net",
+   "task": "test a web address",
+   "type": "command",
+   "command": "curl -I URL",
+   "keys": null,
+   "short": "test a web address",
+   "say": "Asks a web server for just its header, so you see if it answers and with what status, without downloading the page.",
+   "parts": [
+    {
+     "token": "curl",
+     "role": "command",
+     "meaning": "Fetches things from web addresses."
+    },
+    {
+     "token": "-I",
+     "role": "flag",
+     "meaning": "Capital i. Get the headers only."
+    },
+    {
+     "token": "URL",
+     "role": "typed",
+     "meaning": "The full address, for example https://example.com."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "The first line shows the status, for example 200 means fine, 404 means not found.",
+    "If it shows a redirect (3xx), add -L to follow it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "curl(1) man page (FreeBSD)",
+     "url": "https://man.freebsd.org/curl/1"
+    },
+    {
+     "name": "curl docs: manual (curl.se)",
+     "url": "https://curl.se/docs/manual.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-curl-download",
+   "group": "net",
+   "task": "download a file",
+   "type": "command",
+   "command": "curl -O URL",
+   "keys": null,
+   "short": "download a file",
+   "say": "Downloads the file at the web address into the current folder, keeping its name.",
+   "parts": [
+    {
+     "token": "curl",
+     "role": "command",
+     "meaning": "Fetches things from web addresses."
+    },
+    {
+     "token": "-O",
+     "role": "flag",
+     "meaning": "Capital o. Save it using the same file name as on the server."
+    },
+    {
+     "token": "URL",
+     "role": "typed",
+     "meaning": "The full address of the file."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "It fails if the address has no file name at the end.",
+    "Add -L if the link redirects.",
+    "wget URL is an alternative on many systems but is not always installed."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "curl docs: manual (curl.se)",
+     "url": "https://curl.se/docs/manual.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-scp",
+   "group": "net",
+   "task": "copy a file to another machine",
+   "type": "command",
+   "command": "scp FILE USER@HOST:PATH",
+   "keys": null,
+   "short": "copy over network",
+   "say": "Copies a file from this machine to another over SSH.",
+   "parts": [
+    {
+     "token": "scp",
+     "role": "command",
+     "meaning": "Secure copy, using SSH."
+    },
+    {
+     "token": "FILE",
+     "role": "typed",
+     "meaning": "The file on this machine."
+    },
+    {
+     "token": "USER@HOST:PATH",
+     "role": "typed",
+     "meaning": "Who you log in as, the machine, then a colon, then the folder to put it in."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "To copy the other way, swap the two: scp USER@HOST:PATH/FILE . (the dot means here).",
+    "Add -r to copy a whole folder.",
+    "It asks for your password or key passphrase, as ssh does.",
+    "If the port is not 22, use capital -P with the number."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "The scp man page does not say what happens if a file with that name already exists there, so check the destination name first.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "scp(1) man page (OpenBSD, OpenSSH)",
+     "url": "https://man.openbsd.org/scp"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-find-board-ip",
+   "group": "net",
+   "task": "find the IP of a headless board",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "find a board's IP",
+   "say": "A board with no screen gets its address from your router, so you find the address by looking on your network.",
+   "parts": [],
+   "notes": [
+    "Armbian's guide points to Angry IP Scanner (angryip.org), a network scanner, to find the board's IP.",
+    "Armbian says the first boot on a slow SD card can take up to two minutes with DHCP, so wait before you start hunting.",
+    "Your router's list of connected devices usually shows it too. Armbian's guide does not mention this, so it is general advice.",
+    "Armbian's guide does not mention using a name like hostname.local, so it is left out here."
+   ],
+   "contexts": [
+    "embedded"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "Armbian docs: First boot and login",
+     "url": "https://docs.armbian.com/getting-started/first-boot-and-login/"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-ssh-login",
+   "group": "ssh",
+   "task": "log in to another machine",
+   "type": "command",
+   "command": "ssh USER@HOST",
+   "keys": null,
+   "short": "SSH in",
+   "say": "Opens a text session on another machine as the user you name.",
+   "parts": [
+    {
+     "token": "ssh",
+     "role": "command",
+     "meaning": "Secure shell: a remote terminal."
+    },
+    {
+     "token": "USER",
+     "role": "typed",
+     "meaning": "Your account name on the other machine."
+    },
+    {
+     "token": "@",
+     "role": "argument",
+     "meaning": "Joins the user and the machine."
+    },
+    {
+     "token": "HOST",
+     "role": "typed",
+     "meaning": "The machine's name or IP address."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "The first time, you get a question about the machine's key. See the host key entry.",
+    "If SSH listens on another port, add -p and the number."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "ssh(1) man page (Debian, OpenSSH)",
+     "url": "https://manpages.debian.org/unstable/openssh-client-gssapi/ssh.1.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-ssh-hostkey",
+   "group": "ssh",
+   "task": "understand the first-connection question",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "host key question",
+   "say": "The first time you connect, ssh shows the other machine's key fingerprint and asks you to confirm you trust it.",
+   "parts": [],
+   "notes": [
+    "It is checking you are talking to the right machine. Compare the fingerprint with one you trust if you can.",
+    "If you accept, ssh saves the key in ~/.ssh/known_hosts and will not ask again.",
+    "If the key later changes, ssh warns you and turns off password login. This can mean a rebuilt machine, or someone in the middle. Work out which before you carry on.",
+    "On your own home network with a board you just flashed, accepting is normal."
+   ],
+   "contexts": [
+    "all",
+    "security"
+   ],
+   "caution": "If ssh warns that the host key has changed, stop and find out why before you override it.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "ssh(1) man page (Debian, OpenSSH)",
+     "url": "https://manpages.debian.org/unstable/openssh-client-gssapi/ssh.1.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-ssh-exit",
+   "group": "ssh",
+   "task": "leave an SSH session",
+   "type": "command",
+   "command": "exit",
+   "keys": null,
+   "short": "leave SSH",
+   "say": "Ends your login on the other machine and puts you back at your own prompt.",
+   "parts": [
+    {
+     "token": "exit",
+     "role": "command",
+     "meaning": "Closes the shell you are in. Over SSH, that ends the connection."
+    }
+   ],
+   "notes": [
+    "Ctrl+D does the same thing on most setups. This batch did not check it against a man page.",
+    "If the session is frozen, press Enter then ~ then . (the escape in the Stuck guide)."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "ssh(1) man page (Debian, OpenSSH)",
+     "url": "https://manpages.debian.org/unstable/openssh-client-gssapi/ssh.1.en.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-ssh-keygen",
+   "group": "ssh",
+   "task": "make an SSH key",
+   "type": "command",
+   "command": "ssh-keygen",
+   "keys": null,
+   "short": "make a key",
+   "say": "Creates a key pair so you can log in without typing the account password.",
+   "parts": [
+    {
+     "token": "ssh-keygen",
+     "role": "command",
+     "meaning": "Makes a key pair: a private key (secret) and a public key (shareable)."
+    }
+   ],
+   "notes": [
+    "With no options it makes an Ed25519 key. The man page lists ~/.ssh/id_ed25519 as a default path.",
+    "It asks where to save it and for a passphrase. A passphrase is optional but protects the file.",
+    "The public half ends in .pub. That is the one you copy to other machines.",
+    "Keep the private key to yourself. A lost passphrase cannot be recovered."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "ssh-keygen(1) man page (man7.org)",
+     "url": "https://www.man7.org/linux/man-pages/man1/ssh-keygen.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-ssh-copy-id",
+   "group": "ssh",
+   "task": "put my key on another machine",
+   "type": "command",
+   "command": "ssh-copy-id USER@HOST",
+   "keys": null,
+   "short": "install my key",
+   "say": "Logs in with your password once and adds your public key, so future logins use the key.",
+   "parts": [
+    {
+     "token": "ssh-copy-id",
+     "role": "command",
+     "meaning": "Copies your public key to the other machine."
+    },
+    {
+     "token": "USER@HOST",
+     "role": "typed",
+     "meaning": "Your account and the machine, same as for ssh."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "It adds the key to ~/.ssh/authorized_keys on the other machine.",
+    "Run ssh-keygen first if you have no key yet.",
+    "Use -i FILE to pick a particular key."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "ssh-copy-id(1) man page (man7.org)",
+     "url": "https://www.man7.org/linux/man-pages/man1/ssh-copy-id.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-armbian-first-login",
+   "group": "ssh",
+   "task": "log in to a fresh Armbian board",
+   "type": "command",
+   "command": "ssh root@IP",
+   "keys": null,
+   "short": "Armbian first login",
+   "say": "Connects to a new Armbian board as root, then a setup wizard makes your own user.",
+   "parts": [
+    {
+     "token": "ssh",
+     "role": "command",
+     "meaning": "Remote terminal."
+    },
+    {
+     "token": "root",
+     "role": "typed",
+     "meaning": "The first-boot account."
+    },
+    {
+     "token": "IP",
+     "role": "typed",
+     "meaning": "The board's IP address."
+    }
+   ],
+   "notes": [
+    "Armbian's docs say the first-login root password is 1234, then the wizard creates your user.",
+    "By default, after setup, root can only log in over SSH with a key.",
+    "The same setup wizard also runs on a serial console.",
+    "Replace the CAPITALS before you run it."
+   ],
+   "contexts": [
+    "embedded"
+   ],
+   "caution": "Change from the default quickly: anyone on your network who knows the default could try it.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "Armbian docs: First boot and login",
+     "url": "https://docs.armbian.com/getting-started/first-boot-and-login/"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-df",
+   "group": "disk",
+   "task": "check free disk space",
+   "type": "command",
+   "command": "df -h",
+   "keys": null,
+   "short": "disk space",
+   "say": "Shows how full each disk is, in sizes you can read.",
+   "parts": [
+    {
+     "token": "df",
+     "role": "command",
+     "meaning": "Disk free: space on each mounted disk."
+    },
+    {
+     "token": "-h",
+     "role": "flag",
+     "meaning": "Human-readable sizes like 12G instead of raw numbers."
+    }
+   ],
+   "notes": [
+    "Look at the Use% column. Near 100% is trouble.",
+    "The row for / is the main system disk.",
+    "Without -h the sizes are in 1K blocks."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "df(1) man page (Debian, GNU coreutils)",
+     "url": "https://manpages.debian.org/unstable/coreutils/df.1.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-du",
+   "group": "disk",
+   "task": "find how big a folder is",
+   "type": "command",
+   "command": "du -sh FOLDER",
+   "keys": null,
+   "short": "folder size",
+   "say": "Prints the total size of one folder and everything in it.",
+   "parts": [
+    {
+     "token": "du",
+     "role": "command",
+     "meaning": "Disk usage."
+    },
+    {
+     "token": "-s",
+     "role": "flag",
+     "meaning": "Summarise: one total, not a line per subfolder."
+    },
+    {
+     "token": "-h",
+     "role": "flag",
+     "meaning": "Readable sizes like 4.2G."
+    },
+    {
+     "token": "FOLDER",
+     "role": "typed",
+     "meaning": "The folder to measure, for example /var/log."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "On a big folder it can take a while.",
+    "Without -s you get a line for each subfolder."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "du(1) man page (man7.org)",
+     "url": "https://www.man7.org/linux/man-pages/man1/du.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-free",
+   "group": "disk",
+   "task": "check memory (RAM)",
+   "type": "command",
+   "command": "free -h",
+   "keys": null,
+   "short": "memory",
+   "say": "Shows how much memory the machine has and how much is in use.",
+   "parts": [
+    {
+     "token": "free",
+     "role": "command",
+     "meaning": "Shows memory and swap."
+    },
+    {
+     "token": "-h",
+     "role": "flag",
+     "meaning": "Readable sizes with units like Gi and Mi."
+    }
+   ],
+   "notes": [
+    "Read the 'available' column. It estimates how much new programs could use without swapping. 'free' alone looks low because Linux uses spare memory as cache.",
+    "The Swap row is overflow space on disk. Heavy use of it means the machine is short of RAM."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "free(1) man page (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/free.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "n-uptime",
+   "group": "disk",
+   "task": "see uptime and load",
+   "type": "command",
+   "command": "uptime",
+   "keys": null,
+   "short": "uptime and load",
+   "say": "Prints one line: the time, how long it has been up, how many users, and the load.",
+   "parts": [
+    {
+     "token": "uptime",
+     "role": "command",
+     "meaning": "Shows how long the machine has been running."
+    }
+   ],
+   "notes": [
+    "The three load numbers are averages over 1, 5 and 15 minutes.",
+    "Compare load with the number of CPU cores. On a 4-core machine, 4.0 means fully busy; on 1 core, 1.0 does.",
+    "uptime -s shows when it last booted."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "uptime(1) man page (man7.org)",
+     "url": "https://www.man7.org/linux/man-pages/man1/uptime.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  }
+ ]
+}

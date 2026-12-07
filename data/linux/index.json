@@ -1,0 +1,256 @@
+{
+ "_meta": {
+  "confidence": {
+   "high": "confirmed in the program's own manual or primary documentation",
+   "medium": "secondary sources only, or sources that stop short of the exact claim",
+   "low": "unverified"
+  },
+  "contexts": {
+   "all": "applies everywhere",
+   "server": "home server / NUC",
+   "embedded": "embedded boards (Radxa / Armbian)",
+   "desktop": "desktop / WSL",
+   "security": "security tools"
+  },
+  "roles": {
+   "command": "the program you run",
+   "flag": "an option, starts with -",
+   "argument": "what you point it at, or a value you fill in",
+   "key": "a keyboard key",
+   "typed": "characters you type"
+  },
+  "schema": 2,
+  "title": "Linux",
+  "note": "Master data. Index here; entries in one file per guide (guide.file). Edit the JSON directly. Each entry: id, group (tab id), task, type, command, keys, short, say, parts [{token,role,meaning}], notes, contexts, caution, destructive, source [{name,url}], confidence, checked."
+ },
+ "guides": [
+  {
+   "id": "moving",
+   "title": "Moving around",
+   "desc": "Where am I, up, back, home",
+   "ready": true,
+   "showKind": true,
+   "file": "moving.json",
+   "tabs": [
+    {
+     "id": "where",
+     "title": "Where am I"
+    }
+   ]
+  },
+  {
+   "id": "stuck",
+   "title": "Stuck / stop",
+   "desc": "Stop a program, leave vim, frozen screen",
+   "ready": true,
+   "showKind": true,
+   "file": "stuck.json",
+   "tabs": [
+    {
+     "id": "stop",
+     "title": "Stop what's running"
+    },
+    {
+     "id": "leave",
+     "title": "Get out of a program"
+    },
+    {
+     "id": "frozen",
+     "title": "Frozen screen or dead connection"
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "title": "Files",
+   "desc": "Find, look at, copy, move, edit",
+   "ready": true,
+   "showKind": true,
+   "file": "files.json",
+   "tabs": [
+    {
+     "id": "find",
+     "title": "Find things"
+    },
+    {
+     "id": "look",
+     "title": "Look at files"
+    },
+    {
+     "id": "make",
+     "title": "Make, copy, move"
+    },
+    {
+     "id": "edit",
+     "title": "Edit and combine"
+    }
+   ]
+  },
+  {
+   "id": "delete",
+   "title": "Before you delete",
+   "desc": "What rm really does",
+   "ready": true,
+   "showKind": true,
+   "file": "delete.json",
+   "tabs": [
+    {
+     "id": "check",
+     "title": "Check first"
+    },
+    {
+     "id": "safer",
+     "title": "Safer ways"
+    },
+    {
+     "id": "oops",
+     "title": "Already done it"
+    }
+   ]
+  },
+  {
+   "id": "perms",
+   "title": "Permissions and sudo",
+   "desc": "Permission denied, and what to do",
+   "ready": true,
+   "showKind": false,
+   "file": "perms.json",
+   "tabs": [
+    {
+     "id": "denied",
+     "title": "Permission denied"
+    },
+    {
+     "id": "read",
+     "title": "Read permissions"
+    },
+    {
+     "id": "change",
+     "title": "Change permissions"
+    },
+    {
+     "id": "sudo",
+     "title": "sudo and root"
+    }
+   ]
+  },
+  {
+   "id": "install",
+   "title": "Install and update",
+   "desc": "apt and friends",
+   "ready": true,
+   "showKind": false,
+   "file": "install.json",
+   "tabs": [
+    {
+     "id": "install",
+     "title": "Install software"
+    },
+    {
+     "id": "update",
+     "title": "Update the system"
+    },
+    {
+     "id": "remove",
+     "title": "Remove software"
+    },
+    {
+     "id": "find",
+     "title": "What's installed"
+    }
+   ]
+  },
+  {
+   "id": "errors",
+   "title": "Read the error",
+   "desc": "Error messages, man, --help",
+   "ready": true,
+   "showKind": false,
+   "file": "errors.json",
+   "tabs": [
+    {
+     "id": "meaning",
+     "title": "What the error means"
+    },
+    {
+     "id": "lookup",
+     "title": "Look it up"
+    },
+    {
+     "id": "history",
+     "title": "Reuse what I typed"
+    },
+    {
+     "id": "help",
+     "title": "Ask for help"
+    }
+   ]
+  },
+  {
+   "id": "procnet",
+   "title": "Processes and network",
+   "desc": "What's running, SSH, finding an IP",
+   "ready": true,
+   "showKind": false,
+   "file": "procnet.json",
+   "tabs": [
+    {
+     "id": "procs",
+     "title": "What's running"
+    },
+    {
+     "id": "services",
+     "title": "Services"
+    },
+    {
+     "id": "net",
+     "title": "Network"
+    },
+    {
+     "id": "ssh",
+     "title": "SSH"
+    },
+    {
+     "id": "disk",
+     "title": "Disk and memory"
+    }
+   ]
+  },
+  {
+   "id": "device",
+   "title": "Your device",
+   "desc": "NUC, Armbian board, WSL",
+   "ready": false,
+   "showKind": false,
+   "file": "device.json",
+   "tabs": [
+    {
+     "id": "nuc",
+     "title": "Home server / NUC"
+    },
+    {
+     "id": "armbian",
+     "title": "Armbian board"
+    },
+    {
+     "id": "wsl",
+     "title": "WSL"
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "title": "Security tools",
+   "desc": "Second deployment",
+   "ready": false,
+   "showKind": false,
+   "file": "security.json",
+   "tabs": [
+    {
+     "id": "todo",
+     "title": "To come"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,794 @@
+{
+ "entries": [
+  {
+   "id": "p-denied-meaning",
+   "group": "denied",
+   "task": "I got 'Permission denied' and want to know what it means",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "What 'Permission denied' means",
+   "say": "It means the system refused the action because the user you are running as is not allowed to do it to that file or folder.",
+   "parts": [],
+   "notes": [
+    "It is not a broken file. It is a rule saying your user can't read, change or run this thing.",
+    "First check: who you are (whoami), then who owns the file and what it allows (ls -l FILE).",
+    "Then work out which action was refused: reading, writing/changing, or running. Fix that one permission, or use sudo only if the job really needs admin rights.",
+    "Don't jump to chmod 777 or sudo on everything. Read the error first: it names the file that was refused."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "errno(3), Debian manpages (EACCES = Permission denied)",
+     "url": "https://manpages.debian.org/trixie/manpages-dev/errno.3.en.html"
+    },
+    {
+     "name": "Ubuntu Community Help Wiki: FilePermissions",
+     "url": "https://help.ubuntu.com/community/FilePermissions?action=raw"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-denied-check",
+   "group": "denied",
+   "task": "I want to see who owns a file and what it allows",
+   "type": "command",
+   "command": "ls -l FILE",
+   "keys": null,
+   "short": "Check a file's permissions",
+   "say": "Shows the file's permissions, owner and group so you can see why you were refused.",
+   "parts": [
+    {
+     "token": "ls",
+     "role": "command",
+     "meaning": "lists files"
+    },
+    {
+     "token": "-l",
+     "role": "flag",
+     "meaning": "long format: permissions, owner, group, size, date, name"
+    },
+    {
+     "token": "FILE",
+     "role": "typed",
+     "meaning": "the file or folder name that gave the error"
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Compare the owner and group in the output with the answer from whoami and id.",
+    "Reading the columns: see 'Read what ls -l is telling me'."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Coreutils manual: ls, what information is listed",
+     "url": "https://gnu.org/software/coreutils/manual/html_node/What-information-is-listed.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-whoami",
+   "group": "denied",
+   "task": "I want to know which user I am right now",
+   "type": "command",
+   "command": "whoami",
+   "keys": null,
+   "short": "Who am I?",
+   "say": "Prints the name of the user you are currently running as.",
+   "parts": [
+    {
+     "token": "whoami",
+     "role": "command",
+     "meaning": "prints your current effective user name"
+    }
+   ],
+   "notes": [
+    "It prints one word. If it says root, you are the all-powerful user: be careful.",
+    "Under sudo, whoami prints root, because that is who the command runs as."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Coreutils manual: whoami",
+     "url": "https://www.gnu.org/s/coreutils/manual/html_node/whoami-invocation.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-id",
+   "group": "denied",
+   "task": "I want to see my user and the groups I belong to",
+   "type": "command",
+   "command": "id",
+   "keys": null,
+   "short": "My user and groups",
+   "say": "Prints your user ID, group ID and every group you belong to, each with its name in brackets.",
+   "parts": [
+    {
+     "token": "id",
+     "role": "command",
+     "meaning": "prints your user and group identity"
+    }
+   ],
+   "notes": [
+    "Groups matter: a file can allow its group to read or write, and you only get that if you are in the group.",
+    "If 'sudo' appears in the group list, your user can normally use sudo on Debian/Ubuntu-family systems (sudo group name is distro convention, not checked in the primary docs used here)."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Coreutils manual: id",
+     "url": "https://www.gnu.org/software/coreutils/manual/html_node/id-invocation.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-read-ls-l",
+   "group": "read",
+   "task": "I want to read what the ls -l permissions line means",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Decode -rwxr-xr--",
+   "say": "The line starts with 10 characters: 1 for the type, then 3 sets of 3 for owner, group and everyone else.",
+   "parts": [],
+   "notes": [
+    "Example: -rwxr-xr-- means: a plain file (-), owner can read, write and run (rwx), group can read and run (r-x), everyone else can only read (r--).",
+    "Character 1 is the type: - is a regular file, d is a directory (folder), l is a symbolic link.",
+    "Sets of three, in order: owner (u), group (g), others (o). Each is r, w, x, or - where that permission is missing.",
+    "After the permissions come: link count, owner name, group name, size, date, file name.",
+    "A trailing + or . after the permissions just means extra access rules exist (ACL or SELinux). Ignore it for now.",
+    "Only the owner (and root) can change a file's permissions with chmod."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Coreutils manual: ls, what information is listed",
+     "url": "https://gnu.org/software/coreutils/manual/html_node/What-information-is-listed.html"
+    },
+    {
+     "name": "Ubuntu Community Help Wiki: FilePermissions",
+     "url": "https://help.ubuntu.com/community/FilePermissions?action=raw"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-rwx-meaning",
+   "group": "read",
+   "task": "I want to know what r, w and x let someone do",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "What r, w, x mean",
+   "say": "On a file, r reads it, w changes it and x runs it. On a folder, r lists it, w adds or removes things in it and x lets you go into it.",
+   "parts": [],
+   "notes": [
+    "File: r = read the contents, w = edit it, x = run it as a program or script.",
+    "Folder: r = list what's inside (ls), w = create, rename or delete files inside, x = enter it (cd) and reach the files in it.",
+    "A folder without x is a common cause of 'Permission denied' even when the files inside look fine.",
+    "Write on a folder lets you delete files inside it even if you can't edit those files."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "Ubuntu Community Help Wiki: FilePermissions",
+     "url": "https://help.ubuntu.com/community/FilePermissions?action=raw"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-chmod-symbolic",
+   "group": "change",
+   "task": "I want to add or remove one permission without touching the rest",
+   "type": "command",
+   "command": "chmod u+x FILE",
+   "keys": null,
+   "short": "Change permissions (letters)",
+   "say": "Adds permission for the owner to run FILE; the other permissions stay as they were.",
+   "parts": [
+    {
+     "token": "chmod",
+     "role": "command",
+     "meaning": "change mode: change permissions"
+    },
+    {
+     "token": "u",
+     "role": "typed",
+     "meaning": "who: u = owner (user), g = group, o = others, a = all"
+    },
+    {
+     "token": "+",
+     "role": "typed",
+     "meaning": "+ adds, - removes, = sets exactly"
+    },
+    {
+     "token": "x",
+     "role": "typed",
+     "meaning": "which permission: r read, w write, x run"
+    },
+    {
+     "token": "FILE",
+     "role": "typed",
+     "meaning": "the file or folder name"
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Another example: chmod go-w FILE takes away write permission from the group and others.",
+    "Several changes at once: separate them with a comma, e.g. u+x,go-w.",
+    "If you leave out who, it behaves like a (all) but respects your umask, so say who explicitly."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "chmod(1), man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-chmod-numeric",
+   "group": "change",
+   "task": "I want to set permissions with numbers like 644 or 755",
+   "type": "command",
+   "command": "chmod 644 FILE",
+   "keys": null,
+   "short": "Change permissions (numbers)",
+   "say": "Sets the permissions exactly using three digits: one each for owner, group and others.",
+   "parts": [
+    {
+     "token": "chmod",
+     "role": "command",
+     "meaning": "change permissions"
+    },
+    {
+     "token": "644",
+     "role": "typed",
+     "meaning": "three digits: owner, group, others"
+    },
+    {
+     "token": "FILE",
+     "role": "typed",
+     "meaning": "the file name"
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Each digit adds up: read = 4, write = 2, run = 1. So 6 = 4+2 = read and write, 5 = 4+1 = read and run, 7 = all three, 0 = nothing.",
+    "644 = owner read/write, everyone else read only. Normal for ordinary files.",
+    "755 = owner all, everyone else read and run. Normal for scripts and folders.",
+    "Numbers set everything at once. If you only want to add one permission, use the letter form."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "chmod(1), man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+    },
+    {
+     "name": "Ubuntu Community Help Wiki: FilePermissions",
+     "url": "https://help.ubuntu.com/community/FilePermissions?action=raw"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-chmod-x",
+   "group": "change",
+   "task": "I want to make a script runnable",
+   "type": "command",
+   "command": "chmod +x FILE",
+   "keys": null,
+   "short": "Make a script runnable",
+   "say": "Adds the run (x) permission to FILE; then you start it with ./FILE.",
+   "parts": [
+    {
+     "token": "chmod",
+     "role": "command",
+     "meaning": "change permissions"
+    },
+    {
+     "token": "+x",
+     "role": "flag",
+     "meaning": "add the run permission"
+    },
+    {
+     "token": "FILE",
+     "role": "typed",
+     "meaning": "the script's file name, e.g. backup.sh"
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Then run it with ./FILE. The ./ means 'in this folder'.",
+    "Why ./ : a name with no slash is looked up in your PATH list of folders, so a script sitting in the current folder isn't found. A name with a slash is run exactly where you point it.",
+    "Plain +x with no who letter follows your umask, so it may not give run permission to everyone.",
+    "If it still says 'Permission denied' check the folder it is in (needs x) and the first line of the script."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "chmod(1), man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+    },
+    {
+     "name": "GNU Bash manual: Command Search and Execution",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Command-Search-and-Execution.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-no-777",
+   "group": "change",
+   "task": "I want to know why not to just chmod 777",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Why not chmod 777",
+   "say": "777 lets every user on the machine read, change and run the file, so it hides the real problem and weakens security.",
+   "parts": [],
+   "notes": [
+    "7 for owner, group and others = everyone gets read, write and run.",
+    "It rarely fixes the cause (wrong owner, or a folder missing x). Fix the owner or use 644 for files, 755 for scripts and folders instead.",
+    "sudo chmod 777 is no safer than chmod 777.",
+    "Run on a whole folder tree with -R, it gives everyone full access to everything inside."
+   ],
+   "contexts": [
+    "all",
+    "security"
+   ],
+   "caution": "chmod 777 weakens security: anyone with an account on the machine can change or replace the file.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "Linuxize: chmod 777 (secondary)",
+     "url": "https://linuxize.com/post/what-does-chmod-777-mean/"
+    },
+    {
+     "name": "Ubuntu Community Help Wiki: FilePermissions",
+     "url": "https://help.ubuntu.com/community/FilePermissions?action=raw"
+    },
+    {
+     "name": "chmod(1), man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-chmod-R",
+   "group": "change",
+   "task": "I want to change permissions on a folder and everything in it",
+   "type": "command",
+   "command": "chmod -R MODE FOLDER",
+   "keys": null,
+   "short": "Change permissions recursively",
+   "say": "Applies the permission change to FOLDER and every file and folder inside it.",
+   "parts": [
+    {
+     "token": "chmod",
+     "role": "command",
+     "meaning": "change permissions"
+    },
+    {
+     "token": "-R",
+     "role": "flag",
+     "meaning": "recursive: go through everything inside"
+    },
+    {
+     "token": "MODE",
+     "role": "typed",
+     "meaning": "the permission change, e.g. g-w"
+    },
+    {
+     "token": "FOLDER",
+     "role": "typed",
+     "meaning": "the folder name"
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "The same change hits files and folders alike, so 755 on everything makes data files runnable. For different modes on each, use find (not verified here).",
+    "Check the folder name twice before you press Enter. A typo or a stray space can point it at the wrong place, such as your whole home folder.",
+    "Never combine with sudo and a path you haven't checked."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Changes everything under the folder at once and is hard to undo because the old permissions are not saved.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "chmod(1), man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+    },
+    {
+     "name": "Ubuntu Community Help Wiki: FilePermissions",
+     "url": "https://help.ubuntu.com/community/FilePermissions?action=raw"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-chown",
+   "group": "change",
+   "task": "I want to change who owns a file",
+   "type": "command",
+   "command": "sudo chown USER:GROUP FILE",
+   "keys": null,
+   "short": "Change owner",
+   "say": "Makes USER (and GROUP) the owner of FILE; changing ownership normally needs sudo.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "run the next command as root"
+    },
+    {
+     "token": "chown",
+     "role": "command",
+     "meaning": "change owner"
+    },
+    {
+     "token": "USER:GROUP",
+     "role": "typed",
+     "meaning": "new owner, a colon, then new group; USER alone changes only the owner"
+    },
+    {
+     "token": "FILE",
+     "role": "typed",
+     "meaning": "the file or folder name"
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "USER: with nothing after the colon also sets the group to that user's login group. :GROUP changes only the group.",
+    "Add -R to do a folder and everything inside it. Same caution as chmod -R: check the path.",
+    "Most often used to hand back files that sudo created as root: sudo chown YOURNAME FILE."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Wrong owner or a wrong path can lock you out of files or break services. Don't use -R on system folders.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "chown(1), man7.org",
+     "url": "https://man7.org/linux/man-pages/man1/chown.1.html"
+    },
+    {
+     "name": "Ubuntu Community Help Wiki: FilePermissions",
+     "url": "https://help.ubuntu.com/community/FilePermissions?action=raw"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-sudo-cmd",
+   "group": "sudo",
+   "task": "I want to run one command as the admin (root)",
+   "type": "command",
+   "command": "sudo COMMAND",
+   "keys": null,
+   "short": "Run one command as root",
+   "say": "Runs just that one command with root's powers, then you are back to your normal user.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "'super user do': run the following as another user, root by default"
+    },
+    {
+     "token": "COMMAND",
+     "role": "typed",
+     "meaning": "the full command you want to run as root"
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "sudo asks for YOUR OWN password, not root's. Nothing shows on screen while you type it, not even stars; just type it and press Enter.",
+    "It remembers you for a short while (15 minutes by default), so a second sudo may not ask again.",
+    "Use it only when the command really needs admin rights, like installing software or editing system files. Reading the error first usually saves a sudo."
+   ],
+   "contexts": [
+    "all",
+    "security"
+   ],
+   "caution": "Root can overwrite or delete anything. Check the command before you add sudo.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "sudo(8), Debian manpages",
+     "url": "https://manpages.debian.org/trixie/sudo/sudo.8.en.html"
+    },
+    {
+     "name": "Ubuntu Community Help Wiki: RootSudo",
+     "url": "https://help.ubuntu.com/community/RootSudo"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-sudo-su",
+   "group": "sudo",
+   "task": "I want to know the difference between sudo, sudo -i and su",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "sudo vs sudo -i vs su",
+   "say": "sudo runs one command as root, sudo -i gives you a root shell, and su switches to another user using that user's password.",
+   "parts": [],
+   "notes": [
+    "sudo COMMAND: one command as root, using your password.",
+    "sudo -i: opens a root login shell (like logging in as root) in root's home folder. Type exit to leave. Prompt changes, so check it.",
+    "sudo -s: root shell but it keeps your current settings.",
+    "su: switches user and by default becomes root, which needs root's own password; Ubuntu locks the root password so plain su does not work there.",
+    "For beginners: stick with sudo COMMAND. Root shells make it easy to forget you are root."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "sudo(8), Debian manpages",
+     "url": "https://manpages.debian.org/trixie/sudo/sudo.8.en.html"
+    },
+    {
+     "name": "Ubuntu Community Help Wiki: RootSudo",
+     "url": "https://help.ubuntu.com/community/RootSudo"
+    },
+    {
+     "name": "su(1), man7.org",
+     "url": "https://www.man7.org/linux/man-pages/man1/su.1.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-sudo-bangbang",
+   "group": "sudo",
+   "task": "I ran a command and got Permission denied; I want to re-run it with sudo",
+   "type": "command",
+   "command": "sudo !!",
+   "keys": null,
+   "short": "Re-run last command with sudo",
+   "say": "Repeats the command you just ran, with sudo put in front.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "run as root"
+    },
+    {
+     "token": "!!",
+     "role": "typed",
+     "meaning": "Bash shorthand for the previous command line"
+    }
+   ],
+   "notes": [
+    "!! is Bash's history expansion: it stands for the previous entry.",
+    "Read what you are about to run first. Whatever the last command was, it will now run as root.",
+    "Look at the command you just ran (it is on the line above) before you type sudo !!.",
+    "Often the better fix is to read the error and fix permissions, not to escalate."
+   ],
+   "contexts": [
+    "all",
+    "security"
+   ],
+   "caution": "Runs the previous command as root without showing it first, unless you check. If the last command was a delete or move, root can do real damage.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "GNU Bash manual: Event Designators",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Event-Designators.html"
+    },
+    {
+     "name": "GNU Bash manual: History Expansion",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/History-Interaction"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-sudo-edit",
+   "group": "sudo",
+   "task": "I want to edit a file owned by root",
+   "type": "command",
+   "command": "sudo nano FILE",
+   "keys": null,
+   "short": "Edit a root-owned file",
+   "say": "Opens FILE in the nano editor with root's rights so you can save changes to it.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "run as root"
+    },
+    {
+     "token": "nano",
+     "role": "command",
+     "meaning": "a simple terminal text editor"
+    },
+    {
+     "token": "FILE",
+     "role": "typed",
+     "meaning": "the full path of the file, e.g. /etc/hosts"
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "The safer way: sudoedit FILE. It edits a temporary copy as YOU, and only copies it back to the real file if you changed something.",
+    "sudoedit picks your editor from the SUDO_EDITOR, VISUAL or EDITOR settings, in that order.",
+    "Make a backup copy of important config files before editing."
+   ],
+   "contexts": [
+    "all",
+    "security"
+   ],
+   "caution": "Root-owned system files are usually root-owned for a reason. A bad edit can stop the system booting or a service starting.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "sudo(8), Debian manpages",
+     "url": "https://manpages.debian.org/trixie/sudo/sudo.8.en.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-no-root",
+   "group": "sudo",
+   "task": "I want to know why I shouldn't run everything as root",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Why not run as root",
+   "say": "Root can do anything with no safety net, so one typo can wreck the system.",
+   "parts": [],
+   "notes": [
+    "Log in as your normal user and use sudo only for the single jobs that need it.",
+    "A mistyped command as root can delete or overwrite system files.",
+    "sudo is logged, so there is a record of who ran what.",
+    "Files created with sudo end up owned by root, which causes more Permission denied errors later.",
+    "Don't start graphical programs with plain sudo."
+   ],
+   "contexts": [
+    "all",
+    "security"
+   ],
+   "caution": "Running everything as root removes the protection permissions give you.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "Ubuntu Community Help Wiki: RootSudo",
+     "url": "https://help.ubuntu.com/community/RootSudo"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-armbian",
+   "group": "sudo",
+   "task": "I want to know about sudo on an Armbian (Radxa) board",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Armbian first boot and sudo",
+   "say": "Armbian's first-run setup makes your user and that user can use sudo.",
+   "parts": [],
+   "notes": [
+    "On first boot you create a user; Armbian says that user can use sudo (administrator rights).",
+    "Its setup asks for one password that applies to both your new user and root.",
+    "Before setup you can log in over SSH as root with the documented default password; after setup, SSH password login for root can be switched off by default (the page says keys still work).",
+    "Change defaults and don't leave a board with a well known password on a network."
+   ],
+   "contexts": [
+    "embedded",
+    "security"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "Armbian docs: First boot and login",
+     "url": "https://docs.armbian.com/getting-started/first-boot-and-login/"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "p-wsl",
+   "group": "sudo",
+   "task": "I want to know about sudo in WSL (Ubuntu)",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "WSL and sudo",
+   "say": "In WSL the user you create on first launch is your default user and is treated as the Linux administrator who can run sudo.",
+   "parts": [],
+   "notes": [
+    "Each WSL Linux distro has its own users and passwords, separate from your Windows login.",
+    "If you forget your Linux password, Microsoft's docs say to open PowerShell and start the distro as root with wsl -u root, then set a new one with passwd USERNAME.",
+    "Whether that user is in the 'sudo' group is not stated in that page."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "Microsoft Learn: WSL user support",
+     "url": "https://learn.microsoft.com/windows/wsl/user-support"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  }
+ ]
+}

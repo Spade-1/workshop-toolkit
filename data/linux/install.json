@@ -1,0 +1,875 @@
+{
+ "entries": [
+  {
+   "id": "i-no-exe",
+   "group": "install",
+   "task": "Understand why there is no .exe installer",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Why no .exe",
+   "say": "Linux software comes as packages from online libraries called repositories, and a tool called apt fetches and installs them for you.",
+   "parts": [],
+   "notes": [
+    "A package is a single .deb file. Debian-family systems (Ubuntu, Armbian) keep lists of repositories, and apt installs from those.",
+    "So you normally do not download an installer from a website. You ask apt for the package by name.",
+    "Ubuntu also has snaps, a separate bundled-app system installed with 'sudo snap install NAME'. It is not needed for most beginner tasks, so ignore it until a guide tells you to use it.",
+    "Downloading and running random installers from the web is the Windows habit. Try apt first."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "Debian FAQ ch.8: package management tools",
+     "url": "https://www.debian.org/doc/manuals/debian-faq/pkgtools.en.html"
+    },
+    {
+     "name": "Ubuntu Server docs: Install and manage packages",
+     "url": "https://ubuntu.com/server/docs/how-to/software/package-management/"
+    },
+    {
+     "name": "Snapcraft docs: Get started with snaps",
+     "url": "https://snapcraft.io/docs/core/usage"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-apt-install",
+   "group": "install",
+   "task": "Install a program",
+   "type": "command",
+   "command": "sudo apt install PACKAGE",
+   "keys": null,
+   "short": "Install",
+   "say": "Downloads PACKAGE from the repositories and installs it, along with anything it needs.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the rest as the administrator. Installing and updating needs this. It asks for your password and shows nothing as you type."
+    },
+    {
+     "token": "apt",
+     "role": "command",
+     "meaning": "The package manager on Debian, Ubuntu and Armbian."
+    },
+    {
+     "token": "install",
+     "role": "command",
+     "meaning": "Tells apt to install."
+    },
+    {
+     "token": "PACKAGE",
+     "role": "typed",
+     "meaning": "The package name, for example nmap. Replace it with the one you want."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "You can list several packages, separated by spaces.",
+    "apt will show what it plans to add and ask before it goes ahead. Read the list.",
+    "Adding -y (sudo apt install -y PACKAGE) answers yes to every question for you. The apt-get manual describes -y this way; skip it until you are used to reading the list.",
+    "If apt cannot find the package, run 'sudo apt update' first."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "Ubuntu Server docs: Install and manage packages",
+     "url": "https://ubuntu.com/server/docs/how-to/software/package-management/"
+    },
+    {
+     "name": "apt-get(8) manual page (Debian)",
+     "url": "https://manpages.debian.org/unstable/apt/apt-get.8.en.html"
+    },
+    {
+     "name": "apt(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt.8.en.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-apt-search",
+   "group": "install",
+   "task": "Search for a package by name or topic",
+   "type": "command",
+   "command": "apt search WORD",
+   "keys": null,
+   "short": "Search",
+   "say": "Looks through package names and descriptions for WORD and lists the matches.",
+   "parts": [
+    {
+     "token": "apt",
+     "role": "command",
+     "meaning": "The package manager."
+    },
+    {
+     "token": "search",
+     "role": "command",
+     "meaning": "Searches names and descriptions of available packages."
+    },
+    {
+     "token": "WORD",
+     "role": "typed",
+     "meaning": "What you are looking for, for example camera. Replace it."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Search only reads the local package list, so it does not need sudo. Run 'sudo apt update' first if the list is old.",
+    "Plain words can give a long list. Use a more specific word."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "apt(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt.8.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-apt-show",
+   "group": "install",
+   "task": "See what a package is before installing it",
+   "type": "command",
+   "command": "apt show PACKAGE",
+   "keys": null,
+   "short": "Show details",
+   "say": "Prints details about PACKAGE: what it does, what it depends on, its download and install size.",
+   "parts": [
+    {
+     "token": "apt",
+     "role": "command",
+     "meaning": "The package manager."
+    },
+    {
+     "token": "show",
+     "role": "command",
+     "meaning": "Shows details for one package."
+    },
+    {
+     "token": "PACKAGE",
+     "role": "typed",
+     "meaning": "The package name. Replace it."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Handy for checking you picked the right package before you install it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "apt(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt.8.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-deb-file",
+   "group": "install",
+   "task": "Install a .deb file I downloaded",
+   "type": "command",
+   "command": "sudo apt install ./FILE.deb",
+   "keys": null,
+   "short": "Install .deb",
+   "say": "Installs a .deb file from your current folder, and apt fetches anything else it needs.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the rest as the administrator. Installing and updating needs this. It asks for your password and shows nothing as you type."
+    },
+    {
+     "token": "apt",
+     "role": "command",
+     "meaning": "The package manager."
+    },
+    {
+     "token": "install",
+     "role": "command",
+     "meaning": "Tells apt to install."
+    },
+    {
+     "token": "./FILE.deb",
+     "role": "typed",
+     "meaning": "The file name with ./ in front, meaning 'this folder'. Replace FILE with the real name."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "The ./ matters. Without it, apt treats the name as a package to look up online and fails.",
+    "The older route, 'sudo dpkg -i FILE.deb', installs only that file and does not download what it needs, so it can leave the package half-installed. Prefer apt.",
+    "If dpkg left it half-installed, 'sudo apt install -f' is the usual repair. The apt-get manual describes -f as 'fix broken'.",
+    "Only install .deb files from sources you trust."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "A .deb file can run scripts as the administrator when it installs. Only use files from sources you trust.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "Linuxize: Install deb files on Ubuntu (secondary)",
+     "url": "https://linuxize.com/post/how-to-install-deb-packages-on-ubuntu/"
+    },
+    {
+     "name": "Ubuntu Server docs: Install and manage packages",
+     "url": "https://ubuntu.com/server/docs/how-to/software/package-management/"
+    },
+    {
+     "name": "dpkg(1) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/dpkg/dpkg.1.en.html"
+    },
+    {
+     "name": "apt-get(8) manual page (Debian)",
+     "url": "https://manpages.debian.org/unstable/apt/apt-get.8.en.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-apt-update",
+   "group": "update",
+   "task": "Refresh the list of available software",
+   "type": "command",
+   "command": "sudo apt update",
+   "keys": null,
+   "short": "Update list",
+   "say": "Downloads the latest list of what is available. It does not install or change any software.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the rest as the administrator. Installing and updating needs this. It asks for your password and shows nothing as you type."
+    },
+    {
+     "token": "apt",
+     "role": "command",
+     "meaning": "The package manager."
+    },
+    {
+     "token": "update",
+     "role": "command",
+     "meaning": "Refreshes the package list from your repositories."
+    }
+   ],
+   "notes": [
+    "'update' only refreshes the list. 'upgrade' is the one that actually installs newer versions.",
+    "Run this first, then upgrade, or after a fresh install so apt can find packages.",
+    "On WSL and Ubuntu it is normally typed together: sudo apt update && sudo apt upgrade (the && runs the second only if the first worked)."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "apt(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt.8.en.html"
+    },
+    {
+     "name": "Ubuntu Server docs: Install and manage packages",
+     "url": "https://ubuntu.com/server/docs/how-to/software/package-management/"
+    },
+    {
+     "name": "Microsoft Learn: Get started with Linux on WSL",
+     "url": "https://learn.microsoft.com/en-us/windows/wsl/tutorials/linux"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-apt-upgrade",
+   "group": "update",
+   "task": "Install updates for everything already installed",
+   "type": "command",
+   "command": "sudo apt upgrade",
+   "keys": null,
+   "short": "Upgrade",
+   "say": "Installs newer versions of the packages you already have. It never removes any package.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the rest as the administrator. Installing and updating needs this. It asks for your password and shows nothing as you type."
+    },
+    {
+     "token": "apt",
+     "role": "command",
+     "meaning": "The package manager."
+    },
+    {
+     "token": "upgrade",
+     "role": "command",
+     "meaning": "Installs available upgrades. It may add packages that are needed, but never removes any."
+    }
+   ],
+   "notes": [
+    "Run 'sudo apt update' first, or it has nothing new to install.",
+    "If an upgrade would need something removed, apt leaves that package out. 'full-upgrade' handles those.",
+    "apt lists what it will do and asks before it starts. Read it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "This changes many packages at once. Read the list apt shows before you say yes, and avoid doing it just before something important.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "apt(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt.8.en.html"
+    },
+    {
+     "name": "Ubuntu Server docs: Install and manage packages",
+     "url": "https://ubuntu.com/server/docs/how-to/software/package-management/"
+    },
+    {
+     "name": "Debian FAQ ch.8: package management tools",
+     "url": "https://www.debian.org/doc/manuals/debian-faq/pkgtools.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-apt-full-upgrade",
+   "group": "update",
+   "task": "Finish upgrades that apt held back",
+   "type": "command",
+   "command": "sudo apt full-upgrade",
+   "keys": null,
+   "short": "Full upgrade",
+   "say": "Does what upgrade does, and is also allowed to remove packages when that is needed to upgrade the system.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the rest as the administrator. Installing and updating needs this. It asks for your password and shows nothing as you type."
+    },
+    {
+     "token": "apt",
+     "role": "command",
+     "meaning": "The package manager."
+    },
+    {
+     "token": "full-upgrade",
+     "role": "command",
+     "meaning": "Like upgrade, but may remove installed packages to complete the upgrade."
+    }
+   ],
+   "notes": [
+    "Use it when 'apt upgrade' says some packages were kept back.",
+    "Check the 'will be REMOVED' list carefully before you say yes."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "It can remove packages. Read the 'REMOVED' list apt prints, and say no if you do not recognise something important in it.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "apt(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt.8.en.html"
+    },
+    {
+     "name": "Debian FAQ ch.8: package management tools",
+     "url": "https://www.debian.org/doc/manuals/debian-faq/pkgtools.en.html"
+    },
+    {
+     "name": "apt-get(8) manual page (Debian)",
+     "url": "https://manpages.debian.org/unstable/apt/apt-get.8.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-wsl-apt",
+   "group": "update",
+   "task": "Install and update software inside WSL",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "WSL",
+   "say": "WSL's Ubuntu uses the same apt commands as a normal Ubuntu, so everything in this guide applies.",
+   "parts": [],
+   "notes": [
+    "Microsoft's WSL guide shows 'sudo apt update && sudo apt upgrade' for updating and 'sudo apt-get install APP' for installing.",
+    "This only covers Linux software inside WSL. Windows programs are still updated the Windows way."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "Microsoft Learn: Get started with Linux on WSL",
+     "url": "https://learn.microsoft.com/en-us/windows/wsl/tutorials/linux"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-armbian-upgrade",
+   "group": "update",
+   "task": "Update an Armbian board (Radxa)",
+   "type": "command",
+   "command": "armbian-upgrade",
+   "keys": null,
+   "short": "Armbian update",
+   "say": "Armbian's own update command: refreshes the list, upgrades the packages, then cleans up.",
+   "parts": [
+    {
+     "token": "armbian-upgrade",
+     "role": "command",
+     "meaning": "Armbian's wrapper around apt. Armbian says it runs sudo itself."
+    }
+   ],
+   "notes": [
+    "Armbian is Debian or Ubuntu underneath, so the normal apt commands work too.",
+    "If the kernel was upgraded, you are prompted to reboot at your next login.",
+    "Armbian can freeze kernel, u-boot and firmware upgrades so a plain apt upgrade skips them. The switch is in armbian-config. Check the exact menu names on your version, as Armbian's pages word them differently.",
+    "Do not jump to a new Debian or Ubuntu release with a dist-upgrade. Armbian calls that untested and unsupported and recommends a fresh image.",
+    "To update the bootloader, update the OS first, then run 'sudo armbian-install' and pick the bootloader option.",
+    "Back up the SD card or eMMC first, as a bad kernel update can stop the board booting."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Kernel and firmware updates can leave a board that will not boot. Back up first and keep a monitor or serial console handy.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "Armbian docs: Updating",
+     "url": "https://docs.armbian.com/getting-started/updating/"
+    },
+    {
+     "name": "Armbian docs: armbian-config updates",
+     "url": "https://docs.armbian.com/config/updates/"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-apt-errors",
+   "group": "update",
+   "task": "Fix 'Could not get lock' or 'Unable to locate package'",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Common errors",
+   "say": "'Could not get lock' means another update is running, and 'Unable to locate package' usually means a typo or an out-of-date package list.",
+   "parts": [],
+   "notes": [
+    "Could not get lock: another program is using apt, often an automatic update running in the background. Wait a few minutes and try again.",
+    "Do not delete lock files unless you are sure nothing is running.",
+    "Unable to locate package: check the spelling (names are case-sensitive and may differ from the program name), run 'sudo apt update', then try again.",
+    "Still not found: the package may sit in a repository that is not turned on, or not exist for your release."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "It's FOSS: Could not get lock error (secondary)",
+     "url": "https://itsfoss.com/could-not-get-lock-error/"
+    },
+    {
+     "name": "It's FOSS: Unable to locate package (secondary)",
+     "url": "https://itsfoss.com/unable-to-locate-package-error-ubuntu.md"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-apt-remove",
+   "group": "remove",
+   "task": "Remove a program (keep its settings)",
+   "type": "command",
+   "command": "sudo apt remove PACKAGE",
+   "keys": null,
+   "short": "Remove",
+   "say": "Removes the program but leaves its settings files, so reinstalling brings your old setup back.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the rest as the administrator. Installing and updating needs this. It asks for your password and shows nothing as you type."
+    },
+    {
+     "token": "apt",
+     "role": "command",
+     "meaning": "The package manager."
+    },
+    {
+     "token": "remove",
+     "role": "command",
+     "meaning": "Removes the package files but keeps configuration."
+    },
+    {
+     "token": "PACKAGE",
+     "role": "typed",
+     "meaning": "The package name. Replace it."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Before you press Y: apt prints a list of what it will remove. The Debian APT guide says to check that list carefully. Other packages can be on it, not just yours.",
+    "If the list has things you rely on, say no (type n) and stop.",
+    "Check what depends on a package first with the 'who depends on this' entry."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Read the 'will be REMOVED' list apt shows before you answer. Removing one package can take others with it. The apt manuals confirm the list and the -y/--assume-no switches but do not spell out the Y/n prompt text, so check what yours says.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "apt(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt.8.en.html"
+    },
+    {
+     "name": "Debian APT User's Guide ch.4",
+     "url": "https://www.debian.org/doc/manuals/apt-guide/ch4.en.html"
+    },
+    {
+     "name": "Ubuntu Server docs: Install and manage packages",
+     "url": "https://ubuntu.com/server/docs/how-to/software/package-management/"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-apt-purge",
+   "group": "remove",
+   "task": "Remove a program and its settings",
+   "type": "command",
+   "command": "sudo apt purge PACKAGE",
+   "keys": null,
+   "short": "Purge",
+   "say": "Removes the program and also deletes its settings files.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the rest as the administrator. Installing and updating needs this. It asks for your password and shows nothing as you type."
+    },
+    {
+     "token": "apt",
+     "role": "command",
+     "meaning": "The package manager."
+    },
+    {
+     "token": "purge",
+     "role": "command",
+     "meaning": "Removes the package and its configuration files."
+    },
+    {
+     "token": "PACKAGE",
+     "role": "typed",
+     "meaning": "The package name. Replace it."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "It does not touch your own files in your home folder.",
+    "Use it for a clean slate. Use remove if you might reinstall and want your settings back."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "The settings are gone for good. Read the 'will be REMOVED' list before you say yes.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "apt(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt.8.en.html"
+    },
+    {
+     "name": "apt-get(8) manual page (Debian)",
+     "url": "https://manpages.debian.org/unstable/apt/apt-get.8.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-apt-autoremove",
+   "group": "remove",
+   "task": "Clear out leftover packages nobody needs",
+   "type": "command",
+   "command": "sudo apt autoremove",
+   "keys": null,
+   "short": "Autoremove",
+   "say": "Removes packages that were only installed to support something else and are no longer needed.",
+   "parts": [
+    {
+     "token": "sudo",
+     "role": "command",
+     "meaning": "Runs the rest as the administrator. Installing and updating needs this. It asks for your password and shows nothing as you type."
+    },
+    {
+     "token": "apt",
+     "role": "command",
+     "meaning": "The package manager."
+    },
+    {
+     "token": "autoremove",
+     "role": "command",
+     "meaning": "Removes automatically installed packages that nothing needs any more."
+    }
+   ],
+   "notes": [
+    "Packages you installed yourself are never offered for removal.",
+    "Read the list it shows before saying yes."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Always read the list before you say yes. If you see something you still use, say no.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "apt(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt.8.en.html"
+    },
+    {
+     "name": "Debian FAQ ch.8: package management tools",
+     "url": "https://www.debian.org/doc/manuals/debian-faq/pkgtools.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-rdepends",
+   "group": "remove",
+   "task": "Check what depends on a package before removing it",
+   "type": "command",
+   "command": "apt-cache rdepends --installed PACKAGE",
+   "keys": null,
+   "short": "Who needs it",
+   "say": "Lists the installed packages that depend on PACKAGE.",
+   "parts": [
+    {
+     "token": "apt-cache",
+     "role": "command",
+     "meaning": "Looks things up in the local package list."
+    },
+    {
+     "token": "rdepends",
+     "role": "command",
+     "meaning": "Shows the packages that depend on the one you name."
+    },
+    {
+     "token": "--installed",
+     "role": "flag",
+     "meaning": "Only shows packages that are actually installed."
+    },
+    {
+     "token": "PACKAGE",
+     "role": "typed",
+     "meaning": "The package name. Replace it."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "If something you care about is on the list, removing PACKAGE may take it too."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "apt-cache(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt-cache.8.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-installed",
+   "group": "find",
+   "task": "Check if a package is installed",
+   "type": "command",
+   "command": "dpkg -l | grep PACKAGE",
+   "keys": null,
+   "short": "Installed?",
+   "say": "Lists every package the system knows about, then filters the list to lines containing PACKAGE.",
+   "parts": [
+    {
+     "token": "dpkg",
+     "role": "command",
+     "meaning": "The low-level package tool."
+    },
+    {
+     "token": "-l",
+     "role": "flag",
+     "meaning": "Lists packages."
+    },
+    {
+     "token": "|",
+     "role": "typed",
+     "meaning": "A pipe. Passes the output into the next command."
+    },
+    {
+     "token": "grep",
+     "role": "command",
+     "meaning": "Keeps only lines containing your word."
+    },
+    {
+     "token": "PACKAGE",
+     "role": "typed",
+     "meaning": "The name to look for. Replace it."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "A line starting 'ii' means installed. A line starting 'rc' means removed but with settings left behind.",
+    "apt list --installed shows only installed packages. Add | grep PACKAGE to filter it.",
+    "Without grep, the list is very long."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "Ubuntu Server docs: Install and manage packages",
+     "url": "https://ubuntu.com/server/docs/how-to/software/package-management/"
+    },
+    {
+     "name": "dpkg-query(1) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/dpkg/dpkg-query.1.en.html"
+    },
+    {
+     "name": "apt(8) manual page (Debian trixie)",
+     "url": "https://manpages.debian.org/trixie/apt/apt.8.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-which",
+   "group": "find",
+   "task": "Check if a command is installed and where",
+   "type": "command",
+   "command": "command -v NAME",
+   "keys": null,
+   "short": "Is it installed?",
+   "say": "Prints where the command NAME lives, or nothing if it is not found.",
+   "parts": [
+    {
+     "token": "command",
+     "role": "command",
+     "meaning": "A shell built-in."
+    },
+    {
+     "token": "-v",
+     "role": "flag",
+     "meaning": "Prints the path or name that would run."
+    },
+    {
+     "token": "NAME",
+     "role": "typed",
+     "meaning": "The command to look for. Replace it."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "If it finds nothing it prints nothing, and the exit status is 1.",
+    "'type NAME' also tells you if it is an alias or built-in. 'which NAME' works too, but Debian says which is no longer useful in scripts."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "bash-builtins(7) (Debian trixie)",
+     "url": "https://dyn.manpages.debian.org/trixie/bash/bash-builtins.7"
+    },
+    {
+     "name": "which(1) manual page (debianutils)",
+     "url": "https://manpages.debian.org/unstable/debianutils/which.1"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "i-command-not-found",
+   "group": "find",
+   "task": "Fix 'command not found'",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "command not found",
+   "say": "It usually means a typo, the program is not installed, or a script is not on your PATH.",
+   "parts": [],
+   "notes": [
+    "Check the spelling first.",
+    "If it is not installed, install the package that provides it with apt. Use 'apt search' to find it, or 'dpkg -S' on a file you already have.",
+    "On Ubuntu, bash may suggest the package for you. The exact wording was not confirmed in a source, so treat it as optional.",
+    "For your own script, run it with its path, for example ./myscript.sh.",
+    "'command -v NAME' tells you if the system can find it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "It's FOSS: bash command not found (secondary)",
+     "url": "https://itsfoss.com/bash-command-not-found.md"
+    },
+    {
+     "name": "bash-builtins(7) (Debian trixie)",
+     "url": "https://dyn.manpages.debian.org/trixie/bash/bash-builtins.7"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  }
+ ]
+}

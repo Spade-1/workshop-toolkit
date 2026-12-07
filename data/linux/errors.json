@@ -1,0 +1,827 @@
+{
+ "entries": [
+  {
+   "id": "e-no-such-file",
+   "group": "meaning",
+   "task": "It says 'No such file or directory'",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "No such file or directory",
+   "say": "The shell looked for the file or folder you named and could not find it at that spot.",
+   "parts": [],
+   "notes": [
+    "Usual causes: a typo in the name, the wrong path, or you are in a different folder from the one you thought.",
+    "Run pwd to see which folder you are in, and ls to list what is in it.",
+    "Check capital letters and spaces. Linux treats File.txt and file.txt as different names, and a name with a space needs quotes.",
+    "The wording 'No such file or directory' is the standard text for the ENOENT error."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "errno(3), Linux man-pages (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man3/errno.3.html"
+    },
+    {
+     "name": "UGent HPC, Linux common pitfalls",
+     "url": "https://hpcugent.github.io/vsc_user_docs/HPC/Gent/Linux/linux-tutorial/common_pitfalls"
+    },
+    {
+     "name": "GNU Bash manual, pwd and cd builtins",
+     "url": "https://www.gnu.org/s/bash/manual/bash.html"
+    },
+    {
+     "name": "ls(1), Linux man-pages (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/ls.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-permission-denied",
+   "group": "meaning",
+   "task": "It says 'Permission denied'",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Permission denied",
+   "say": "You are not allowed to do that to that file or folder. See the Permissions guide for how to check and fix it.",
+   "parts": [],
+   "notes": [
+    "Do not just add sudo to make it go away. Read the Permissions guide first.",
+    "The wording 'Permission denied' is the standard text for the EACCES error.",
+    "If a script says 'Permission denied' when you run it, it may simply lack the run (execute) permission; the Permissions guide covers that."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "errno(3), Linux man-pages (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man3/errno.3.html"
+    },
+    {
+     "name": "GNU Bash manual, Exit Status",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-command-not-found",
+   "group": "meaning",
+   "task": "It says 'command not found'",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "command not found",
+   "say": "Bash searched for the program you typed and could not find it. Usual causes: a typo, the program is not installed, or it is not in a folder Bash searches (PATH).",
+   "parts": [],
+   "notes": [
+    "Check the spelling first. Then check it with type NAME (see 'Is this command here?').",
+    "If it is not installed, see the Install guide.",
+    "The message looks like: bash: NAME: command not found. Bash also sets the exit status to 127 (see 'Check if the last command worked').",
+    "Bash searches the folders listed in PATH, and only then gives up with this message."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual, Exit Status",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html"
+    },
+    {
+     "name": "GNU Bash manual, Command Search and Execution",
+     "url": "https://docs.w3cub.com/bash/command-search-and-execution"
+    },
+    {
+     "name": "shell-tips, common error messages (secondary, for exact message layout)",
+     "url": "https://www.shell-tips.com/linux/common-error-messages/"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-dir-errors",
+   "group": "meaning",
+   "task": "It says 'Is a directory' or 'Not a directory'",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Is / Not a directory",
+   "say": "'Is a directory' means you gave a folder where a file was needed. 'Not a directory' means you gave a file where a folder was needed.",
+   "parts": [],
+   "notes": [
+    "Run ls to see what is a file and what is a folder, and fix the name or path.",
+    "The exact wording comes from the EISDIR and ENOTDIR errors. The plain-English meaning above is the usual reading; the errno page only lists the wording."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "errno(3), Linux man-pages (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man3/errno.3.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-exit-status",
+   "group": "meaning",
+   "task": "I want to check whether the last command worked",
+   "type": "command",
+   "command": "echo $?",
+   "keys": null,
+   "short": "echo $?",
+   "say": "Prints the exit status of the last command. 0 means it worked; anything else means it failed.",
+   "parts": [
+    {
+     "token": "echo",
+     "role": "command",
+     "meaning": "Prints whatever follows it."
+    },
+    {
+     "token": "$?",
+     "role": "argument",
+     "meaning": "Bash fills this in with the exit status of the last command you ran."
+    }
+   ],
+   "notes": [
+    "Run it straight after the command you care about. Running anything else first replaces the number.",
+    "In Bash, 127 means command not found, and 126 means found but not runnable."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual, Exit Status",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-man-page",
+   "group": "lookup",
+   "task": "I want to read the manual for a command",
+   "type": "command",
+   "command": "man COMMAND",
+   "keys": null,
+   "short": "man COMMAND",
+   "say": "Opens the manual page for that command. It is thorough, not a tutorial, so skim for the part you need.",
+   "parts": [
+    {
+     "token": "man",
+     "role": "command",
+     "meaning": "Opens the manual (manual pages)."
+    },
+    {
+     "token": "COMMAND",
+     "role": "typed",
+     "meaning": "The name of the command you want to read about, for example ls."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "The page opens in a pager (usually less). See 'Move around in a manual page' for the keys.",
+    "The UGent guide tells you to read the manual with man and press q to leave."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "man(1), man-db (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/man.1.html"
+    },
+    {
+     "name": "UGent HPC, Linux common pitfalls",
+     "url": "https://hpcugent.github.io/vsc_user_docs/HPC/Gent/Linux/linux-tutorial/common_pitfalls"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-man-keys",
+   "group": "lookup",
+   "task": "I want to search and move around in a manual page",
+   "type": "keys",
+   "command": null,
+   "keys": [
+    [
+     "/"
+    ],
+    [
+     "n"
+    ],
+    [
+     "Space"
+    ],
+    [
+     "b"
+    ],
+    [
+     "q"
+    ]
+   ],
+   "short": "/ search, n next, q quit",
+   "say": "Type / then a word and press Enter to search. Press n for the next match and q to quit.",
+   "parts": [
+    {
+     "token": "/",
+     "role": "key",
+     "meaning": "Start a search forward. Type the word, then press Enter."
+    },
+    {
+     "token": "n",
+     "role": "key",
+     "meaning": "Jump to the next match of the same search."
+    },
+    {
+     "token": "Space",
+     "role": "key",
+     "meaning": "Scroll down one screen."
+    },
+    {
+     "token": "b",
+     "role": "key",
+     "meaning": "Scroll back up one screen."
+    },
+    {
+     "token": "q",
+     "role": "key",
+     "meaning": "Quit and return to the prompt."
+    }
+   ],
+   "notes": [
+    "man shows pages using less by default, so these are less keys.",
+    "Inside less, h shows a help summary of all its keys.",
+    "Searches are case-sensitive by default."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "less(1), Linux man-pages (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/less.1.html"
+    },
+    {
+     "name": "man(1), man-db (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/man.1.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-help-flag",
+   "group": "lookup",
+   "task": "I want a quick summary of a command's options",
+   "type": "command",
+   "command": "COMMAND --help",
+   "keys": null,
+   "short": "COMMAND --help",
+   "say": "Most GNU programs print a short usage summary and exit when you add --help.",
+   "parts": [
+    {
+     "token": "COMMAND",
+     "role": "typed",
+     "meaning": "The command you want help with, for example ls."
+    },
+    {
+     "token": "--help",
+     "role": "flag",
+     "meaning": "Asks the program to print brief usage notes instead of doing its job."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "Not every program supports --help. GNU's own standard says GNU programs should.",
+    "Long output scrolls past; man COMMAND gives you something you can move around in."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Coding Standards, --help",
+     "url": "https://www.gnu.org/prep/standards/html_node/_002d_002dhelp.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-apropos",
+   "group": "lookup",
+   "task": "I don't know the command name; I want to search by topic",
+   "type": "command",
+   "command": "man -k WORD",
+   "keys": null,
+   "short": "man -k WORD",
+   "say": "Searches the short descriptions of all manual pages for a word and lists the matches.",
+   "parts": [
+    {
+     "token": "man",
+     "role": "command",
+     "meaning": "The manual command."
+    },
+    {
+     "token": "-k",
+     "role": "flag",
+     "meaning": "Search page names and short descriptions for a keyword. Same idea as the apropos command."
+    },
+    {
+     "token": "WORD",
+     "role": "typed",
+     "meaning": "A word about what you want to do, for example copy."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "apropos WORD does the same job.",
+    "It relies on an index that mandb builds. On a fresh system the search may come back empty until that index exists."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "man(1), man-db (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/man.1.html"
+    },
+    {
+     "name": "apropos(1), man-db (Debian manpages)",
+     "url": "https://manpages.debian.org/trixie/man-db/apropos.1.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-type",
+   "group": "lookup",
+   "task": "I want to know if a command exists and where it comes from",
+   "type": "command",
+   "command": "type COMMAND",
+   "keys": null,
+   "short": "type COMMAND",
+   "say": "Tells you how Bash would read that name: a program file, a built-in, an alias, or a function. It fails if the name is not found.",
+   "parts": [
+    {
+     "token": "type",
+     "role": "command",
+     "meaning": "A Bash built-in that explains what a name means."
+    },
+    {
+     "token": "COMMAND",
+     "role": "typed",
+     "meaning": "The name you want to check, for example ls."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "command -v COMMAND prints the single name or file Bash would use, and succeeds if it is found. It is a good check inside scripts.",
+    "which COMMAND prints the file path found on PATH. Debian's own page says which is deprecated and recommends type or command -v instead.",
+    "type -a COMMAND lists every match, not just the first."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash Reference Manual, Bash Builtins (type, command)",
+     "url": "https://www.gnu.org/s/bash/manual/bash.html"
+    },
+    {
+     "name": "which(1), debianutils (Debian manpages)",
+     "url": "https://manpages.debian.org/unstable/debianutils/which.1"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-help-builtin",
+   "group": "lookup",
+   "task": "I want help on a Bash built-in like cd",
+   "type": "command",
+   "command": "help cd",
+   "keys": null,
+   "short": "help cd",
+   "say": "Shows help for a Bash built-in. Built-ins like cd have no separate program, so help is the quick place to look.",
+   "parts": [
+    {
+     "token": "help",
+     "role": "command",
+     "meaning": "A Bash built-in that shows help for other built-ins."
+    },
+    {
+     "token": "cd",
+     "role": "argument",
+     "meaning": "The built-in you want help on. Swap it for another built-in name if you like."
+    }
+   ],
+   "notes": [
+    "cd is a Bash built-in (it changes the folder you are in), so help cd works.",
+    "help -d NAME gives a one-line description; help -s NAME gives a short synopsis.",
+    "If the name is not a built-in, help finds nothing and returns an error; try man or --help instead."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash Reference Manual, Bash Builtins (help) and Bourne Shell Builtins (cd)",
+     "url": "https://www.gnu.org/s/bash/manual/bash.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-tldr",
+   "group": "lookup",
+   "task": "I want short examples instead of a long manual (optional tool)",
+   "type": "command",
+   "command": "tldr find COMMAND",
+   "keys": null,
+   "short": "tldr find COMMAND",
+   "say": "Shows a few simple example uses of a command. It is an extra package, not part of a normal install.",
+   "parts": [
+    {
+     "token": "tldr",
+     "role": "command",
+     "meaning": "The tldr client program."
+    },
+    {
+     "token": "find",
+     "role": "argument",
+     "meaning": "Debian's tldr-py client uses find to show a page."
+    },
+    {
+     "token": "COMMAND",
+     "role": "typed",
+     "meaning": "The command you want examples for, for example tar."
+    }
+   ],
+   "notes": [
+    "Replace the CAPITALS before you run it.",
+    "Optional: it is not in the default install. Debian and Ubuntu package it as tldr-py (universe on Ubuntu). See the Install guide.",
+    "On Ubuntu 24.04 a package named tldr exists but is listed as transitional; tldr-py is the package whose manual page documents the command.",
+    "Other tldr clients take just tldr COMMAND, so check tldr --help after installing.",
+    "Run tldr update to fetch the latest pages (per the Debian manual page).",
+    "I have not confirmed which release of tldr-py Armbian or WSL Ubuntu carries."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "tldr(1), tldr-py (Debian manpages)",
+     "url": "https://manpages.debian.org/testing/tldr-py/tldr.1.en.html"
+    },
+    {
+     "name": "tldr-py, Debian trixie package page",
+     "url": "https://packages-picconi.debian.org/trixie/tldr-py"
+    },
+    {
+     "name": "tldr, Ubuntu noble package page (transitional)",
+     "url": "https://packages.ubuntu.com/eu/noble/tldr"
+    },
+    {
+     "name": "tldr-py, Ubuntu package page",
+     "url": "https://packages.ubuntu.com/resolute/tldr-py"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-history",
+   "group": "history",
+   "task": "I want to see commands I typed earlier",
+   "type": "command",
+   "command": "history",
+   "keys": null,
+   "short": "history",
+   "say": "Lists the commands you have typed, each with a number.",
+   "parts": [
+    {
+     "token": "history",
+     "role": "command",
+     "meaning": "A Bash built-in that lists your command history."
+    }
+   ],
+   "notes": [
+    "At the prompt, the Up arrow brings back the previous command (Bash's manual lists the same action as Ctrl+P).",
+    "history -c clears the list (use with care)."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash Reference Manual",
+     "url": "https://www.gnu.org/s/bash/manual/bash.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-history-search",
+   "group": "history",
+   "task": "I want to find an old command by a word in it",
+   "type": "keys",
+   "command": null,
+   "keys": [
+    [
+     "Ctrl",
+     "R"
+    ]
+   ],
+   "short": "Ctrl+R",
+   "say": "Press Ctrl+R, then type part of an old command, and Bash searches backward through your history for it.",
+   "parts": [
+    {
+     "token": "Ctrl+R",
+     "role": "key",
+     "meaning": "Starts a backward search through your history. Keep typing to narrow it, press Ctrl+R again for the next older match, press Enter to run the result."
+    }
+   ],
+   "notes": [
+    "Press Enter to run the match, or the Right/Left arrow to edit it first.",
+    "Bash's readline calls this reverse-search-history."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash Reference Manual",
+     "url": "https://www.gnu.org/s/bash/manual/bash.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-history-bang",
+   "group": "history",
+   "task": "I want to run my last command again",
+   "type": "command",
+   "command": "!!",
+   "keys": null,
+   "short": "!!",
+   "say": "Repeats the previous command exactly.",
+   "parts": [
+    {
+     "token": "!!",
+     "role": "typed",
+     "meaning": "History expansion for 'the previous command'. Same as !-1."
+    }
+   ],
+   "notes": [
+    "Bash prints the command it expanded before it runs.",
+    "Do not use it after a command that deletes or changes things unless you are sure that is what you want to repeat."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash Reference Manual",
+     "url": "https://www.gnu.org/s/bash/manual/bash.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-copy-site",
+   "group": "help",
+   "task": "I want to copy a command from a website safely",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Copy from a website",
+   "say": "Read the command and work out what each piece does before you run it.",
+   "parts": [],
+   "notes": [
+    "Check where you are first: run pwd. Many commands act on the current folder.",
+    "Look hardest at any command with sudo, rm, or one that downloads and pipes straight into bash.",
+    "Look up pieces you don't know with man COMMAND or COMMAND --help.",
+    "Paste into the terminal and read the line before pressing Enter.",
+    "Filenames with spaces cause trouble: wrap them in quotes or put a backslash before each space."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "UGent HPC, Linux common pitfalls",
+     "url": "https://hpcugent.github.io/vsc_user_docs/HPC/Gent/Linux/linux-tutorial/common_pitfalls"
+    },
+    {
+     "name": "GNU Bash Reference Manual, pwd",
+     "url": "https://www.gnu.org/s/bash/manual/bash.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-ask-help",
+   "group": "help",
+   "task": "I want to ask someone for help",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "What to tell people",
+   "say": "Give the exact error, the exact command you ran, and your system details.",
+   "parts": [],
+   "notes": [
+    "Copy and paste the whole error text, not a retyped version.",
+    "Say the exact command you ran and what you expected to happen.",
+    "Say what you already tried.",
+    "Your system: cat /etc/os-release shows the distro name and version.",
+    "uname -a prints the kernel name, hostname, kernel release, machine type and OS name.",
+    "lsb_release -a prints the distributor, description, release and codename. It is not on every system; if it is missing, use cat /etc/os-release.",
+    "Searching the error yourself first: put the main phrase in double quotes and leave out your own filenames."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "os-release(5), Linux man-pages (man7.org)",
+     "url": "https://www.man7.org/linux/man-pages/man5/os-release.5.html"
+    },
+    {
+     "name": "uname, GNU Coreutils",
+     "url": "https://www.gnu.org/software/coreutils/uname"
+    },
+    {
+     "name": "lsb_release(1), Debian manpages",
+     "url": "https://manpages.debian.org/testing/lsb-release/lsb_release.1.en.html"
+    },
+    {
+     "name": "cat(1), Linux man-pages (man7.org)",
+     "url": "https://man7.org/linux/man-pages/man1/cat.1.html"
+    },
+    {
+     "name": "UGent HPC, Linux common pitfalls",
+     "url": "https://hpcugent.github.io/vsc_user_docs/HPC/Gent/Linux/linux-tutorial/common_pitfalls"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-ctrl-c",
+   "group": "help",
+   "task": "I want to stop a command that is running",
+   "type": "keys",
+   "command": null,
+   "keys": [
+    [
+     "Ctrl",
+     "C"
+    ]
+   ],
+   "short": "Ctrl+C",
+   "say": "In a terminal, Ctrl+C means stop the running command. It is not copy.",
+   "parts": [
+    {
+     "token": "Ctrl+C",
+     "role": "key",
+     "meaning": "Sends an interrupt signal to the program running in the foreground."
+    }
+   ],
+   "notes": [
+    "To copy, see 'Copy and paste in a terminal'.",
+    "Exception: in Windows Terminal, Ctrl+C copies when text is selected, and otherwise goes to the program as a stop.",
+    "Systems can change this key, but Ctrl+C is the normal default."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU C Library manual, Signal Characters",
+     "url": "https://www.gnu.org/s/hello/manual/libc/Signal-Characters.html"
+    },
+    {
+     "name": "Windows Terminal actions (Microsoft Learn)",
+     "url": "https://learn.microsoft.com/windows/terminal/customize-settings/actions"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "e-copy-paste",
+   "group": "help",
+   "task": "I want to copy and paste in a terminal",
+   "type": "keys",
+   "command": null,
+   "keys": [
+    [
+     "Ctrl",
+     "Shift",
+     "C"
+    ],
+    [
+     "Ctrl",
+     "Shift",
+     "V"
+    ]
+   ],
+   "short": "Ctrl+Shift+C / Ctrl+Shift+V",
+   "say": "In GNOME Terminal, copy with Ctrl+Shift+C and paste with Ctrl+Shift+V. Right-click also works.",
+   "parts": [
+    {
+     "token": "Ctrl+Shift+C",
+     "role": "key",
+     "meaning": "Copy the selected text."
+    },
+    {
+     "token": "Ctrl+Shift+V",
+     "role": "key",
+     "meaning": "Paste at the prompt."
+    }
+   ],
+   "notes": [
+    "Confirmed for GNOME Terminal (the Ubuntu default). Other Linux terminals often use the same keys, but I have not confirmed each one.",
+    "Windows Terminal (where WSL usually runs) accepts Ctrl+Shift+C and Ctrl+Shift+V too, plus Ctrl+V to paste.",
+    "Check what you pasted before pressing Enter."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNOME Terminal Help, Copy and paste",
+     "url": "https://help.gnome.org/users/gnome-terminal/stable/txt-copy-paste.html"
+    },
+    {
+     "name": "Windows Terminal actions (Microsoft Learn)",
+     "url": "https://learn.microsoft.com/windows/terminal/customize-settings/actions"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  }
+ ]
+}

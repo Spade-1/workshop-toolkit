@@ -304,3 +304,4 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .lx-src { color: var(--muted); font-size: 12px; margin: 8px 0 0; } .lx-src a { color: var(--accent); overflow-wrap: anywhere; }
 .lx-menu { margin: 0 0 8px; }
 .item-head:disabled { opacity: .5; }
+.tbl.parts.nokind td:first-child { min-width: 6em; }

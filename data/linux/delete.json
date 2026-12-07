@@ -1,0 +1,690 @@
+{
+ "entries": [
+  {
+   "id": "d-where-am-i",
+   "group": "check",
+   "task": "I want to check where I am before I delete anything",
+   "type": "command",
+   "command": "pwd",
+   "keys": null,
+   "short": "Where am I?",
+   "say": "Prints the folder you are standing in, so you know where a delete will happen.",
+   "parts": [
+    {
+     "token": "pwd",
+     "role": "command",
+     "meaning": "Print the full path of the folder you are in right now."
+    }
+   ],
+   "notes": [
+    "Run ls straight after it to list what is in that folder.",
+    "Relative names like notes.txt are looked up in this folder, so the wrong folder means the wrong file.",
+    "The Ubuntu beginners' tutorial tells you to run pwd before deleting anything."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU coreutils manual: pwd",
+     "url": "https://www.gnu.org/software/coreutils/pwd"
+    },
+    {
+     "name": "Ubuntu: The Linux command line for beginners",
+     "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-preview-glob",
+   "group": "check",
+   "task": "I want to see which files a wildcard matches before I delete them",
+   "type": "command",
+   "command": "ls PATTERN",
+   "keys": null,
+   "short": "Preview a wildcard",
+   "say": "Lists exactly the files your pattern matches, without touching them, so you can check before putting rm in front.",
+   "parts": [
+    {
+     "token": "ls",
+     "role": "command",
+     "meaning": "List files."
+    },
+    {
+     "token": "PATTERN",
+     "role": "typed",
+     "meaning": "The same wildcard you plan to give rm, for example one that matches every file ending in .log."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "The shell swaps the pattern for the list of matching names before ls runs, so ls shows what rm would get.",
+    "If nothing matches, Bash leaves the pattern as typed by default, so ls (and rm) will report that name does not exist.",
+    "A star skips hidden files (names starting with a dot) unless you ask for them.",
+    "A stray space changes everything: per the Ubuntu tutorial, rm t* removes files starting with t, but rm t * removes everything in the folder. Preview the exact line."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual: Filename Expansion",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Filename-Expansion.html"
+    },
+    {
+     "name": "Ubuntu: The Linux command line for beginners",
+     "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-preview-echo",
+   "group": "check",
+   "task": "I want to see the exact delete command after the shell fills in wildcards and variables",
+   "type": "command",
+   "command": "echo rm -r FOLDER/*",
+   "keys": null,
+   "short": "Dry run with echo",
+   "say": "Puts echo in front so the line is only printed, not run, and you can read what rm would really receive.",
+   "parts": [
+    {
+     "token": "echo",
+     "role": "command",
+     "meaning": "Print the words after it instead of running them."
+    },
+    {
+     "token": "rm",
+     "role": "argument",
+     "meaning": "Just a word here; echo prints it and does not run it."
+    },
+    {
+     "token": "-r",
+     "role": "argument",
+     "meaning": "Also just a word being printed."
+    },
+    {
+     "token": "FOLDER/*",
+     "role": "typed",
+     "meaning": "Your folder and wildcard, or a variable. The shell expands it before echo prints."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "If the output shows a short path or a lone star where you expected a name, stop. A variable you got wrong shows up as empty.",
+    "When the output looks right, press the Up arrow, remove echo from the front, and run it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU coreutils manual: echo",
+     "url": "https://www.gnu.org/software/coreutils/echo"
+    },
+    {
+     "name": "GNU Bash manual: Filename Expansion",
+     "url": "https://www.gnu.org/s/bash/manual/html_node/Filename-Expansion.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-rm-kinds",
+   "group": "check",
+   "task": "I want to know whether to use rm, rm -r or rmdir",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "rm vs rm -r vs rmdir",
+   "say": "rm deletes files, rm -r deletes a folder and everything inside it, and rmdir only deletes a folder that is already empty.",
+   "parts": [],
+   "notes": [
+    "rm NAME on a folder fails with 'Is a directory' (Ubuntu tutorial).",
+    "rm -r (also -R) removes directories and all their contents, with no trash and no undo.",
+    "rmdir removes a directory only if it is empty; otherwise it fails. That makes it the safe choice for a folder you think is empty.",
+    "rm -d also removes empty directories only.",
+    "The Ubuntu tutorial's advice: delete the files first, then use rmdir, because rm -r is quick but dangerous."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "rm -r deletes everything under the folder immediately and permanently.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "GNU coreutils manual: rm",
+     "url": "https://www.gnu.org/software/coreutils/rm"
+    },
+    {
+     "name": "man7.org: rmdir(1)",
+     "url": "https://man7.org/linux/man-pages/man1/rmdir.1.html"
+    },
+    {
+     "name": "Ubuntu: The Linux command line for beginners",
+     "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-rm-f-danger",
+   "group": "check",
+   "task": "I want to know why rm -f is risky",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Why -f is risky",
+   "say": "The f flag (force) removes the safety questions, so rm just does it and stays quiet about missing files.",
+   "parts": [],
+   "notes": [
+    "-f never prompts and ignores files that do not exist.",
+    "-f overrides an earlier -i or -I on the same line, so a safety alias can be cancelled by it.",
+    "Without -f, rm still asks about write-protected files when it is run from a terminal; -f removes that last pause.",
+    "Pasted commands with -rf in them are the ones to read twice."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "-f turns off the prompts that might have saved you.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "GNU coreutils manual: rm",
+     "url": "https://www.gnu.org/software/coreutils/rm"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-root-home-danger",
+   "group": "check",
+   "task": "I want to know why rm -rf on / or ~ is so dangerous",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Root and home deletes",
+   "say": "A recursive delete aimed at the top of the system or your home folder wipes everything under it, and rm has no undo.",
+   "parts": [],
+   "notes": [
+    "/ is the top of the whole system and ~ is your home folder.",
+    "GNU rm has --preserve-root, on by default, so a recursive delete of / itself is refused. Only the extra flag --no-preserve-root switches that guard off, and the manual says not to use it unless you truly mean to erase the machine.",
+    "The manual describes that guard for / only. Nothing in it protects your home folder or its contents, and a wildcard such as /* is not the same as /.",
+    "Ubuntu's DeletingFiles page warns never to run a recursive sudo delete on / or sudo rm -f /*.",
+    "Anything that looks like this in a forum post or script: do not paste it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Never paste a recursive delete aimed at / or ~ or a star under them.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "GNU coreutils manual: rm",
+     "url": "https://www.gnu.org/software/coreutils/rm"
+    },
+    {
+     "name": "Ubuntu Community Help Wiki: DeletingFiles",
+     "url": "https://help.ubuntu.com/community/DeletingFiles"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-empty-variable",
+   "group": "check",
+   "task": "I want to know how a typo in a variable can wipe the wrong folder",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Empty-variable trap",
+   "say": "A mistyped or unset variable becomes nothing, so a delete aimed at a folder inside your home can quietly become a delete of your whole home.",
+   "parts": [],
+   "notes": [
+    "Example from the UGent HPC guide: a command ending in ~/$PROJETC/* (the variable name is misspelled) turns into one ending in ~/* because the bad variable expands to an empty string.",
+    "Every file in your home folder would be deleted.",
+    "The guide's advice: check the variable exists before using it with rm -r.",
+    "Before you run it, use echo as a dry run to see what the variable expands to (see the echo entry)."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "A misspelled variable name does not give an error; it just disappears.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "UGent HPC: Linux tutorial, common pitfalls",
+     "url": "https://hpcugent.github.io/vsc_user_docs/HPC/Gent/Linux/linux-tutorial/common_pitfalls"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-rm-big-i",
+   "group": "safer",
+   "task": "I want rm to ask once before it deletes a lot",
+   "type": "command",
+   "command": "rm -I FILE",
+   "keys": null,
+   "short": "Ask once (-I)",
+   "say": "Asks one yes/no question before deleting, but only when you name more than three files or use -r.",
+   "parts": [
+    {
+     "token": "rm",
+     "role": "command",
+     "meaning": "Remove files."
+    },
+    {
+     "token": "-I",
+     "role": "flag",
+     "meaning": "Capital i: ask a single time before starting, if more than three files or a recursive delete."
+    },
+    {
+     "token": "FILE",
+     "role": "typed",
+     "meaning": "One or more names, or a wildcard."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Say no and the whole command is cancelled.",
+    "Lower-case -i asks about every file, which is tiring on big jobs; -I is the lighter option.",
+    "-I with three or fewer files, and no -r, does not ask at all."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Deletes permanently if you answer yes.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "GNU coreutils manual: rm",
+     "url": "https://www.gnu.org/software/coreutils/rm"
+    },
+    {
+     "name": "Debian manpages: rm(1)",
+     "url": "https://manpages.debian.org/trixie/coreutils/rm.1.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-dash-names",
+   "group": "safer",
+   "task": "I want to delete a file whose name starts with a dash",
+   "type": "command",
+   "command": "rm ./NAME",
+   "keys": null,
+   "short": "Name starts with -",
+   "say": "Putting ./ in front stops rm reading the name as a flag.",
+   "parts": [
+    {
+     "token": "rm",
+     "role": "command",
+     "meaning": "Remove files."
+    },
+    {
+     "token": "./NAME",
+     "role": "typed",
+     "meaning": "The file in this folder; the leading ./ means 'here', so the name no longer starts with a dash."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Other way: rm -- NAME. The two dashes mean 'no more flags after this point'.",
+    "Check the name with ls first."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Deletes the file permanently.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "GNU coreutils manual: rm",
+     "url": "https://www.gnu.org/software/coreutils/rm"
+    },
+    {
+     "name": "Debian manpages: rm(1)",
+     "url": "https://manpages.debian.org/trixie/coreutils/rm.1.en.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-move-aside",
+   "group": "safer",
+   "task": "I want to set a file aside instead of deleting it",
+   "type": "command",
+   "command": "mv -i FILE FOLDER/",
+   "keys": null,
+   "short": "Move aside first",
+   "say": "Moves the file into a folder you will empty later, so you can still get it back until then.",
+   "parts": [
+    {
+     "token": "mv",
+     "role": "command",
+     "meaning": "Move or rename."
+    },
+    {
+     "token": "-i",
+     "role": "flag",
+     "meaning": "Ask before overwriting a file of the same name in the destination."
+    },
+    {
+     "token": "FILE",
+     "role": "typed",
+     "meaning": "What you want out of the way."
+    },
+    {
+     "token": "FOLDER/",
+     "role": "typed",
+     "meaning": "An existing folder to hold things until you are sure, for example one named delete-later."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Without -i, mv replaces an existing file of the same name without asking.",
+    "Delete the folder's contents later, once you are sure nothing broke.",
+    "On a different disk, mv copies then removes the original, so it can take a while."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU coreutils manual: mv",
+     "url": "https://www.gnu.org/software/coreutils/manual/html_node/mv-invocation.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-backup-copy",
+   "group": "safer",
+   "task": "I want a backup copy before I edit or delete something",
+   "type": "command",
+   "command": "cp -a ITEM ITEM.bak",
+   "keys": null,
+   "short": "Copy first (cp -a)",
+   "say": "Makes a faithful copy, including folders and their details, so you have something to go back to.",
+   "parts": [
+    {
+     "token": "cp",
+     "role": "command",
+     "meaning": "Copy."
+    },
+    {
+     "token": "-a",
+     "role": "flag",
+     "meaning": "Archive: copy folders and everything in them, keeping as much of the original (dates, permissions, links) as possible."
+    },
+    {
+     "token": "ITEM",
+     "role": "typed",
+     "meaning": "The file or folder to copy."
+    },
+    {
+     "token": "ITEM.bak",
+     "role": "typed",
+     "meaning": "The name for the copy, here the same name with .bak on the end."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Use a new name; copying onto an existing name replaces it.",
+    "Check the copy with ls before you touch the original."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU coreutils manual: cp",
+     "url": "https://www.gnu.org/software/coreutils/manual/html_node/cp-invocation.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-hash-prefix",
+   "group": "safer",
+   "task": "I want to paste a command without it running",
+   "type": "command",
+   "command": "# PASTED-COMMAND",
+   "keys": null,
+   "short": "Type # first",
+   "say": "Type a hash then a space before you paste, and Bash treats the line as a comment and ignores it.",
+   "parts": [
+    {
+     "token": "#",
+     "role": "typed",
+     "meaning": "Starts a comment: Bash ignores this word and the rest of that line."
+    },
+    {
+     "token": "PASTED-COMMAND",
+     "role": "typed",
+     "meaning": "The text you pasted, which is now harmless and can be read first."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "In an interactive shell this works because the interactive_comments option is on by default.",
+    "A comment covers only its own line. If you paste several lines, each line needs its own #.",
+    "To run it for real, press Home, delete the # and the space, then press Enter."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU Bash manual: Comments",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Comments.html"
+    },
+    {
+     "name": "GNU Bash manual: The Shopt Builtin",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/The-Shopt-Builtin.html"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-trash-put",
+   "group": "safer",
+   "task": "I want a trash bin on the command line",
+   "type": "command",
+   "command": "trash-put FILE",
+   "keys": null,
+   "short": "Trash instead of rm",
+   "say": "Plain rm has no trash; the optional trash-cli package adds one that moves things to the desktop-style trash.",
+   "parts": [
+    {
+     "token": "trash-put",
+     "role": "command",
+     "meaning": "Move the named files or folders to the trash instead of deleting them."
+    },
+    {
+     "token": "FILE",
+     "role": "typed",
+     "meaning": "What to trash."
+    }
+   ],
+   "notes": [
+    "replace the CAPITALS before you run it",
+    "Not part of the basic commands. Install it first with sudo apt install trash-cli (Debian/Ubuntu; it is in Ubuntu's universe section).",
+    "Its other commands: trash-list shows what is in the trash, trash-restore brings an item back (shows a numbered list and asks), trash-empty empties it, trash-rm permanently removes chosen items.",
+    "Only helps for things you trashed with trash-put; items already removed with rm are not in it.",
+    "Not tested on Armbian or WSL here; same package name expected on Debian-based systems."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "trash-cli README",
+     "url": "https://github.com/andreafrancia/trash-cli/"
+    },
+    {
+     "name": "Debian manpages: trash-put",
+     "url": "https://manpages.debian.org/bookworm/trash-cli/trash.1"
+    },
+    {
+     "name": "Ubuntu packages: trash-cli (noble)",
+     "url": "https://packages.ubuntu.com/noble/trash-cli"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "d-deleted-wrong-thing",
+   "group": "oops",
+   "task": "I deleted the wrong thing",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "Deleted the wrong thing",
+   "say": "rm has no undo and no trash, so stop writing to that disk and look for a backup before anything else.",
+   "parts": [],
+   "notes": [
+    "Ubuntu's tutorial says rm does not use a trash folder, unlike a file manager.",
+    "GNU says contents of a removed file might be recoverable with enough expertise or time, but it gives no way to do it.",
+    "Ubuntu's data recovery page: deleted data often stays on the disk until something overwrites it, so stop writing to that drive straight away.",
+    "Ubuntu's advice then: shut down, boot from a live USB, run recovery tools from there, and save anything found to a different drive.",
+    "Look at your own backups or snapshots for a copy. The pages above do not cover this step; it is common sense, not a quoted instruction.",
+    "If it is a work or server machine, tell whoever looks after it before you try anything."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Every new file you save or install can overwrite what you want back.",
+   "destructive": false,
+   "source": [
+    {
+     "name": "Ubuntu: The Linux command line for beginners",
+     "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+    },
+    {
+     "name": "GNU coreutils manual: rm",
+     "url": "https://www.gnu.org/software/coreutils/rm"
+    },
+    {
+     "name": "Ubuntu Community Help Wiki: DataRecovery",
+     "url": "https://help.ubuntu.com/community/DataRecovery"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "undo-rm",
+   "group": "oops",
+   "task": "Undo rm (I deleted the wrong thing)",
+   "type": "info",
+   "command": null,
+   "keys": null,
+   "short": "No undo",
+   "say": "You can't undo it. rm removes the file straight away; there is no undo command.",
+   "parts": [],
+   "notes": [
+    "The rm manual warns that deleted contents may still be recoverable with special tools. That is a rescue job, not an undo.",
+    "Sources differ on how likely recovery is: GNU says 'usually possible', Debian's man page says 'might be possible' with expertise and time.",
+    "If it mattered, check your backups first.",
+    "Neither source says 'no undo' in those words. This is why the badge is amber."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": null,
+   "destructive": false,
+   "source": [
+    {
+     "name": "GNU coreutils – rm",
+     "url": "https://www.gnu.org/software/coreutils/rm"
+    },
+    {
+     "name": "rm(1) – Debian manpages (coreutils)",
+     "url": "https://manpages.debian.org/bullseye/coreutils/rm.1.en.html"
+    }
+   ],
+   "confidence": "medium",
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "rm-i",
+   "group": "oops",
+   "task": "Next time: make rm ask first",
+   "type": "command",
+   "command": "rm -i NAME",
+   "keys": null,
+   "short": null,
+   "say": "Asks yes or no before it removes each file.",
+   "parts": [
+    {
+     "token": "rm",
+     "role": "command",
+     "meaning": "Remove (unlink) files."
+    },
+    {
+     "token": "-i",
+     "role": "flag",
+     "meaning": "Interactive: prompt before every removal."
+    },
+    {
+     "token": "NAME",
+     "role": "argument",
+     "meaning": "The file to remove. You fill this in."
+    }
+   ],
+   "notes": [
+    "rm -I asks just once, if you name more than three files or delete a folder's contents.",
+    "By default rm won't remove folders. -r makes it remove a folder and everything in it. That is the dangerous one.",
+    "Run ls first so you know the name is right. Replace the CAPITALS before you run it."
+   ],
+   "contexts": [
+    "all"
+   ],
+   "caution": "Permanent. No undo.",
+   "destructive": true,
+   "source": [
+    {
+     "name": "GNU coreutils – rm",
+     "url": "https://www.gnu.org/software/coreutils/rm"
+    },
+    {
+     "name": "rm(1) – GNU coreutils man page",
+     "url": "https://man.archlinux.org/man/rm.1.en.txt"
+    }
+   ],
+   "confidence": "high",
+   "checked": "2026-12-07"
+  }
+ ]
+}
