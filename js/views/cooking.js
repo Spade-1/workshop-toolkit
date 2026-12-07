@@ -226,72 +226,172 @@
     if (it.unit === 'each') return fmt(it.qty, 2);
     return `${fmt(it.qty, 2)} ${it.unit}`;
   }
-  function cardHtml(c) {
-    const src = c.source || {};
-    const who = src.person ? `${esc(src.person)}${src.type === 'family' ? ' (family)' : ''}` : esc(src.type || '');
-    const kv = [];
-    if (c.serves && c.serves.value != null) kv.push(WT.row('Serves', esc(c.serves.value)));
-    if (c.time && c.time.totalMin != null) kv.push(WT.row('Time', `${esc(c.time.totalMin)} min`));
-    kv.push(WT.row('From', who));
-    const groups = c.ingredients.map((g) => `${g.group ? `<h3 class="sub">${esc(g.group)}</h3>` : ''}
-      <table class="tbl wrapf"><thead><tr><th>Ingredient</th><th>Amount</th></tr></thead><tbody>${g.items.map((it) => `<tr>
-        <td>${esc(it.item)}${it.prep ? ', ' + esc(it.prep) : ''}${it.note ? `<br><small>${esc(it.note)}</small>` : ''}</td>
-        <td>${esc(amount(it))}${it.asWritten && it.asWritten.toLowerCase().replace(/\s/g, '') !== amount(it).toLowerCase().replace(/\s/g, '') ? `<br><small>${esc(it.asWritten)}</small>` : ''}</td></tr>`).join('')}</tbody></table>`).join('');
-    let last = null;
-    const steps = c.steps.map((st) => { const h = st.group && st.group !== last ? `</ol><h3 class="sub">${esc(st.group)}</h3><ol class="steps" start="${c.steps.indexOf(st) + 1}">` : ''; last = st.group; return `${h}<li>${esc(st.text)}</li>`; }).join('');
-    const n = c.nutrition;
-    return `<h3 class="sub">${esc(c.title)}</h3><p>${esc(c.summary)}</p>
-      ${c.status !== 'confirmed' ? `<p class="unc-banner"><b>${c.status === 'reviewed' ? 'REVIEWED' : 'DRAFT'}.</b> Copied from the source page, not yet confirmed.${c.kind === 'non-food' ? ' Not food.' : ''}</p>` : ''}
-      ${kv.join('')}${groups}
-      <h3 class="sub">Method</h3><ol class="steps">${steps}</ol>
+  // ---- Recipe page (card, layout v1)
+  const scaleAmt = (it, f) => {
+    if (it.qty == null) return '–';
+    if (f === 1) return amount(it);
+    const q = it.qty * f;
+    if (it.unit === 'cup' && it.mL != null) return `${fmt(it.mL * f, 0)} mL`;
+    if (it.unit === 'each') return `${it.approx ? 'about ' : ''}${fmt(q, 1)}`;
+    return `${fmt(q, 2)} ${it.unit}`;
+  };
+  function ingText(c, f) {
+    return c.ingredients.map((g) => `${g.group ? g.group + '\n' : ''}${g.items.map((it) => `${scaleAmt(it, f)} ${it.item}${it.prep ? ', ' + it.prep : ''}`.replace(/^– /, '')).join('\n')}`).join('\n\n');
+  }
+  let wake = null;
+  const wakeOff = () => { try { if (wake) wake.release(); } catch (e) { /* ignore */ } wake = null; };
+  window.addEventListener('hashchange', () => { if (!/^#cooking\/r\//.test(location.hash)) wakeOff(); });
+  function cardPage($el, c) {
+    const key = 'cook.favs', isFav = () => WT.store.get(key, []).includes(c.id);
+    const un = (c.serves && c.serves.unit && c.serves.unit !== 'none') ? c.serves.unit : 'serves';
+    const base = c.serves && c.serves.value != null ? c.serves.value : null;
+    let f = 1;
+    const badge = c.status !== 'confirmed' ? `<span class="badge">${c.status === 'reviewed' ? 'REVIEWED' : 'DRAFT'}</span>` : '';
+    const meta = [c.time && c.time.totalMin != null ? `${c.time.totalMin} min` : '', base != null ? `${base} ${un}${c.serves.basis === 'estimated' ? ' (est.)' : ''}` : '', (c.source && (c.source.person || c.source.type)) || ''].filter(Boolean).map(esc).join(' · ');
+    $el.innerHTML = `<a class="back" href="#cooking">‹ Recipes</a>
+      <div class="rhead"><h3 class="sub">${esc(c.title)}</h3><button class="star" id="star" aria-label="Favourite">${isFav() ? '★' : '☆'}</button></div>
+      <p class="rmeta">${meta} ${badge}</p><p>${esc(c.summary)}</p>
+      ${c.status !== 'confirmed' ? `<p class="unc-banner">Copied from the source, not yet confirmed.${c.kind === 'non-food' ? ' Not food.' : ''}</p>` : ''}
+      <div class="jump"><button data-j="ing">Ingredients</button><button data-j="met">Method</button>${c.notes.length || c.openItems.length ? '<button data-j="not">Notes</button>' : ''}<button data-j="org">Original</button></div>
+      ${base != null ? `<div class="scalebar">Scale <button class="btn" data-s="-1">–</button> <b id="sv">${fmt(base, 2)}</b> ${esc(un)} <button class="btn" data-s="1">+</button></div>` : ''}
+      <div id="ing"></div>
+      <p><button class="btn" id="cp">Copy ingredients</button> <button class="btn" id="wk">Keep screen on</button></p>
+      <div id="met"><h3 class="sub">Method</h3>${methodHtml(c)}</div>
       ${c.equipment.length ? `<h3 class="sub">Equipment</h3><ul class="notes">${c.equipment.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
-      ${c.notes.length ? `<h3 class="sub">Notes</h3><ul class="notes">${c.notes.map((x) => `<li>${esc(x.text)}${x.by ? ` <small>– ${esc(x.by)}</small>` : ''}</li>`).join('')}</ul>` : ''}
-      ${n ? `<h3 class="sub">Per serving (as printed)</h3>${WT.row('Energy', `${esc(n.energyKJ)} kJ (${esc(n.energyCal)} cal)`)}${WT.row('Fat', `${esc(n.fatG)} g (${esc(n.saturatedFatG)} g saturated)`)}${WT.row('Carbohydrate', `${esc(n.carbohydrateG)} g`)}${WT.row('Protein', `${esc(n.proteinG)} g`)}${WT.row('Fibre', `${esc(n.fibreG)} g`)}` : ''}
-      ${c.openItems.length ? `<h3 class="sub">To check</h3><ul class="notes">${c.openItems.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      <details><summary class="foot">Original text, typed as written</summary><pre class="orig">${esc(c.original.text)}</pre></details>
-      <p class="foot">Amounts are metric (Australian cup 250 mL, tablespoon 20 mL). The line under each amount is how the source wrote it.</p>`;
+      <div id="not">${c.notes.length ? `<h3 class="sub">Notes</h3><ul class="notes">${c.notes.map((x) => `<li><small>${esc(x.type)}</small> ${esc(x.text)}${x.by ? ` <small>– ${esc(x.by)}</small>` : ''}</li>`).join('')}</ul>` : ''}
+      ${c.openItems.length ? `<h3 class="sub">To check</h3><ul class="notes">${c.openItems.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
+      ${nutHtml(c.nutrition)}
+      <div id="org"><h3 class="sub">Original</h3><pre class="orig">${esc(c.original.text)}</pre></div>
+      <p class="foot">Amounts are metric (Australian cup 250 mL, tablespoon 20 mL). The small line under an amount is how the source wrote it.</p>`;
+    const $i = $el.querySelector('#ing');
+    function ings() {
+      $i.innerHTML = `<h3 class="sub">Ingredients</h3>` + c.ingredients.map((g) => `${g.group ? `<h4 class="sub2">${esc(g.group)}</h4>` : ''}
+      <table class="tbl wrapf"><tbody>${g.items.map((it) => { const a = scaleAmt(it, f), orig = f === 1 && it.asWritten && it.asWritten.toLowerCase().replace(/\s/g, '') !== a.toLowerCase().replace(/\s/g, '');
+        return `<tr><td>${esc(it.item)}${it.prep ? ', ' + esc(it.prep) : ''}${it.note ? `<br><small>${esc(it.note)}</small>` : ''}</td><td>${esc(a)}${orig ? `<br><small>${esc(it.asWritten)}</small>` : ''}</td></tr>`; }).join('')}</tbody></table>`).join('');
+    }
+    ings();
+    $el.addEventListener('click', async (e) => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.id === 'star') { const L = WT.store.get(key, []), i = L.indexOf(c.id); if (i >= 0) L.splice(i, 1); else L.push(c.id); WT.store.set(key, L); t.textContent = isFav() ? '★' : '☆'; }
+      else if (t.dataset.j) { const n = $el.querySelector('#' + t.dataset.j); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' }); }
+      else if (t.dataset.s) {
+        const step = base >= 10 ? 1 : (base >= 2 ? 1 : 0.5); const cur = base * f; const nv = Math.max(step, cur + (+t.dataset.s) * step);
+        f = nv / base; $el.querySelector('#sv').textContent = fmt(nv, 2); ings();
+      } else if (t.id === 'cp') { const ok = await WT.copy(ingText(c, f)); t.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(() => { t.textContent = 'Copy ingredients'; }, 1500); }
+      else if (t.id === 'wk') {
+        if (wake) { wakeOff(); t.textContent = 'Keep screen on'; return; }
+        try { wake = await navigator.wakeLock.request('screen'); t.textContent = 'Screen on (tap to stop)'; wake.addEventListener('release', () => { wake = null; t.textContent = 'Keep screen on'; }); }
+        catch (err) { t.textContent = 'Not supported here'; }
+      }
+    });
+  }
+  function methodHtml(c) {
+    let last = null, out = '<ol class="steps">';
+    c.steps.forEach((st, i) => { if (st.group && st.group !== last) out += `</ol><h4 class="sub2">${esc(st.group)}</h4><ol class="steps" start="${i + 1}">`; last = st.group; out += `<li>${st.label ? `<b>${esc(st.label)}</b> ` : ''}${esc(st.text)}</li>`; });
+    return out + '</ol>';
+  }
+  function nutHtml(n) {
+    return n ? `<h3 class="sub">Per serving (as printed)</h3>${WT.row('Energy', `${esc(n.energyKJ)} kJ (${esc(n.energyCal)} cal)`)}${WT.row('Fat', `${esc(n.fatG)} g (${esc(n.saturatedFatG)} g saturated)`)}${WT.row('Carbohydrate', `${esc(n.carbohydrateG)} g`)}${WT.row('Protein', `${esc(n.proteinG)} g`)}${WT.row('Fibre', `${esc(n.fibreG)} g`)}` : '';
   }
   function cardView($el, id) {
     $el.innerHTML = '<p class="intro">Loading…</p>';
-    WT.load(`data/recipes/${id}.json`).then((c) => { if ($el.isConnected) $el.innerHTML = cardHtml(c); })
-      .catch(() => { if ($el.isConnected) $el.innerHTML = '<p class="warn">Could not load this recipe.</p>'; });
+    WT.load(`data/recipes/${id}.json`).then((c) => { if ($el.isConnected) cardPage($el, c); })
+      .catch(() => { if ($el.isConnected) $el.innerHTML = '<a class="back" href="#cooking">‹ Recipes</a><p class="warn">Could not load this recipe. Open it once while online to save it for offline use.</p>'; });
   }
 
-  // Cooking > Recipes (first) and Cooking > Calculators
+  // ---- Recipes list: search + filters + favourites + recent. Old hard-coded recipes appear as legacy rows until converted (stage 2).
+  const LEGACY = [
+    { id: 'poolish-pizza', title: 'Poolish pizza dough', kind: 'food', course: 'base', mainIngredient: 'other', totalMin: null, serves: null, sourceType: 'family', sourcePerson: '', status: 'confirmed', tags: ['pizza', 'dough'], legacy: true },
+    { id: 'uncle-p-beef', title: 'Uncle P beef', kind: 'food', course: 'main', mainIngredient: 'beef', totalMin: null, serves: null, sourceType: 'family', sourcePerson: 'Uncle P', status: 'confirmed', tags: ['brisket', 'slow-cook'], legacy: true },
+  ];
+  const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+  async function recipesList($el) {
+    let X = []; try { X = (await WT.load('data/recipes/index.json')).recipes; } catch (e) { /* offline, nothing cached */ }
+    const all = [...LEGACY.filter((l) => !X.some((r) => r.id === l.id)), ...X];
+    const S = { q: '', fav: false, recent: false, other: false, course: '', main: '', sort: WT.store.get('cook.sort', 'az') };
+    const uniq = (k) => [...new Set(all.filter((r) => r.kind === 'food').map((r) => r[k]).filter(Boolean))].sort();
+    const courses = uniq('course'), mains = uniq('mainIngredient');
+    $el.innerHTML = `<input class="search" id="q" type="search" placeholder="Search recipes" aria-label="Search recipes">
+      <div class="chips small" id="f1"></div><div class="chips small" id="f2"></div><div class="chips small" id="f3"></div>
+      <p class="foot" id="cnt"></p><div id="rows"></div>
+      <p><button class="btn" id="off">Save all recipes for offline</button> <small id="offs"></small></p>`;
+    const chip = (k, label, on) => `<button class="chip" data-k="${k}" aria-selected="${on}">${label}</button>`;
+    function draw() {
+      const fav = WT.store.get('cook.favs', []), rec = WT.store.get('cook.recent', []);
+      $el.querySelector('#f1').innerHTML = chip('all', 'All', !S.fav && !S.recent && !S.other) + chip('fav', '★ Favourites', S.fav) + chip('recent', 'Recent', S.recent) + (all.some((r) => r.kind !== 'food') ? chip('other', 'Not food', S.other) : '');
+      $el.querySelector('#f2').innerHTML = courses.map((x) => chip('c:' + x, cap(x), S.course === x)).join('');
+      $el.querySelector('#f3').innerHTML = mains.map((x) => chip('m:' + x, cap(x), S.main === x)).join('') + chip('s:az', 'A–Z', S.sort === 'az') + chip('s:fast', 'Quickest', S.sort === 'fast');
+      const q = S.q.trim().toLowerCase();
+      let L = all.filter((r) => (S.other ? r.kind !== 'food' : r.kind === 'food') && (!S.fav || fav.includes(r.id)) && (!S.recent || rec.includes(r.id)) &&
+        (!S.course || r.course === S.course) && (!S.main || r.mainIngredient === S.main) &&
+        (!q || [r.title, r.course, r.mainIngredient, r.sourcePerson, ...(r.tags || [])].join(' ').toLowerCase().includes(q)));
+      if (S.recent) L.sort((a, b) => rec.indexOf(a.id) - rec.indexOf(b.id));
+      else if (S.sort === 'fast') L.sort((a, b) => (a.totalMin ?? 1e9) - (b.totalMin ?? 1e9) || a.title.localeCompare(b.title));
+      else L.sort((a, b) => a.title.localeCompare(b.title));
+      $el.querySelector('#cnt').textContent = `${L.length} of ${all.length} recipes`;
+      $el.querySelector('#rows').innerHTML = L.map((r) => {
+        const m = [cap(r.course), r.totalMin != null ? r.totalMin + ' min' : '', r.serves != null && r.serves !== '' ? (typeof r.serves === 'object' ? r.serves.value : r.serves) + ' serves' : '', r.sourcePerson || r.sourceType].filter(Boolean).map(esc).join(' · ');
+        return `<a class="rrow" href="#cooking/r/${esc(r.id)}"><span><b>${esc(r.title)}</b>${r.status && r.status !== 'confirmed' ? ' <span class="badge">DRAFT</span>' : ''}<br><small>${m}</small></span><span class="star" data-fav="${esc(r.id)}">${fav.includes(r.id) ? '★' : '☆'}</span></a>`;
+      }).join('') || '<p class="empty">No recipes match.</p>';
+    }
+    $el.addEventListener('input', (e) => { if (e.target.id === 'q') { S.q = e.target.value; draw(); } });
+    $el.addEventListener('click', async (e) => {
+      const f = e.target.closest('[data-fav]');
+      if (f) { e.preventDefault(); const L = WT.store.get('cook.favs', []), i = L.indexOf(f.dataset.fav); if (i >= 0) L.splice(i, 1); else L.push(f.dataset.fav); WT.store.set('cook.favs', L); draw(); return; }
+      const c = e.target.closest('.chip');
+      if (c) {
+        const [t, v] = c.dataset.k.split(':');
+        if (t === 'all') { S.fav = S.recent = S.other = false; S.course = S.main = ''; }
+        else if (t === 'fav') { S.fav = !S.fav; S.recent = S.other = false; }
+        else if (t === 'recent') { S.recent = !S.recent; S.fav = S.other = false; }
+        else if (t === 'other') { S.other = !S.other; S.fav = S.recent = false; }
+        else if (t === 'c') S.course = S.course === v ? '' : v;
+        else if (t === 'm') S.main = S.main === v ? '' : v;
+        else if (t === 's') { S.sort = v; WT.store.set('cook.sort', v); }
+        draw(); return;
+      }
+      if (e.target.id === 'off') {
+        const s = $el.querySelector('#offs'); let n = 0;
+        for (const r of X) { try { await fetch(`data/recipes/${r.id}.json`); n++; s.textContent = `${n} of ${X.length}`; } catch (err) { s.textContent = 'Offline, try again with signal'; return; } }
+        s.textContent = `Saved ${n} for offline`;
+      }
+    });
+    draw();
+  }
+
+  // Cooking > Recipes (list / recipe page) and Cooking > Calculators
   const TOP = [{ key: 'rec', label: 'Recipes' }, { key: 'calc', label: 'Calculators' }];
-  const BASE_REC = [{ key: 'poolish', label: 'Poolish pizza' }, { key: 'beef', label: 'Uncle P beef' }];
-  let REC = BASE_REC;
-  const CARDS = new Set();
   const CALC = [{ key: 'conv', label: 'Converter' }, { key: 'scale', label: 'Recipe scaler' }, { key: 'pizza', label: 'Pizza calculator' }];
   const pick = (list, k) => (list.some((t) => t.key === k) ? k : list[0].key);
-  async function cooking() {
+  function cooking() {
+    const m = location.hash.match(/^#cooking\/r\/(.+)$/);
     WT.setHeader('Cooking', true);
-    try {
-      const X = await WT.load('data/recipes/index.json');
-      const food = X.recipes.filter((r) => r.kind === 'food'), other = X.recipes.filter((r) => r.kind !== 'food');
-      X.recipes.forEach((r) => CARDS.add(r.id));
-      REC = [...BASE_REC, ...food.map((r) => ({ key: r.id, label: esc(r.title) })), ...other.map((r) => ({ key: r.id, label: esc(r.title) + ' (not food)' }))];
-    } catch (e) { REC = BASE_REC; }
+    if (m) {
+      const id = decodeURIComponent(m[1]);
+      const R = WT.store.get('cook.recent', []).filter((x) => x !== id); R.unshift(id); WT.store.set('cook.recent', R.slice(0, 10));
+      WT.$view.innerHTML = '<div id="pane"></div>';
+      const $c = WT.$view.querySelector('#pane');
+      if (id === 'poolish-pizza') { $c.innerHTML = '<a class="back" href="#cooking">‹ Recipes</a><div id="lg"></div>'; poolish($c.querySelector('#lg')); }
+      else if (id === 'uncle-p-beef') { $c.innerHTML = '<a class="back" href="#cooking">‹ Recipes</a><div id="lg"></div>'; beef($c.querySelector('#lg')); }
+      else cardView($c, id);
+      return;
+    }
     let top = pick(TOP, WT.store.get('cook.top', 'rec'));
-    let rec = pick(REC, WT.store.get('cook.rec', 'poolish'));
     let calc = pick(CALC, WT.store.get('cook.calc', 'conv'));
     WT.$view.innerHTML = `${WT.chips(TOP, top)}<div id="sub"></div><div id="pane"></div>`;
     const $s = WT.$view.querySelector('#sub'), $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === top));
-      const list = top === 'rec' ? REC : CALC, cur = top === 'rec' ? rec : calc;
-      $s.innerHTML = WT.chips(list, cur).replace('class="chips"', 'class="chips small"');
+      $s.innerHTML = top === 'calc' ? WT.chips(CALC, calc).replace('class="chips"', 'class="chips small"') : '';
       const $c = document.createElement('div'); $p.replaceChildren($c);
-      if (top === 'rec') { if (rec === 'beef') beef($c); else if (CARDS.has(rec)) cardView($c, rec); else poolish($c); }
+      if (top === 'rec') recipesList($c);
       else if (calc === 'scale') scaler($c); else if (calc === 'pizza') pizza($c); else converter($c);
     }
     WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return; top = b.dataset.k; WT.store.set('cook.top', top); render();
     });
     $s.addEventListener('click', (e) => {
-      const b = e.target.closest('.chip'); if (!b) return;
-      if (top === 'rec') { rec = b.dataset.k; WT.store.set('cook.rec', rec); } else { calc = b.dataset.k; WT.store.set('cook.calc', calc); }
-      render();
+      const b = e.target.closest('.chip'); if (!b) return; calc = b.dataset.k; WT.store.set('cook.calc', calc); render();
     });
     render();
   }

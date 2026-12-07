@@ -69,7 +69,7 @@
 
   async function route() {
     const key = location.hash.replace(/^#/, '');
-    const fn = WT.routes[key] || home;
+    const fn = WT.routes[key] || WT.routes[key.split('/')[0]] || home;
     try { await fn(); } catch (err) {
       WT.$view.innerHTML = `<p class="empty">Couldn't load this section. ${WT.esc(err.message)}</p>`;
     }
