@@ -18,7 +18,7 @@
    "serves": 6,
    "sourceType": "book",
    "sourcePerson": null,
-   "status": "draft",
+   "status": "confirmed",
    "tags": [
     "italian",
     "eggplant"
@@ -37,7 +37,7 @@
    "serves": null,
    "sourceType": "family",
    "sourcePerson": "Mum",
-   "status": "draft",
+   "status": "confirmed",
    "tags": [
     "kids",
     "family"
@@ -57,7 +57,7 @@
    "serves": null,
    "sourceType": "family",
    "sourcePerson": "Nonna",
-   "status": "draft",
+   "status": "confirmed",
    "tags": [
     "italian",
     "family"

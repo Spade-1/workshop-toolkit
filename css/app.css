@@ -320,3 +320,8 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .jump button { font: inherit; font-size: 13px; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
 .scalebar { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
 .sub2 { font-size: 14px; margin: 10px 0 4px; color: var(--muted); }
+
+.orgd { margin: 18px 0 8px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+.orgd summary { padding: 10px 0; font-weight: 600; font-size: 15px; color: var(--text); cursor: pointer; }
+.orgd[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.steps + .sub2, #met .sub2 { color: var(--text); font-size: 15px; font-weight: 650; margin: 16px 0 6px; }

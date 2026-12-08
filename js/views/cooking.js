@@ -246,22 +246,22 @@
     const un = (c.serves && c.serves.unit && c.serves.unit !== 'none') ? c.serves.unit : 'serves';
     const base = c.serves && c.serves.value != null ? c.serves.value : null;
     let f = 1;
-    const badge = c.status !== 'confirmed' ? `<span class="badge">${c.status === 'reviewed' ? 'REVIEWED' : 'DRAFT'}</span>` : '';
+    const badge = '';
     const meta = [c.time && c.time.totalMin != null ? `${c.time.totalMin} min` : '', base != null ? `${base} ${un}${c.serves.basis === 'estimated' ? ' (est.)' : ''}` : '', (c.source && (c.source.person || c.source.type)) || ''].filter(Boolean).map(esc).join(' · ');
     $el.innerHTML = `<a class="back" href="#cooking">‹ Recipes</a>
       <div class="rhead"><h3 class="sub">${esc(c.title)}</h3><button class="star" id="star" aria-label="Favourite">${isFav() ? '★' : '☆'}</button></div>
       <p class="rmeta">${meta} ${badge}</p><p>${esc(c.summary)}</p>
-      ${c.status !== 'confirmed' ? `<p class="unc-banner">Copied from the source, not yet confirmed.${c.kind === 'non-food' ? ' Not food.' : ''}</p>` : ''}
-      <div class="jump"><button data-j="ing">Ingredients</button><button data-j="met">Method</button>${c.notes.length || c.openItems.length ? '<button data-j="not">Notes</button>' : ''}<button data-j="org">Original</button></div>
+      ${c.kind === 'non-food' ? '<p class="unc-banner">Not food.</p>' : ''}
+      <div class="jump"><button data-j="ing">Ingredients</button>${c.equipment.length ? '<button data-j="eq">Equipment</button>' : ''}<button data-j="met">Method</button>${c.notes.length || c.openItems.length ? '<button data-j="not">Notes</button>' : ''}<button data-j="org">Original</button></div>
       ${base != null ? `<div class="scalebar">Scale <button class="btn" data-s="-1">–</button> <b id="sv">${fmt(base, 2)}</b> ${esc(un)} <button class="btn" data-s="1">+</button></div>` : ''}
       <div id="ing"></div>
       <p><button class="btn" id="cp">Copy ingredients</button> <button class="btn" id="wk">Keep screen on</button></p>
+      ${c.equipment.length ? `<div id="eq"><h3 class="sub">Equipment</h3><ul class="notes">${c.equipment.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
       <div id="met"><h3 class="sub">Method</h3>${methodHtml(c)}</div>
-      ${c.equipment.length ? `<h3 class="sub">Equipment</h3><ul class="notes">${c.equipment.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
       <div id="not">${c.notes.length ? `<h3 class="sub">Notes</h3><ul class="notes">${c.notes.map((x) => `<li><small>${esc(x.type)}</small> ${esc(x.text)}${x.by ? ` <small>– ${esc(x.by)}</small>` : ''}</li>`).join('')}</ul>` : ''}
       ${c.openItems.length ? `<h3 class="sub">To check</h3><ul class="notes">${c.openItems.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
       ${nutHtml(c.nutrition)}
-      <div id="org"><h3 class="sub">Original</h3><pre class="orig">${esc(c.original.text)}</pre></div>
+      <details id="org" class="orgd"><summary>Original (as written)</summary><pre class="orig">${esc(c.original.text)}</pre></details>
       <p class="foot">Amounts are metric (Australian cup 250 mL, tablespoon 20 mL). The small line under an amount is how the source wrote it.</p>`;
     const $i = $el.querySelector('#ing');
     function ings() {
@@ -273,7 +273,7 @@
     $el.addEventListener('click', async (e) => {
       const t = e.target.closest('button'); if (!t) return;
       if (t.id === 'star') { const L = WT.store.get(key, []), i = L.indexOf(c.id); if (i >= 0) L.splice(i, 1); else L.push(c.id); WT.store.set(key, L); t.textContent = isFav() ? '★' : '☆'; }
-      else if (t.dataset.j) { const n = $el.querySelector('#' + t.dataset.j); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' }); }
+      else if (t.dataset.j) { const n = $el.querySelector('#' + t.dataset.j); if (n && n.tagName === 'DETAILS') n.open = true; if (n) window.scrollTo({ top: n.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' }); }
       else if (t.dataset.s) {
         const step = base >= 10 ? 1 : (base >= 2 ? 1 : 0.5); const cur = base * f; const nv = Math.max(step, cur + (+t.dataset.s) * step);
         f = nv / base; $el.querySelector('#sv').textContent = fmt(nv, 2); ings();
@@ -331,7 +331,7 @@
       $el.querySelector('#cnt').textContent = `${L.length} of ${all.length} recipes`;
       $el.querySelector('#rows').innerHTML = L.map((r) => {
         const m = [cap(r.course), r.totalMin != null ? r.totalMin + ' min' : '', r.serves != null && r.serves !== '' ? (typeof r.serves === 'object' ? r.serves.value : r.serves) + ' serves' : '', r.sourcePerson || r.sourceType].filter(Boolean).map(esc).join(' · ');
-        return `<a class="rrow" href="#cooking/r/${esc(r.id)}"><span><b>${esc(r.title)}</b>${r.status && r.status !== 'confirmed' ? ' <span class="badge">DRAFT</span>' : ''}<br><small>${m}</small></span><span class="star" data-fav="${esc(r.id)}">${fav.includes(r.id) ? '★' : '☆'}</span></a>`;
+        return `<a class="rrow" href="#cooking/r/${esc(r.id)}"><span><b>${esc(r.title)}</b><br><small>${m}</small></span><span class="star" data-fav="${esc(r.id)}">${fav.includes(r.id) ? '★' : '☆'}</span></a>`;
       }).join('') || '<p class="empty">No recipes match.</p>';
     }
     $el.addEventListener('input', (e) => { if (e.target.id === 'q') { S.q = e.target.value; draw(); } });
