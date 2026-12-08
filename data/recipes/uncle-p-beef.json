@@ -1,0 +1,178 @@
+{
+ "schemaVersion": 1,
+ "id": "uncle-p-beef",
+ "title": "Uncle P beef",
+ "summary": "Slow-cooked brisket. Oven 90–100 °C, 12–18 h.",
+ "kind": "food",
+ "course": "main",
+ "mainIngredient": "beef",
+ "methodTags": [
+  "slow-cook",
+  "oven"
+ ],
+ "tags": [
+  "brisket",
+  "slow-cook"
+ ],
+ "source": {
+  "type": "family",
+  "person": "Uncle P",
+  "detail": "Family recipe from Uncle P. Wording cleaned up 6 Dec 2026 and approved by Aaron.",
+  "medium": "unknown",
+  "ingested": "2026-12-08"
+ },
+ "original": {
+  "text": "Uncle P beef - cleaned-up wording (the raw source text was not kept)\n\nBeef brisket 1.5-2 kg (Woolworths or Coles); 3 carrots; 3 sticks celery; 3 cloves garlic; 1/2 brown onion; olive oil 1-1.5 tbsp for the pot plus a light coating on the beef; cracked pepper and salt; 200 mL water; casserole dish with a lid.\n\n1. Preheat the oven to 90–100 °C.\n2. Rub the beef all over with olive oil, then coat with cracked pepper and salt.\n3. Grate or dice the vegetables. Keep the garlic and onion separate from the carrot and celery.\n4. Heat 1–1.5 tbsp olive oil in the casserole on the hotplate.\n5. Add the garlic and onion. Cook 2–4 min until the onion is translucent.\n6. Add the carrot and celery and mix through. Take the dish off the heat.\n7. Add the beef and 200 mL water.\n8. Put the lid on and place the dish in the oven.\n9. Cook for at least 10 h.\n10. If the lid seal is loose, check at about 6 h and top up the water if it has evaporated.\n11. After 12–18 h the beef should fall apart under a knife and fork.\n12. Serve with the liquid and vegetables as a jus.",
+  "images": []
+ },
+ "serves": {
+  "value": null,
+  "unit": "none",
+  "basis": "none"
+ },
+ "time": {
+  "prepMin": null,
+  "cookMin": null,
+  "restMin": null,
+  "totalMin": null
+ },
+ "equipment": [
+  "Casserole dish with a lid"
+ ],
+ "ingredients": [
+  {
+   "group": null,
+   "items": [
+    {
+     "item": "beef brisket",
+     "qty": 1.75,
+     "unit": "kg",
+     "prep": null,
+     "note": "1.5–2 kg, Woolworths or Coles.",
+     "asWritten": "1.5–2 kg"
+    },
+    {
+     "item": "carrots",
+     "qty": 3,
+     "unit": "each",
+     "prep": null,
+     "note": null,
+     "asWritten": "3"
+    },
+    {
+     "item": "celery",
+     "qty": 3,
+     "unit": "stick",
+     "prep": null,
+     "note": null,
+     "asWritten": "3 sticks"
+    },
+    {
+     "item": "garlic",
+     "qty": 3,
+     "unit": "clove",
+     "prep": null,
+     "note": null,
+     "asWritten": "3 cloves"
+    },
+    {
+     "item": "brown onion",
+     "qty": 0.5,
+     "unit": "each",
+     "prep": null,
+     "note": null,
+     "asWritten": "½"
+    },
+    {
+     "item": "olive oil",
+     "qty": null,
+     "unit": null,
+     "prep": null,
+     "note": "1–1.5 tbsp for the pot, plus a light coating on the beef.",
+     "asWritten": "1–1.5 tbsp"
+    },
+    {
+     "item": "cracked pepper and salt",
+     "qty": null,
+     "unit": null,
+     "prep": "to coat the beef",
+     "note": null,
+     "asWritten": null
+    },
+    {
+     "item": "water",
+     "qty": 200,
+     "unit": "mL",
+     "prep": null,
+     "note": null,
+     "asWritten": "200 mL"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "group": null,
+   "text": "Preheat the oven to 90–100 °C."
+  },
+  {
+   "group": null,
+   "text": "Rub the beef all over with olive oil, then coat with cracked pepper and salt."
+  },
+  {
+   "group": null,
+   "text": "Grate or dice the vegetables. Keep the garlic and onion separate from the carrot and celery."
+  },
+  {
+   "group": null,
+   "text": "Heat 1–1.5 tbsp olive oil in the casserole on the hotplate."
+  },
+  {
+   "group": null,
+   "text": "Add the garlic and onion. Cook 2–4 min until the onion is translucent."
+  },
+  {
+   "group": null,
+   "text": "Add the carrot and celery and mix through. Take the dish off the heat."
+  },
+  {
+   "group": null,
+   "text": "Add the beef and 200 mL water."
+  },
+  {
+   "group": null,
+   "text": "Put the lid on and place the dish in the oven."
+  },
+  {
+   "group": null,
+   "text": "Cook for at least 10 h."
+  },
+  {
+   "group": null,
+   "text": "If the lid seal is loose, check at about 6 h and top up the water if it has evaporated."
+  },
+  {
+   "group": null,
+   "text": "After 12–18 h the beef should fall apart under a knife and fork."
+  },
+  {
+   "group": null,
+   "text": "Serve with the liquid and vegetables as a jus."
+  }
+ ],
+ "notes": [],
+ "nutrition": null,
+ "derived": [
+  "Brisket stored as 1.75 kg (midpoint of 1.5–2 kg); the original range is kept in the note.",
+  "Oil is not scaled: amounts are a range (1–1.5 tbsp) so it is shown as written."
+ ],
+ "openItems": [
+  "Serves not stated in the source. Base for scaling not set yet (1 kg for 4 or 8 was discussed; source says 1.5–2 kg).",
+  "Timing line (10 h minimum, ready at 12–18 h) not yet confirmed by Aaron.",
+  "Hotplate heat setting not stated.",
+  "Raw source text not kept; 'original' is the cleaned wording."
+ ],
+ "status": "confirmed",
+ "created": "2026-12-08",
+ "updated": "2026-12-08"
+}

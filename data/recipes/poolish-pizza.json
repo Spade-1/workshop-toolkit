@@ -1,0 +1,237 @@
+{
+ "schemaVersion": 1,
+ "id": "poolish-pizza",
+ "title": "Poolish pizza dough",
+ "summary": "Pizza dough from a poolish with two cold ferments, over about 3 days. Makes 280 g dough balls.",
+ "kind": "food",
+ "course": "base",
+ "mainIngredient": "other",
+ "methodTags": [
+  "make-ahead"
+ ],
+ "tags": [
+  "pizza",
+  "dough"
+ ],
+ "source": {
+  "type": "family",
+  "person": null,
+  "detail": "Family recipe sheet PDF 'Pizza dough recipe' (2 pages). Master source for this recipe.",
+  "medium": "PDF",
+  "ingested": "2026-12-08"
+ },
+ "original": {
+  "text": "Pizza dough with poolish, double fermented\n\nDay 1 - Poolish\n300 mL water, room temperature (21-23 C); 5 g honey; 5 g dry yeast; 300 g 00 flour\n1. Mix the water with the honey and yeast until all melted together, in a large plastic bowl with a spoon.\n2. Then mix in all the flour for about 5 minutes with the spoon.\n3. Cover with the lid and leave for 1 hour at room temperature to activate the yeast, then put it in the fridge for 16 to 24 hours.\n\nDay 2 - Pizza dough\n400 mL water, room temperature; 700 g 00 flour; 25 g fine sea salt; 10 g olive oil\n4. Remove the poolish from the fridge and let it rest for approximately 1 hour, until room temperature.\n5. Mix the poolish prior to mixing the other ingredients.\n6. Place the mix into the dough mixer.\n7. Add the 400 mL of room temperature water and mix.\n8. Add the 10 g olive oil and mix.\n9. Add the 25 g of sea salt and mix.\n10. Add the 700 g of “00” flour bit by bit and mix.\n11. Mix in the mixer on speed 1. Do not let the dough go past 26 °C.\n12. Once mixed, increase to speed 2, then 3.\n13. Place the dough on the counter and mix. If sticky, add olive oil to your hands.\n14. Once smooth, make it into a dough ball.\n15. Cover the dough ball for 20 minutes on the counter top.\n16. Uncover, put some olive oil in your hands and make the dough ball smooth.\n17. Place in a larger plastic container with olive oil and cover with the lid.\n18. Place the container in the fridge for 16 to 24 hours.\n\nDay 3 - Making dough balls\n19. Let rest for approximately 1–2 hours to room temperature.\n20. Remove the dough from the bowl onto the counter top with a small amount of flour.\n21. Divide the dough into small dough balls of 280 grams each.\n22. Reclose the dough balls prior to placing them into the dough box.\n23. Rest the dough balls for 2–4 hours before use.",
+  "images": []
+ },
+ "serves": {
+  "value": 6,
+  "unit": "pieces",
+  "basis": "estimated"
+ },
+ "time": {
+  "prepMin": null,
+  "cookMin": null,
+  "restMin": null,
+  "totalMin": null
+ },
+ "equipment": [
+  "Large plastic bowl with a lid",
+  "Dough mixer",
+  "Larger plastic container with a lid",
+  "Dough box"
+ ],
+ "ingredients": [
+  {
+   "group": "Day 1 – Poolish",
+   "items": [
+    {
+     "item": "water, room temperature (21–23 °C)",
+     "qty": 300,
+     "unit": "mL",
+     "prep": null,
+     "note": null,
+     "asWritten": "300 mL"
+    },
+    {
+     "item": "honey",
+     "qty": 5,
+     "unit": "g",
+     "prep": null,
+     "note": null,
+     "asWritten": "5 g"
+    },
+    {
+     "item": "dry yeast",
+     "qty": 5,
+     "unit": "g",
+     "prep": null,
+     "note": null,
+     "asWritten": "5 g"
+    },
+    {
+     "item": "“00” flour",
+     "qty": 300,
+     "unit": "g",
+     "prep": null,
+     "note": null,
+     "asWritten": "300 g"
+    }
+   ]
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "items": [
+    {
+     "item": "water, room temperature",
+     "qty": 400,
+     "unit": "mL",
+     "prep": null,
+     "note": null,
+     "asWritten": "400 mL"
+    },
+    {
+     "item": "“00” flour",
+     "qty": 700,
+     "unit": "g",
+     "prep": null,
+     "note": null,
+     "asWritten": "700 g"
+    },
+    {
+     "item": "fine sea salt",
+     "qty": 25,
+     "unit": "g",
+     "prep": null,
+     "note": null,
+     "asWritten": "25 g"
+    },
+    {
+     "item": "olive oil",
+     "qty": 10,
+     "unit": "g",
+     "prep": null,
+     "note": "More oil is used on hands and in the container; no amount given.",
+     "asWritten": "10 g"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "group": "Day 1 – Poolish",
+   "text": "Mix the water with the honey and yeast until all melted together, in a large plastic bowl with a spoon."
+  },
+  {
+   "group": "Day 1 – Poolish",
+   "text": "Then mix in all the flour for about 5 minutes with the spoon."
+  },
+  {
+   "group": "Day 1 – Poolish",
+   "text": "Cover with the lid and leave for 1 hour at room temperature to activate the yeast, then put it in the fridge for 16 to 24 hours."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Remove the poolish from the fridge and let it rest for approximately 1 hour, until room temperature."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Mix the poolish prior to mixing the other ingredients."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Place the mix into the dough mixer."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Add the 400 mL of room temperature water and mix."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Add the 10 g olive oil and mix."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Add the 25 g of sea salt and mix."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Add the 700 g of “00” flour bit by bit and mix."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Mix in the mixer on speed 1. Do not let the dough go past 26 °C."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Once mixed, increase to speed 2, then 3."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Place the dough on the counter and mix. If sticky, add olive oil to your hands."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Once smooth, make it into a dough ball."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Cover the dough ball for 20 minutes on the counter top."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Uncover, put some olive oil in your hands and make the dough ball smooth."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Place in a larger plastic container with olive oil and cover with the lid."
+  },
+  {
+   "group": "Day 2 – Pizza dough",
+   "text": "Place the container in the fridge for 16 to 24 hours."
+  },
+  {
+   "group": "Day 3 – Making dough balls",
+   "text": "Let rest for approximately 1–2 hours to room temperature."
+  },
+  {
+   "group": "Day 3 – Making dough balls",
+   "text": "Remove the dough from the bowl onto the counter top with a small amount of flour."
+  },
+  {
+   "group": "Day 3 – Making dough balls",
+   "text": "Divide the dough into small dough balls of 280 grams each."
+  },
+  {
+   "group": "Day 3 – Making dough balls",
+   "text": "Reclose the dough balls prior to placing them into the dough box."
+  },
+  {
+   "group": "Day 3 – Making dough balls",
+   "text": "Rest the dough balls for 2–4 hours before use."
+  }
+ ],
+ "notes": [
+  {
+   "type": "tip",
+   "text": "Scales by weight. Limited only by your mixer capacity.",
+   "by": null
+  }
+ ],
+ "nutrition": null,
+ "derived": [
+  "Baker's % on 1000 g total flour: water 70 %, salt 2.5 %, olive oil 1 %, honey 0.5 %, yeast 0.5 %.",
+  "Total dough is about 1745 g, so 6 balls of 280 g = 1680 g with about 65 g left over. The 6 is worked out, not stated in the PDF.",
+  "Original text above is the PDF wording as supplied, lightly tidied (PDF step 23 reads 'before rolling using'; written 'before use'; 'leavened' written 'yeast')."
+ ],
+ "openItems": [
+  "Dry yeast type (instant or active dry) not stated.",
+  "Mix times for speeds 1, 2 and 3 not stated.",
+  "Fridge temperature not stated.",
+  "No bake instructions (oven temperature, time).",
+  "Pizzas per ball not stated."
+ ],
+ "status": "confirmed",
+ "created": "2026-12-08",
+ "updated": "2026-12-08"
+}

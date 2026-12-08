@@ -184,41 +184,6 @@
     out();
   }
 
-  // ---- poolish pizza dough: MASTER = family recipe sheet PDF (2 pages), wording kept close to it; baker's % on 1000 g total flour
-  const PL = [
-    { h: 'Day 1 – Poolish <small>(first ferment)</small>', ing: [['300 mL water, room temperature (21–23 °C)', '30 %'], ['5 g honey', '0.5 %'], ['5 g dry yeast', '0.5 %'], ['300 g “00” flour', '30 %']],
-      steps: ['Mix the water with the honey and yeast until all melted together, in a large plastic bowl with a spoon.', 'Then mix in all the flour for about 5 minutes with the spoon.', 'Cover with the lid and leave for 1 hour at room temperature to activate the yeast, then put it in the fridge for 16 to 24 hours.'] },
-    { h: 'Day 2 – Pizza dough <small>(second ferment)</small>', ing: [['400 mL water, room temperature', '40 %'], ['700 g “00” flour', '70 %'], ['25 g fine sea salt', '2.5 %'], ['10 g olive oil', '1 %']],
-      steps: ['Remove the poolish from the fridge and let it rest for approximately 1 hour, until room temperature.', 'Mix the poolish prior to mixing the other ingredients.', 'Place the mix into the dough mixer.', 'Add the 400 mL of room temperature water and mix.', 'Add the 10 g olive oil and mix.', 'Add the 25 g of sea salt and mix.',
-        'Add the 700 g of “00” flour bit by bit and mix.', 'Mix in the mixer on speed 1. Do not let the dough go past 26 °C.', 'Once mixed, increase to speed 2, then 3.', 'Place the dough on the counter and mix. If sticky, add olive oil to your hands.',
-        'Once smooth, make it into a dough ball.', 'Cover the dough ball for 20 minutes on the counter top.', 'Uncover, put some olive oil in your hands and make the dough ball smooth.', 'Place in a larger plastic container with olive oil and cover with the lid.', 'Place the container in the fridge for 16 to 24 hours.'] },
-    { h: 'Day 3 – Making dough balls', ing: [],
-      steps: ['Let rest for approximately 1–2 hours to room temperature.', 'Remove the dough from the bowl onto the counter top with a small amount of flour.', 'Divide the dough into small dough balls of 280 grams each.', 'Reclose the dough balls prior to placing them into the dough box.', 'Rest the dough balls for 2–4 hours before use.'] },
-  ];
-  function poolish($el) {
-    $el.innerHTML = `<h3 class="sub">Pizza dough with poolish, double fermented</h3>
-      ${PL.map((x) => `<h3 class="sub">${x.h}</h3>
-      ${x.ing.length ? `<table class="tbl wrapf"><thead><tr><th>Ingredient</th><th>Baker's %</th></tr></thead><tbody>${x.ing.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>` : ''}
-      <table class="tbl wrapl"><thead><tr><th>Step</th><th>Method</th></tr></thead><tbody>${x.steps.map((t, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${t}</td></tr>`).join('')}</tbody></table>`).join('')}
-      <p class="foot">Baker's % is each weight against the total flour of 1000 g (poolish plus dough), taking 1 mL of water as 1 g. Water 70 % overall. Total about 1745 g, which is 6 balls of 280 g with about 65 g left over.</p>`;
-  }
-
-  // ---- Uncle P beef (slow-cooked brisket; cleaned-up wording)
-  const BEEF = {
-    sum: 'Slow-cooked brisket. Oven 90–100 °C, 12–18 h.',
-    ing: [['Beef brisket', '1.5–2 kg (Woolworths or Coles)'], ['Carrots', '3'], ['Celery', '3 sticks'], ['Garlic', '3 cloves'], ['Brown onion', '½'],
-      ['Olive oil', '1–1.5 tbsp for the pot, plus a light coating on the beef'], ['Cracked pepper and salt', 'to coat the beef'], ['Water', '200 mL'], ['Casserole dish with a lid', '']],
-    steps: ['Preheat the oven to 90–100 °C.', 'Rub the beef all over with olive oil, then coat with cracked pepper and salt.', 'Grate or dice the vegetables. Keep the garlic and onion separate from the carrot and celery.',
-      'Heat 1–1.5 tbsp olive oil in the casserole on the hotplate.', 'Add the garlic and onion. Cook 2–4 min until the onion is translucent.', 'Add the carrot and celery and mix through. Take the dish off the heat.',
-      'Add the beef and 200 mL water.', 'Put the lid on and place the dish in the oven.', 'Cook for at least 10 h.', 'If the lid seal is loose, check at about 6 h and top up the water if it has evaporated.',
-      'After 12–18 h the beef should fall apart under a knife and fork.', 'Serve with the liquid and vegetables as a jus.'],
-  };
-  function beef($el) {
-    $el.innerHTML = `<h3 class="sub">Uncle P beef</h3><p>${BEEF.sum}</p>
-      <table class="tbl wrapf"><thead><tr><th>Ingredient</th><th>Amount</th></tr></thead><tbody>${BEEF.ing.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
-      <h3 class="sub">Method</h3><table class="tbl wrapl"><thead><tr><th>Step</th><th>Do this</th></tr></thead><tbody>${BEEF.steps.map((t, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${t}</td></tr>`).join('')}</tbody></table>`;
-  }
-
   // ---- Recipe cards (data/recipes/*.json, layout v1): list comes from data/recipes/index.json
   function amount(it) {
     if (it.qty == null) return '–';
@@ -299,15 +264,11 @@
       .catch(() => { if ($el.isConnected) $el.innerHTML = '<a class="back" href="#cooking">‹ Recipes</a><p class="warn">Could not load this recipe. Open it once while online to save it for offline use.</p>'; });
   }
 
-  // ---- Recipes list: search + filters + favourites + recent. Old hard-coded recipes appear as legacy rows until converted (stage 2).
-  const LEGACY = [
-    { id: 'poolish-pizza', title: 'Poolish pizza dough', kind: 'food', course: 'base', mainIngredient: 'other', totalMin: null, serves: null, sourceType: 'family', sourcePerson: '', status: 'confirmed', tags: ['pizza', 'dough'], legacy: true },
-    { id: 'uncle-p-beef', title: 'Uncle P beef', kind: 'food', course: 'main', mainIngredient: 'beef', totalMin: null, serves: null, sourceType: 'family', sourcePerson: 'Uncle P', status: 'confirmed', tags: ['brisket', 'slow-cook'], legacy: true },
-  ];
+  // ---- Recipes list: search + filters + favourites + recent. All recipes are cards in data/recipes.
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
   async function recipesList($el) {
     let X = []; try { X = (await WT.load('data/recipes/index.json')).recipes; } catch (e) { /* offline, nothing cached */ }
-    const all = [...LEGACY.filter((l) => !X.some((r) => r.id === l.id)), ...X];
+    const all = [...X];
     const S = { q: '', fav: false, recent: false, other: false, course: '', main: '', sort: WT.store.get('cook.sort', 'az') };
     const uniq = (k) => [...new Set(all.filter((r) => r.kind === 'food').map((r) => r[k]).filter(Boolean))].sort();
     const courses = uniq('course'), mains = uniq('mainIngredient');
@@ -371,9 +332,7 @@
       const R = WT.store.get('cook.recent', []).filter((x) => x !== id); R.unshift(id); WT.store.set('cook.recent', R.slice(0, 10));
       WT.$view.innerHTML = '<div id="pane"></div>';
       const $c = WT.$view.querySelector('#pane');
-      if (id === 'poolish-pizza') { $c.innerHTML = '<a class="back" href="#cooking">‹ Recipes</a><div id="lg"></div>'; poolish($c.querySelector('#lg')); }
-      else if (id === 'uncle-p-beef') { $c.innerHTML = '<a class="back" href="#cooking">‹ Recipes</a><div id="lg"></div>'; beef($c.querySelector('#lg')); }
-      else cardView($c, id);
+      cardView($c, id);
       return;
     }
     let top = pick(TOP, WT.store.get('cook.top', 'rec'));
