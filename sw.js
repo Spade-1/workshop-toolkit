@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones pick up changes.
-const VERSION = 'wt-v44';
+const VERSION = 'wt-v45';
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',

@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   const { fmt, esc } = WT;
+  try { ['cook.favs', 'cook.recent', 'cook.sort'].forEach((k) => localStorage.removeItem('wt.' + k)); } catch (e) { /* storage unavailable */ }
   const lin = (k, d = 2) => ({ toBase: (v) => v * k, fromBase: (b) => b / k, d });
 
   // grams per 1 / ½ / ⅓ / ¼ Australian metric cup (250 mL). Source: kitchentotable.com.au chart (AU cookery, rounded).
@@ -207,14 +208,13 @@
   const wakeOff = () => { try { if (wake) wake.release(); } catch (e) { /* ignore */ } wake = null; };
   window.addEventListener('hashchange', () => { if (!/^#cooking\/r\//.test(location.hash)) wakeOff(); });
   function cardPage($el, c) {
-    const key = 'cook.favs', isFav = () => WT.store.get(key, []).includes(c.id);
     const un = (c.serves && c.serves.unit && c.serves.unit !== 'none') ? c.serves.unit : 'serves';
     const base = c.serves && c.serves.value != null ? c.serves.value : null;
     let f = 1;
     const badge = '';
     const meta = [c.time && c.time.totalMin != null ? `${c.time.totalMin} min` : '', base != null ? `${base} ${un}${c.serves.basis === 'estimated' ? ' (est.)' : ''}` : '', (c.source && (c.source.person || c.source.type)) || ''].filter(Boolean).map(esc).join(' · ');
     $el.innerHTML = `<a class="back" href="#cooking">‹ Recipes</a>
-      <div class="rhead"><h3 class="sub">${esc(c.title)}</h3><button class="star" id="star" aria-label="Favourite">${isFav() ? '★' : '☆'}</button></div>
+      <div class="rhead"><h3 class="sub">${esc(c.title)}</h3></div>
       <p class="rmeta">${meta} ${badge}</p><p>${esc(c.summary)}</p>
       ${c.kind === 'non-food' ? '<p class="unc-banner">Not food.</p>' : ''}
       <div class="jump"><button data-j="ing">Ingredients</button>${c.equipment.length ? '<button data-j="eq">Equipment</button>' : ''}<button data-j="met">Method</button>${c.notes.length || c.openItems.length ? '<button data-j="not">Notes</button>' : ''}<button data-j="org">Original</button></div>
@@ -237,8 +237,7 @@
     ings();
     $el.addEventListener('click', async (e) => {
       const t = e.target.closest('button'); if (!t) return;
-      if (t.id === 'star') { const L = WT.store.get(key, []), i = L.indexOf(c.id); if (i >= 0) L.splice(i, 1); else L.push(c.id); WT.store.set(key, L); t.textContent = isFav() ? '★' : '☆'; }
-      else if (t.dataset.j) { const n = $el.querySelector('#' + t.dataset.j); if (n && n.tagName === 'DETAILS') n.open = true; if (n) window.scrollTo({ top: n.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' }); }
+      if (t.dataset.j) { const n = $el.querySelector('#' + t.dataset.j); if (n && n.tagName === 'DETAILS') n.open = true; if (n) window.scrollTo({ top: n.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' }); }
       else if (t.dataset.s) {
         const step = base >= 10 ? 1 : (base >= 2 ? 1 : 0.5); const cur = base * f; const nv = Math.max(step, cur + (+t.dataset.s) * step);
         f = nv / base; $el.querySelector('#sv').textContent = fmt(nv, 2); ings();
@@ -264,60 +263,32 @@
       .catch(() => { if ($el.isConnected) $el.innerHTML = '<a class="back" href="#cooking">‹ Recipes</a><p class="warn">Could not load this recipe. Open it once while online to save it for offline use.</p>'; });
   }
 
-  // ---- Recipes list: search + filters + favourites + recent. All recipes are cards in data/recipes.
+  // ---- Recipes list: search box and one plain A-Z list. All recipes are cards in data/recipes.
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
   async function recipesList($el) {
     let X = []; try { X = (await WT.load('data/recipes/index.json')).recipes; } catch (e) { /* offline, nothing cached */ }
-    const all = [...X];
-    const S = { q: '', fav: false, recent: false, other: false, course: '', main: '', sort: WT.store.get('cook.sort', 'az') };
-    const uniq = (k) => [...new Set(all.filter((r) => r.kind === 'food').map((r) => r[k]).filter(Boolean))].sort();
-    const courses = uniq('course'), mains = uniq('mainIngredient');
+    const all = [...X].sort((a, b) => a.title.localeCompare(b.title));
     $el.innerHTML = `<input class="search" id="q" type="search" placeholder="Search recipes" aria-label="Search recipes">
-      <div class="chips small" id="f1"></div><div class="chips small" id="f2"></div><div class="chips small" id="f3"></div>
       <p class="foot" id="cnt"></p><div id="rows"></div>
       <p><button class="btn" id="off">Save all recipes for offline</button> <small id="offs"></small></p>`;
-    const chip = (k, label, on) => `<button class="chip" data-k="${k}" aria-selected="${on}">${label}</button>`;
-    function draw() {
-      const fav = WT.store.get('cook.favs', []), rec = WT.store.get('cook.recent', []);
-      $el.querySelector('#f1').innerHTML = chip('all', 'All', !S.fav && !S.recent && !S.other) + chip('fav', '★ Favourites', S.fav) + chip('recent', 'Recent', S.recent) + (all.some((r) => r.kind !== 'food') ? chip('other', 'Not food', S.other) : '');
-      $el.querySelector('#f2').innerHTML = courses.map((x) => chip('c:' + x, cap(x), S.course === x)).join('');
-      $el.querySelector('#f3').innerHTML = mains.map((x) => chip('m:' + x, cap(x), S.main === x)).join('') + chip('s:az', 'A–Z', S.sort === 'az') + chip('s:fast', 'Quickest', S.sort === 'fast');
-      const q = S.q.trim().toLowerCase();
-      let L = all.filter((r) => (S.other ? r.kind !== 'food' : r.kind === 'food') && (!S.fav || fav.includes(r.id)) && (!S.recent || rec.includes(r.id)) &&
-        (!S.course || r.course === S.course) && (!S.main || r.mainIngredient === S.main) &&
-        (!q || [r.title, r.course, r.mainIngredient, r.sourcePerson, ...(r.tags || [])].join(' ').toLowerCase().includes(q)));
-      if (S.recent) L.sort((a, b) => rec.indexOf(a.id) - rec.indexOf(b.id));
-      else if (S.sort === 'fast') L.sort((a, b) => (a.totalMin ?? 1e9) - (b.totalMin ?? 1e9) || a.title.localeCompare(b.title));
-      else L.sort((a, b) => a.title.localeCompare(b.title));
+    function draw(q) {
+      q = (q || '').trim().toLowerCase();
+      const L = all.filter((r) => !q || [r.title, r.course, r.mainIngredient, r.sourcePerson, ...(r.tags || [])].join(' ').toLowerCase().includes(q));
       $el.querySelector('#cnt').textContent = `${L.length} of ${all.length} recipes`;
       $el.querySelector('#rows').innerHTML = L.map((r) => {
-        const m = [cap(r.course), r.totalMin != null ? r.totalMin + ' min' : '', r.serves != null && r.serves !== '' ? (typeof r.serves === 'object' ? r.serves.value : r.serves) + ' serves' : '', r.sourcePerson || r.sourceType].filter(Boolean).map(esc).join(' · ');
-        return `<a class="rrow" href="#cooking/r/${esc(r.id)}"><span><b>${esc(r.title)}</b><br><small>${m}</small></span><span class="star" data-fav="${esc(r.id)}">${fav.includes(r.id) ? '★' : '☆'}</span></a>`;
+        const m = [r.kind === 'non-food' ? 'Not food' : cap(r.course), r.totalMin != null ? r.totalMin + ' min' : '', r.sourcePerson || r.sourceType].filter(Boolean).map(esc).join(' · ');
+        return `<a class="rrow" href="#cooking/r/${esc(r.id)}"><span><b>${esc(r.title)}</b><br><small>${m}</small></span></a>`;
       }).join('') || '<p class="empty">No recipes match.</p>';
     }
-    $el.addEventListener('input', (e) => { if (e.target.id === 'q') { S.q = e.target.value; draw(); } });
+    $el.addEventListener('input', (e) => { if (e.target.id === 'q') draw(e.target.value); });
     $el.addEventListener('click', async (e) => {
-      const f = e.target.closest('[data-fav]');
-      if (f) { e.preventDefault(); const L = WT.store.get('cook.favs', []), i = L.indexOf(f.dataset.fav); if (i >= 0) L.splice(i, 1); else L.push(f.dataset.fav); WT.store.set('cook.favs', L); draw(); return; }
-      const c = e.target.closest('.chip');
-      if (c) {
-        const [t, v] = c.dataset.k.split(':');
-        if (t === 'all') { S.fav = S.recent = S.other = false; S.course = S.main = ''; }
-        else if (t === 'fav') { S.fav = !S.fav; S.recent = S.other = false; }
-        else if (t === 'recent') { S.recent = !S.recent; S.fav = S.other = false; }
-        else if (t === 'other') { S.other = !S.other; S.fav = S.recent = false; }
-        else if (t === 'c') S.course = S.course === v ? '' : v;
-        else if (t === 'm') S.main = S.main === v ? '' : v;
-        else if (t === 's') { S.sort = v; WT.store.set('cook.sort', v); }
-        draw(); return;
-      }
       if (e.target.id === 'off') {
         const s = $el.querySelector('#offs'); let n = 0;
         for (const r of X) { try { await fetch(`data/recipes/${r.id}.json`); n++; s.textContent = `${n} of ${X.length}`; } catch (err) { s.textContent = 'Offline, try again with signal'; return; } }
         s.textContent = `Saved ${n} for offline`;
       }
     });
-    draw();
+    draw('');
   }
 
   // Cooking > Recipes (list / recipe page) and Cooking > Calculators
@@ -329,7 +300,6 @@
     WT.setHeader('Cooking', true);
     if (m) {
       const id = decodeURIComponent(m[1]);
-      const R = WT.store.get('cook.recent', []).filter((x) => x !== id); R.unshift(id); WT.store.set('cook.recent', R.slice(0, 10));
       WT.$view.innerHTML = '<div id="pane"></div>';
       const $c = WT.$view.querySelector('#pane');
       cardView($c, id);
