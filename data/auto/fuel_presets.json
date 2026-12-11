@@ -8,7 +8,10 @@
    "ind": "na",
    "n": 4,
    "source": "carsales",
-   "url": "https://www.carsales.com.au/research/toyota/celica/2004/zr/"
+   "url": "https://www.carsales.com.au/research/toyota/celica/2004/zr/",
+   "sys": "less",
+   "base": 324,
+   "note": "Returnless, rail 304–343 kPa (workshop manual RM733E). Stock injectors about 310 cc/min at about 300 kPa: forum figure, not confirmed by Toyota. Stock pump flow is not published."
   },
   {
    "group": "Toyota",

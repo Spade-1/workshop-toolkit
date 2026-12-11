@@ -61,7 +61,7 @@
         const id = e.target.id;
         if (id === 'car') {
           const p = P.find((x) => x.id === $('car').value);
-          if (p) { $('power').value = p.kw; $('pu').value = 'kW'; $('ind').value = p.ind; $('n').value = p.n; $('bsfc').value = ''; }
+          if (p) { $('power').value = p.kw; $('pu').value = 'kW'; $('ind').value = p.ind; $('n').value = p.n; $('bsfc').value = ''; $('sys').value = p.sys || 'ret'; $('base').value = p.base || ''; $('boost').value = ''; }
         } else if (['power', 'pu', 'ind', 'n'].includes(id)) $('car').value = '';
         note();
       });
