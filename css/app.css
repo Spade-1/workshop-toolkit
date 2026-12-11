@@ -324,3 +324,7 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .orgd summary { padding: 10px 0; font-weight: 600; font-size: 15px; color: var(--text); cursor: pointer; }
 .orgd[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .steps + .sub2, #met .sub2 { color: var(--text); font-size: 15px; font-weight: 650; margin: 16px 0 6px; }
+/* Radio: licence-level greying */
+.item.dim .bn, .item.dim .item-sum { opacity: .5; }
+.need { display: inline-block; font-size: 11px; font-weight: 650; color: var(--warn); background: rgba(231,193,74,.14); border-radius: 8px; padding: 1px 7px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; opacity: 1; }
+.lic-note { margin-top: 2px; }

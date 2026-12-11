@@ -26,7 +26,7 @@
     autoelec: 'auto cable b&s awg amps fuse lug terminal derate',
     solar: 'solar panel mppt sun hours yield caravan 12v',
     tyres: 'tyre tire size speedo load index speed rating fitment stud pattern pcd centre bore offset',
-    radio: 'radio uhf cb channel 40 18 10 29 emergency 5 35 repeater duplex 27mhz hf fm am station frequency callsign abc triple j amateur ham callsign foundation band 2m 70cm 40m repeater allocation spectrum wifi gps marine airband dab faq',
+    radio: 'radio uhf cb channel 40 18 10 29 emergency 5 35 repeater duplex 27mhz hf fm am station frequency callsign abc triple j amateur ham callsign foundation band 2m 70cm 40m repeater allocation spectrum wifi gps marine airband dab faq band plan calling frequency 146.500 439.000 wicen emergency avoid beacon satellite 123.45 126.7 121.5 sydney tower atis air traffic control licence level grey',
     linux: 'linux terminal command line bash shell cd ls pwd rm kill vim nano less man ssh ctrl stuck frozen exit quit stop back up folder directory sudo pid',
     knots: 'knot knots bowline hitch lashing rope climbing rescue prusik munter figure eight clove sheet bend whipping unconfirmed',
     network: 'network networking ethernet rj45 cat5e cat6 cat6a cat8 cable lan t568a t568b pinout crossover straight through patch lead poe krone 110 punch down keystone jack wall socket run length internet nbn gaming',

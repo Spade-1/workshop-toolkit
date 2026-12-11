@@ -1,0 +1,39 @@
+{
+  "intro": "Civil aircraft talk on AM in the VHF airband, 118–137 MHz. Listening is simple; the frequencies change, so check the current ERSA before relying on one.",
+  "universal": [
+    ["121.500", "International emergency (guard) frequency. Australia does not guard it continuously by law, but does in practice.", "high"],
+    ["126.700", "Default CTAF at non-controlled aerodromes that have no discrete frequency.", "high"],
+    ["123.450", "Air-to-air between pilots (designated in the AIP and ERSA).", "high"],
+    ["243.000", "Military UHF emergency. Outside the civil airband, but inside the ID-4100A's 230–550 MHz receive range.", "medium"]
+  ],
+  "sydney_asof": "ERSA Sydney (YSSY) facilities, footed 09 JUL 2026",
+  "sydney_src": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YSSY_09JUL2026.pdf",
+  "sydney": [
+    ["ATIS", "118.55", "Also by phone: 02 9556 6566 or 02 9556 6567"],
+    ["Clearance Delivery", "133.8", ""],
+    ["Tower", "120.5", "Runways 16R/34L and 07/25"],
+    ["Tower", "124.7", "Runways 16L/34R"],
+    ["Ground", "121.7", "East of 16R/34L"],
+    ["Ground", "126.5", "West of 16R/34L"],
+    ["Coordinator", "127.6", ""],
+    ["Departures North", "123.0", ""],
+    ["Departures South", "129.7", ""],
+    ["Departures Walton", "118.4", ""],
+    ["Approach North", "124.4", ""],
+    ["Approach South", "128.3", ""],
+    ["Director East", "125.3", ""],
+    ["Director West", "126.1", ""],
+    ["Approach Bankstown", "125.8", ""],
+    ["Approach Richmond", "135.9", ""],
+    ["Approach Walton", "119.35", ""],
+    ["Sydney Terminal (TMA)", "135.1", "Alternate as advised by ATC"],
+    ["Flight information, Sydney basin", "124.55", "Class G airspace"]
+  ],
+  "radio_notes": [
+    "ID-4100A: use the BAND key to pick AIR, and the MODE key to pick AM. It receives only on airband: it cannot and must not transmit there.",
+    "Its receive range is 118–174 MHz, but Icom guarantees performance only on 144–148 MHz. Airband works, but sensitivity there is not specified.",
+    "Aircraft are heard by line of sight, so antenna height matters more than anything else."
+  ],
+  "more_src": "https://www.airservicesaustralia.com/aip/",
+  "more_name": "Airservices Australia: AIP and ERSA (frequencies for every airport)"
+}

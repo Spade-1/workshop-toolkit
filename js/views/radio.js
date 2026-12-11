@@ -1,4 +1,4 @@
-// Radio: UHF / 27 MHz CB, FM/AM station lists for the capitals, amateur bands, spectrum allocations, FAQ.
+// Radio: UHF / 27 MHz CB, FM/AM station lists for the capitals, amateur bands (licence-level greying), band plan, airband, spectrum allocations, FAQ.
 (function () {
   'use strict';
   const { esc, row } = WT;
@@ -8,6 +8,23 @@
     const h = e.target.closest('.item-head'); if (!h) return;
     const b = h.nextElementSibling; b.hidden = !b.hidden; h.setAttribute('aria-expanded', !b.hidden);
   });
+
+
+  // ---- Licence level (shared by the Amateur and Band plan tabs). 'all' greys nothing.
+  const LIC = [{ key: 'all', label: 'All' }, { key: 'F', label: 'Foundation' }, { key: 'S', label: 'Standard' }, { key: 'A', label: 'Advanced' }];
+  const LICN = { F: 'Foundation', S: 'Standard', A: 'Advanced' };
+  const getLic = () => { const v = WT.store.get('radio.lic', 'all'); return LIC.some((l) => l.key === v) ? v : 'all'; };
+  const allowed = (who, lic) => lic === 'all' || who.includes(lic);
+  const lowest = (who) => ['F', 'S', 'A'].find((k) => who.includes(k));
+  const needs = (who, lic) => (allowed(who, lic) ? '' : ` <span class="need">Needs ${LICN[lowest(who)]}</span>`);
+  function licBar(A, lic) {
+    const c = A.classes.find((x) => x.k === lic);
+    return `<label class="clab">My licence level</label>${WT.chips(LIC, lic).replace('class="chips"', 'class="chips small" id="lic"')}
+      <p class="intro lic-note">${c ? `<b>${esc(c.name)}:</b> max power ${esc(c.power)}. Bands you can't use at this level are greyed and say what they need. Tap one to still read about it.` : 'Showing every band. Pick your level to grey out the bands you are not licensed for.'}</p>`;
+  }
+  function licWire($el, onChange) {
+    $el.querySelector('#lic').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; WT.store.set('radio.lic', b.dataset.k); onChange(); });
+  }
 
   // ---- CB
   // UHF: ch 1–40 at 25 kHz from 476.425; ch 41–80 sit 12.5 kHz above ch 1–40. 61–63 not in the licence.
@@ -95,20 +112,51 @@
 
   // ---- Amateur
   function amateur($el, R) {
-    const A = R.amateur, who = (w) => ['F', 'S', 'A'].filter((k) => w.includes(k)).map((k) => ({ F: 'Foundation', S: 'Standard', A: 'Advanced' })[k]).join(', ');
+    const A = R.amateur, lic = getLic(), who = (w) => ['F', 'S', 'A'].filter((k) => w.includes(k)).map((k) => LICN[k]).join(', ');
     $el.innerHTML = `<p class="intro">Amateur ("ham") radio is a hobby service for experimenting and talking worldwide. You need a qualification; the class licence then covers you. Bands and power below are the law; calling frequencies are the WIA band plan (voluntary, not law).</p>
+      ${licBar(A, lic)}
       <h2 class="group">Licence levels</h2>
       <table class="tbl wrapl"><thead><tr><th>Level</th><th>Max power</th><th>Bands</th></tr></thead><tbody>
-      ${A.classes.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.power)}</td><td>${esc(c.bands)}<br><small>${esc(c.how)}</small></td></tr>`).join('')}</tbody></table>
+      ${A.classes.map((c) => `<tr${c.k === lic ? ' class="near"' : ''}><td><b>${esc(c.name)}</b></td><td>${esc(c.power)}</td><td>${esc(c.bands)}<br><small>${esc(c.how)}</small></td></tr>`).join('')}</tbody></table>
       <p class="intro"><b>Getting qualified:</b> ${esc(A.getting)} <span class="conf conf-medium">fees as at Sep 2024</span></p>
       <p class="intro"><b>Callsigns:</b> ${esc(A.callsigns)}</p>
       <h2 class="group">Bands – tap for details</h2>
-      <ul class="list wrap" id="ab">${A.bands.map((b) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(b.b)}</span><span class="item-sum">${esc(b.r.split(' (')[0])}</span></button>
+      <ul class="list wrap" id="ab">${A.bands.map((b) => `<li class="item${allowed(b.who, lic) ? '' : ' dim'}"><button class="item-head" aria-expanded="false"><span class="item-label"><span class="bn">${esc(b.b)}</span>${needs(b.who, lic)}</span><span class="item-sum">${esc(b.r.split(' (')[0])}</span></button>
         <div class="item-body" hidden>${row('Range', esc(b.r), 'hl')}${row('Who', who(b.who))}${row('What it\'s like', esc(b.use))}${b.call ? row('Key frequencies (MHz)', esc(b.call)) : ''}</div></li>`).join('')}</ul>
       <h2 class="group">Repeaters</h2><ul class="fixes">${A.repeaters.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
       <p class="foot">Ranges and "what it's like" are typical – HF changes with time of day, season and the 11-year sunspot cycle.
         Law: ${link(A.src, A.src_name)}. Band plan: ${link(A.plan_src, A.plan_name)}. Fees: ${link(A.fees_src, 'ACMA')}.</p>`;
     expandable($el.querySelector('#ab'));
+    licWire($el, () => amateur($el, R));
+  }
+
+  // ---- Band plan (frequencies only: facts from the WIA plan, reworded, with the source linked)
+  function bandplan($el, R, BP) {
+    const A = R.amateur, lic = getLic();
+    const tbl = (rows) => `<table class="tbl wrapl"><tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}${badge(r[2])}</td></tr>`).join('')}</tbody></table>`;
+    $el.innerHTML = `<p class="intro">${esc(BP.intro)}</p>${licBar(A, lic)}
+      <h2 class="group">Bands – calling and activity frequencies (MHz)</h2>
+      <ul class="list wrap" id="bp">${BP.bands.map((b) => `<li class="item${allowed(b.who, lic) ? '' : ' dim'}"><button class="item-head" aria-expanded="false"><span class="item-label"><span class="bn">${esc(b.b)}</span>${needs(b.who, lic)}${b.b === '2 m' || b.b === '70 cm' ? '' : ' ' + badge('low')}</span><span class="item-sum">${esc(b.r.split(' (')[0])}</span></button>
+        <div class="item-body" hidden>${b.b === '2 m' || b.b === '70 cm' ? '' : '<p class="intro amb">HF and 6 m activity spots are not fully verified against the plan. Confirm before relying on one.</p>'}${tbl(b.centres)}
+        ${b.clear.length ? `<p class="intro"><b>Keep clear / take care:</b></p><ul class="fixes">${b.clear.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div></li>`).join('')}</ul>
+      <h2 class="group">Emergency and WICEN channels</h2>
+      <p class="intro">${esc(BP.emergency_note)}</p>${tbl(BP.emergency)}
+      <h2 class="group">Repeater offsets and tones</h2><ul class="fixes">${BP.repeater.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+      <p class="foot">Frequencies and notes are taken from ${link(BP.src, BP.src_name)} (© WIA, CC BY-NC-ND 4.0), reworded; they are not a copy of the plan. HF and 6 m spots were read from a summary and are on the To-check list: confirm against the plan before relying on one.
+        Repeater listing: ${link(BP.repeater_src, 'WIA repeater data')}. Access tones: ${link(BP.tones_src, 'WIA 2 m background plan, 2015')}.</p>`;
+    expandable($el.querySelector('#bp'));
+    licWire($el, () => bandplan($el, R, BP));
+  }
+
+  // ---- Airband (listen only)
+  function airband($el, AB) {
+    const rowsT = (rows) => `<table class="tbl wrapl"><tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}${badge(r[2])}</td></tr>`).join('')}</tbody></table>`;
+    $el.innerHTML = `<p class="intro">${esc(AB.intro)}</p>
+      <h2 class="group">Frequencies that matter everywhere (MHz)</h2>${rowsT(AB.universal)}
+      <h2 class="group">Sydney Airport (YSSY) <span class="conf conf-medium">${esc(AB.sydney_asof)}</span></h2>
+      <table class="tbl wrapl"><thead><tr><th>Service</th><th>MHz</th><th>Notes</th></tr></thead><tbody>${AB.sydney.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+      <h2 class="group">Listening with the ID-4100A</h2><ul class="fixes">${AB.radio_notes.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+      <p class="foot">Source for Sydney: ${link(AB.sydney_src, 'Airservices ERSA, YSSY')} (listed under "pending"; confirm the effective date). Other airports and current changes: ${link(AB.more_src, AB.more_name)}.</p>`;
   }
 
   // ---- Allocations
@@ -143,19 +191,19 @@
     expandable($el.querySelector('#fq'));
   }
 
-  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
+  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'ab', label: 'Airband' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
   async function radio() {
     WT.setHeader('Radio', true);
-    const [R, S, AL] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json')]);
+    const [R, S, AL, BP, AB] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json')]);
     let tab = WT.store.get('radio.tab', 'cb');
     WT.$view.innerHTML = `${WT.chips(TABS, tab)}<div id="pane"></div>`;
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
+      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), ab: () => airband($p, AB), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
     }
     WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); render(); });
     render();
   }
-  WT.section('radio', { name: 'Radio', desc: 'CB channels, stations, amateur bands, allocations' }, radio);
+  WT.section('radio', { name: 'Radio', desc: 'CB, stations, amateur bands and band plan, airband, allocations' }, radio);
 })();
