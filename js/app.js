@@ -24,7 +24,7 @@
     area: 'area volume rectangle circle triangle trapezoid ring washer sector oval box slab cylinder post hole cone sphere concrete bags litres',
     auto: 'torque specs wheel nuts spark plugs landcruiser lc200 hilux rav4 celica mr2',
     autoelec: 'auto cable b&s awg amps fuse lug terminal derate',
-    fuel: 'fuel injector pump size cc min lb hr lph bsfc e85 e98 methanol petrol turbo supercharger duty cycle boost pressure horsepower kw',
+    fuel: 'preset celica mr2 rav4 86 supra wrx evo skyline commodore falcon fuel injector pump size cc min lb hr lph bsfc e85 e98 methanol petrol turbo supercharger duty cycle boost pressure horsepower kw',
     solar: 'solar panel mppt sun hours yield caravan 12v',
     tyres: 'tyre tire size speedo load index speed rating fitment stud pattern pcd centre bore offset',
     radio: 'radio uhf cb channel 40 18 10 29 emergency 5 35 repeater duplex 27mhz hf fm am station frequency callsign abc triple j amateur ham callsign foundation band 2m 70cm 40m repeater allocation spectrum wifi gps marine airband dab faq band plan calling frequency 146.500 439.000 wicen emergency avoid beacon satellite 123.45 126.7 121.5 sydney tower atis air traffic control licence level grey antenna dipole yagi vertical collinear j-pole discone swr coax icom id-4100a d-star',

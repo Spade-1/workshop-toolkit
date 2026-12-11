@@ -1,0 +1,167 @@
+{
+ "presets": [
+  {
+   "group": "Toyota",
+   "id": "celica",
+   "name": "Celica ZZT231 1.8 (2ZZ-GE)",
+   "kw": 140,
+   "ind": "na",
+   "n": 4,
+   "source": "carsales",
+   "url": "https://www.carsales.com.au/research/toyota/celica/2004/zr/"
+  },
+  {
+   "group": "Toyota",
+   "id": "mr2",
+   "name": "MR2 Spyder ZZW30 1.8 (1ZZ-FE)",
+   "kw": 103,
+   "ind": "na",
+   "n": 4,
+   "source": "carsales",
+   "url": "https://www.carsales.com.au/research/toyota/mr2/2004/spyder/"
+  },
+  {
+   "group": "Toyota",
+   "id": "rav424",
+   "name": "RAV4 2010 2.4 (2AZ-FE)",
+   "kw": 125,
+   "ind": "na",
+   "n": 4,
+   "source": "carsales",
+   "url": "https://www.carsales.com.au/research/toyota/rav4/2010/cruiser"
+  },
+  {
+   "group": "Toyota",
+   "id": "rav4v6",
+   "name": "RAV4 2010 V6 3.5 (2GR-FE)",
+   "kw": 201,
+   "ind": "na",
+   "n": 6,
+   "source": "carsales",
+   "url": "https://www.carsales.com.au/research/toyota/rav4/2010/sx6/"
+  },
+  {
+   "group": "Toyota",
+   "id": "zn6",
+   "name": "86 ZN6 2.0 (4U-GSE)",
+   "kw": 147,
+   "ind": "na",
+   "n": 4,
+   "source": "CarExpert",
+   "url": "https://www.carexpert.com.au/toyota/86/2013/powertrain-and-performance",
+   "note": "Has both direct and port injectors: the injector figure is the total per cylinder."
+  },
+  {
+   "group": "Toyota",
+   "id": "gr86",
+   "name": "GR86 2.4 (FA24)",
+   "kw": 174,
+   "ind": "na",
+   "n": 4,
+   "source": "CarExpert",
+   "url": "https://www.carexpert.com.au/toyota/gr86/powertrain-and-performance",
+   "note": "Has both direct and port injectors: the injector figure is the total per cylinder."
+  },
+  {
+   "group": "Toyota",
+   "id": "supra",
+   "name": "Supra RZ A80 twin turbo (2JZ-GTE, Japan)",
+   "kw": 206,
+   "ind": "turbo",
+   "n": 6,
+   "source": "Toyota, 1993 Japan launch",
+   "url": "https://global.toyota/en/detail/7868203"
+  },
+  {
+   "group": "Tuner cars",
+   "id": "wrx",
+   "name": "WRX VA 2.0 turbo (2015)",
+   "kw": 197,
+   "ind": "turbo",
+   "n": 4,
+   "source": "carsales",
+   "url": "https://www.carsales.com.au/research/subaru/wrx/2015/sti",
+   "note": "Direct injection: the figure is not a match for port injectors, and the pump result does not cover the high-pressure pump."
+  },
+  {
+   "group": "Tuner cars",
+   "id": "sti",
+   "name": "WRX STI VA 2.5 turbo",
+   "kw": 221,
+   "ind": "turbo",
+   "n": 4,
+   "source": "CarExpert",
+   "url": "https://carexpert.com.au/subaru/wrx/2015-sti-awd-cef0ecfb"
+  },
+  {
+   "group": "Tuner cars",
+   "id": "evo9",
+   "name": "Lancer Evolution IX",
+   "kw": 206,
+   "ind": "turbo",
+   "n": 4,
+   "source": "carsales",
+   "url": "https://www.carsales.com.au/research/mitsubishi/lancer/2006/evolution-ix/0b0c43d5-01da-47e9-a8fd-16655155f077/"
+  },
+  {
+   "group": "Tuner cars",
+   "id": "s15",
+   "name": "200SX S15 (SR20DET)",
+   "kw": 147,
+   "ind": "turbo",
+   "n": 4,
+   "source": "WhichCar",
+   "url": "https://whichcar.com.au/?p=530299"
+  },
+  {
+   "group": "Tuner cars",
+   "id": "r34",
+   "name": "Skyline GT-R R34 (Japan)",
+   "kw": 206,
+   "ind": "turbo",
+   "n": 6,
+   "source": "australiancar.reviews",
+   "url": "https://australiancar.reviews/?p=54134"
+  },
+  {
+   "group": "Tuner cars",
+   "id": "vess",
+   "name": "Commodore VE SS 6.0 V8",
+   "kw": 270,
+   "ind": "na",
+   "n": 8,
+   "source": "carsales",
+   "url": "https://www.carsales.com.au/research/holden/commodore/2007/ss-v"
+  },
+  {
+   "group": "Tuner cars",
+   "id": "vfss",
+   "name": "Commodore VF II SS 6.2 V8",
+   "kw": 304,
+   "ind": "na",
+   "n": 8,
+   "source": "carsales",
+   "url": "https://www.carsales.com.au/research/holden/commodore/2016/ss/53f8c23c-581c-4a64-a428-f45ebc94bfc5/"
+  },
+  {
+   "group": "Tuner cars",
+   "id": "baxr6t",
+   "name": "Falcon BA XR6 Turbo",
+   "kw": 240,
+   "ind": "turbo",
+   "n": 6,
+   "source": "CarAdvice",
+   "url": "https://www.caradvice.com.au/reviews/ford-facon-xr6-turbo-20100824-13n3o/"
+  },
+  {
+   "group": "Tuner cars",
+   "id": "fgxr6t",
+   "name": "Falcon FG XR6 Turbo",
+   "kw": 270,
+   "ind": "turbo",
+   "n": 6,
+   "source": "carsales",
+   "url": "https://www.carsales.com.au/research/ford/falcon/2009/xr6-turbo/"
+  }
+ ]
+}
