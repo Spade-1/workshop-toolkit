@@ -1,0 +1,144 @@
+{
+ "intro": "Antennas for beginners. An antenna turns the radio's electrical signal into radio waves, and back again. It doesn't make power: a 'high gain' antenna just squeezes the signal into a narrower beam, like a torch lens. Everything here is general theory, so every figure is typical.",
+ "basics": [
+  [
+   "Wavelength",
+   "Radio waves have a length: 300 divided by the frequency in MHz gives metres. 146 MHz is about 2.05 m (that's why it's called '2 metres'). 439 MHz is about 68 cm. Antenna parts are cut to fractions of this: quarter-wave, half-wave, 5/8-wave. Real elements end up 3 to 5% shorter than the sums say."
+  ],
+  [
+   "Omnidirectional vs directional",
+   "Omni: sends and hears equally in all directions around it (a flat donut shape), so no aiming. Directional: favours one direction (a beam) and ignores the rest, so you aim it, but it reaches further that way and hears less noise from elsewhere."
+  ],
+  [
+   "Gain",
+   "How much an antenna favours its best direction compared with a reference. dBi is compared with an imaginary antenna that radiates equally everywhere. dBd is compared with a dipole. dBi = dBd + 2.15. Every +3 dB is double the signal in that direction. Always check which one a brochure uses."
+  ],
+  [
+   "Polarisation",
+   "Which way the wave is 'tilted'. FM repeaters, D-STAR and most handhelds and mobiles use vertical, so use a vertical antenna. Mismatched (vertical to horizontal) loses a lot of signal. Airband is also vertical."
+  ],
+  [
+   "Impedance and SWR",
+   "The radio, cable and antenna are all designed for 50 ohms. SWR (standing wave ratio) says how well the antenna matches: 1.0 is perfect, under 1.5 is good, 2 is fine for FM, 3 and above wastes power and can make the radio cut back. A good SWR does not mean a good antenna: a dummy load has a perfect SWR and radiates nothing."
+  ],
+  [
+   "Height and the horizon",
+   "On VHF and UHF the signal travels mostly in a straight line, so height matters more than gain. Hills and buildings between you and the other station block it. On a hillside, a clear line to the repeater is worth more than any antenna upgrade."
+  ],
+  [
+   "Feedline loss",
+   "The cable eats signal, and more at higher frequencies. 70 cm loses about twice as much as 2 m. Thin RG-58 is fine for a metre or two. For a longer run use thicker low-loss coax (RG-213 or LMR-400 class)."
+  ]
+ ],
+ "types": [
+  {
+   "n": "Dipole",
+   "pat": "Omni around its length, nothing off the ends (a donut around the wire)",
+   "gain": "2.15 dBi (the reference for dBd)",
+   "how": "Two equal lengths of wire or tube end to end, fed in the middle. Each half is a quarter-wave, so the whole is a half-wave. Hung horizontally it is directional-ish (best broadside to the wire). Upright it is omni.",
+   "use": "The basic building block. Classic HF antenna. Simple, cheap, easy to understand.",
+   "sum": "2 dBi"
+  },
+  {
+   "n": "Quarter-wave vertical (ground plane)",
+   "pat": "Omni, low angle",
+   "gain": "about 0 to 3 dBi",
+   "how": "One upright quarter-wave element over a ground. Real ground plane antennas use 3 or 4 sloping wires (radials) as the ground. Sloping the radials down helps the match to 50 ohms.",
+   "use": "Cheap, simple, good first VHF/UHF antenna. Single band.",
+   "sum": "0–3 dBi"
+  },
+  {
+   "n": "5/8-wave vertical",
+   "pat": "Omni, flatter donut",
+   "gain": "about 3 dBi",
+   "how": "A taller element than the quarter-wave, so the signal is squeezed closer to the horizon. Needs a small matching coil at the base.",
+   "use": "Common on mobile antennas and for a bit more range.",
+   "sum": "3 dBi"
+  },
+  {
+   "n": "Collinear (dual-band vertical)",
+   "pat": "Omni, flat thin donut",
+   "gain": "6 to 9 dBi typical on a 2 m / 70 cm base antenna",
+   "how": "Several half-wave or 5/8-wave sections stacked in one tube, all in step. More sections give more gain and a thinner donut. Inside the fibreglass there are coils and phasing parts. On two bands the gain is different on each (usually more on 70 cm).",
+   "use": "The usual home base antenna for 2 m / 70 cm. Long models are heavy and catch the wind.",
+   "sum": "6–9 dBi"
+  },
+  {
+   "n": "J-pole and slim jim",
+   "pat": "Omni",
+   "gain": "about 2 to 3 dBi",
+   "how": "A half-wave element fed by a quarter-wave matching stub, shaped like a letter J. A slim jim is the same idea folded. They need no radials. Often made from wire, ladder line or copper pipe.",
+   "use": "Popular home-built antennas for one band (2 m). Cheap. Trim to the best SWR.",
+   "sum": "2–3 dBi"
+  },
+  {
+   "n": "Yagi (beam)",
+   "pat": "Directional, one forward lobe",
+   "gain": "about 6 to 12 dBi, more with more elements",
+   "how": "A driven element, a slightly longer reflector behind it and shorter directors in front. The extra elements pick up and re-radiate the signal so it reinforces forwards and cancels backwards. More directors give more gain and a narrower beam.",
+   "use": "Reach a distant repeater or talk to satellites. Needs pointing (or a rotator). Fixed Yagis suit a single repeater.",
+   "sum": "6–12 dBi"
+  },
+  {
+   "n": "Log-periodic",
+   "pat": "Directional, wideband",
+   "gain": "about 6 to 10 dBi",
+   "how": "Looks like a Yagi but the elements get progressively shorter along the boom, so the antenna works across a wide range of frequencies instead of one.",
+   "use": "Listening across a large range, such as airband, or TV. Less gain than a Yagi of the same length.",
+   "sum": "6–10 dBi"
+  },
+  {
+   "n": "Discone",
+   "pat": "Omni, very wideband",
+   "gain": "about 0 to 3 dBi",
+   "how": "A disc on top of a cone. It works over a huge range of frequencies, such as 25 MHz to well over 1 GHz, but isn't efficient on any single one.",
+   "use": "Scanner and receive-only listening (airband, public safety, general scanning). OK as a receive antenna for the ID-4100A's airband. Not the best to transmit with.",
+   "sum": "0–3 dBi"
+  },
+  {
+   "n": "Loop and quad",
+   "pat": "Directional (a quad) or omni-ish (a small loop)",
+   "gain": "about 7 dBi for a 2-element quad",
+   "how": "Wire bent into a loop or square about one wavelength around. Quads have a similar pattern to a Yagi but are bulky. Small loops are quiet on receive.",
+   "use": "HF and VHF experiments. Less common for repeater use.",
+   "sum": "~7 dBi"
+  },
+  {
+   "n": "Mobile whip and mag-mount",
+   "pat": "Omni",
+   "gain": "about 0 to 3 dBi",
+   "how": "A short whip that works against a metal surface (car roof or metal plate) as its ground plane. Magnetic bases hold it on the roof.",
+   "use": "Vehicles. A magnetic whip on a metal sheet makes a decent temporary base test.",
+   "sum": "0–3 dBi"
+  },
+  {
+   "n": "Panel / patch",
+   "pat": "Directional, wide",
+   "gain": "about 6 to 10 dBi",
+   "how": "A flat plate behind a driven element, usually enclosed in a plastic case, fed so it favours one side.",
+   "use": "Wall or window mounting for UHF and above. Used for Wi-Fi and cell antennas.",
+   "sum": "6–10 dBi"
+  }
+ ],
+ "tips": [
+  "For repeaters and D-STAR you want a vertical, so an omni vertical (ground plane, J-pole or collinear) is the usual choice. A beam helps only when one fixed repeater is far away or weak.",
+  "Mount it as high and clear of metal and walls as you can. Keep the cable short and use thick low-loss coax on 70 cm.",
+  "Listen before you pick. If a repeater is hard to hear, change the position first, then think about gain.",
+  "Check the antenna's stated frequency range covers every repeater you want. Australian 70 cm repeater inputs sit around 431 to 433 MHz. Some dual-band antennas list their 70 cm range from 435 or 440 MHz. Ask for the SWR plot or measure it with an analyser.",
+  "Lightning: bond the antenna mast and cable shields to a good earth, and unplug the cable in storms. Work connecting to the mains earth must be done by a licensed electrician."
+ ],
+ "srcs": [
+  [
+   "Cable loss table (VK5BAR / AHARS)",
+   "https://www.qsl.net/v/vk5bar/AHARS-Resources/typical_coax_cable_losses.htm"
+  ],
+  [
+   "Airband antenna options (AB9IL)",
+   "https://ab9il.net/aviation/airband-antenna1.html"
+  ],
+  [
+   "NSW exempt development: aerials and antennas",
+   "https://www.planningportal.nsw.gov.au/development-and-assessment/planning-approval-pathways/exempt-development/aerials-antennae-and-communication-dishes"
+  ]
+ ]
+}

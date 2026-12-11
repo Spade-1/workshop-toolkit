@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones pick up changes.
-const VERSION = 'wt-v46';
+const VERSION = 'wt-v47';
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',
@@ -43,7 +43,9 @@ const ASSETS = [
   'data/network/network.json',
   'data/radio/airband.json',
   'data/radio/alloc.json',
+  'data/radio/antennas.json',
   'data/radio/bandplan.json',
+  'data/radio/id4100.json',
   'data/radio/radio.json',
   'data/radio/stations.json',
   'data/recipes/eggplant-parmigiana.json',

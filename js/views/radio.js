@@ -159,6 +159,31 @@
       <p class="foot">Source for Sydney: ${link(AB.sydney_src, 'Airservices ERSA, YSSY')} (listed under "pending"; confirm the effective date). Other airports and current changes: ${link(AB.more_src, AB.more_name)}.</p>`;
   }
 
+  // ---- Antennas (beginner basics, own words)
+  function antennas($el, AN) {
+    $el.innerHTML = `<p class="intro">${esc(AN.intro)}</p>
+      <h2 class="group">The basics</h2>
+      <ul class="list wrap" id="anb">${AN.basics.map((b) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(b[0])}</span></button><div class="item-body" hidden><p class="intro">${esc(b[1])}</p></div></li>`).join('')}</ul>
+      <h2 class="group">Antenna types – tap for details</h2>
+      <ul class="list wrap" id="ant">${AN.types.map((t) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(t.n)}</span><span class="item-sum">${esc(t.sum)}</span></button>
+        <div class="item-body" hidden>${row('Pattern', esc(t.pat))}${row('Gain (typical)', esc(t.gain))}${row('How it works', esc(t.how))}${row('Used for', esc(t.use))}</div></li>`).join('')}</ul>
+      <h2 class="group">Practical tips</h2><ul class="fixes">${AN.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <p class="foot">General theory in plain words: gains, sizes and costs are typical figures, not specifications. Further reading: ${AN.srcs.map((x) => link(x[1], x[0])).join('; ')}.</p>`;
+    expandable($el.querySelector('#anb')); expandable($el.querySelector('#ant'));
+  }
+
+  // ---- ID-4100A (basics only; manuals stay in the owner's library)
+  function id4100($el, ID) {
+    const kv = (rows) => rows.map((r) => row(esc(r[0]), esc(r[1]) + badge(r[2]))).join('');
+    $el.innerHTML = `<p class="intro">${esc(ID.intro)}</p>
+      <h2 class="group">At a glance</h2>${kv(ID.specs)}
+      <h2 class="group">First set-up in Australia</h2>${kv(ID.first)}
+      <h2 class="group">D-STAR in short ${badge(ID.dstar_badge)}</h2><ol class="fixes">${ID.dstar.map((d) => `<li>${esc(d)}</li>`).join('')}</ol><p class="intro">${esc(ID.dstar_note)}</p>
+      <h2 class="group">Menu map</h2><p class="intro">${esc(ID.menus)}</p>
+      <h2 class="group">Links</h2><ul class="fixes">${ID.links.map((l) => `<li>${link(l[1], l[0])}</li>`).join('')}</ul>
+      <p class="foot">${esc(ID.foot)}</p>`;
+  }
+
   // ---- Allocations
   const DIV = [['LF', '30–300 kHz', 'Long wave'], ['MF', '300 kHz–3 MHz', 'Medium wave (AM radio)'], ['HF', '3–30 MHz', 'Shortwave – bounces off the ionosphere'],
     ['VHF', '30–300 MHz', 'FM radio, airband, marine, 2 m'], ['UHF', '300 MHz–3 GHz', 'CB, TV, mobiles, Wi-Fi, GPS'], ['SHF', '3–30 GHz', 'Microwave: 5G, Wi-Fi, satellite'], ['EHF', '30–300 GHz', 'Millimetre wave: radar, links']];
@@ -191,19 +216,19 @@
     expandable($el.querySelector('#fq'));
   }
 
-  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'ab', label: 'Airband' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
+  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ic', label: 'ID-4100A' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
   async function radio() {
     WT.setHeader('Radio', true);
-    const [R, S, AL, BP, AB] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json')]);
+    const [R, S, AL, BP, AB, AN, ID] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id4100.json')]);
     let tab = WT.store.get('radio.tab', 'cb');
     WT.$view.innerHTML = `${WT.chips(TABS, tab)}<div id="pane"></div>`;
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), ab: () => airband($p, AB), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
+      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), ab: () => airband($p, AB), an: () => antennas($p, AN), ic: () => id4100($p, ID), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
     }
     WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); render(); });
     render();
   }
-  WT.section('radio', { name: 'Radio', desc: 'CB, stations, amateur bands and band plan, airband, allocations' }, radio);
+  WT.section('radio', { name: 'Radio', desc: 'CB, stations, amateur bands, band plan, airband, antennas, allocations' }, radio);
 })();
