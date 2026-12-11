@@ -163,10 +163,10 @@
   function antennas($el, AN) {
     $el.innerHTML = `<p class="intro">${esc(AN.intro)}</p>
       <h2 class="group">The basics</h2>
-      <ul class="list wrap" id="anb">${AN.basics.map((b) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(b[0])}</span></button><div class="item-body" hidden><p class="intro">${esc(b[1])}</p></div></li>`).join('')}</ul>
+      <ul class="list wrap" id="anb">${AN.basics.map((b) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(b[0])}</span></button><div class="item-body" hidden>${WT.radioFigs.basicFig(b[0])}<p class="intro">${esc(b[1])}</p></div></li>`).join('')}</ul>
       <h2 class="group">Antenna types – tap for details</h2>
       <ul class="list wrap" id="ant">${AN.types.map((t) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(t.n)}</span><span class="item-sum">${esc(t.sum)}</span></button>
-        <div class="item-body" hidden>${row('Pattern', esc(t.pat))}${row('Gain (typical)', esc(t.gain))}${row('How it works', esc(t.how))}${row('Used for', esc(t.use))}</div></li>`).join('')}</ul>
+        <div class="item-body" hidden>${WT.radioFigs.typeFig(t.n)}${row('Pattern', esc(t.pat))}${row('Gain (typical)', esc(t.gain))}${row('How it works', esc(t.how))}${row('Used for', esc(t.use))}</div></li>`).join('')}</ul>
       <h2 class="group">Practical tips</h2><ul class="fixes">${AN.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       <p class="foot">General theory in plain words: gains, sizes and costs are typical figures, not specifications. Further reading: ${AN.srcs.map((x) => link(x[1], x[0])).join('; ')}.</p>`;
     expandable($el.querySelector('#anb')); expandable($el.querySelector('#ant'));
