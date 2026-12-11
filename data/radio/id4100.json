@@ -1,36 +1,117 @@
 {
-  "intro": "Basics for the Icom ID-4100A (USA version) used as a home base station in Australia. The full manuals are the reference: this page is the short version and the things that differ here.",
-  "specs": [
-    ["Transmit (USA version)", "144 to 148 MHz and 430 to 450 MHz (amateur bands only)", "high"],
-    ["Receive", "118 to 174 MHz and 230 to 550 MHz; Icom guarantees performance only on 144 to 148 MHz", "medium"],
-    ["Power", "50 W, 15 W or 5 W; 13.8 V DC, up to about 13 A at 50 W", "high"],
-    ["Antenna", "One SO-239 (50 ohm). Dual-band antenna connects directly: the radio has an internal duplexer. Manual recommends an SWR of 1.5:1 or better", "high"],
-    ["Memory", "1000 memory channels, 1500 repeater-list entries", "high"],
-    ["Extras", "Built-in GPS (needs clear sky), microSD slot, optional UT-137 Bluetooth, optional OPC-2350LU data cable", "high"],
-    ["Airband", "Choose the AIR band, then AM mode. Receive only", "medium"]
+ "intro": "Basics for the Icom ID-4100A (USA version) used as a home base station in Australia. The full manuals are the reference: this page is the short version and the things that differ here.",
+ "specs": [
+  [
+   "Transmit (USA version)",
+   "144 to 148 MHz and 430 to 450 MHz (amateur bands only)",
+   "high"
   ],
-  "first": [
-    ["Call channels", "The radio ships with call channels set to 146.010 and 440.000 MHz FM. In Australia 146.010 is a repeater input and 440.000 is in the repeater-links block. Reprogram them to 146.500 (2 m) and 439.000 (70 cm), the national FM calling channels.", "low"],
-    ["Auto Repeater", "A USA-only feature that sets the offset from the frequency. It's on by default and its presets (such as 145.200 to 145.495 and 70 cm 442 to 449.995) don't match Australia. Turn it OFF and set the offset yourself for each repeater.", "low"],
-    ["Repeater tone", "The default tone is 88.5 Hz. Sydney repeaters mostly use 91.5 Hz, a few use 123 Hz. Set the tone per repeater from the listing.", "low"],
-    ["Offsets", "2 m: 600 kHz (minus below 147.000 MHz, plus from 147.000 MHz). 70 cm: varies: minus 7 MHz, minus 5 MHz or minus 5.4 MHz. Take it from the repeater listing.", "medium"],
-    ["Repeater list", "The preloaded list is from 2017. Icom Australia has a guide for updating it from the SD card.", "medium"]
+  [
+   "Receive",
+   "118 to 174 MHz and 230 to 550 MHz; Icom guarantees performance only on 144 to 148 MHz",
+   "medium"
   ],
-  "dstar": [
-    "Enter your callsign as MY callsign (menu: My Station, then My Call Sign). It must match the one registered with the gateway.",
-    "Register your callsign at a gateway repeater. Registration is only needed to use the internet gateway, not for local repeater or simplex use.",
-    "Enter the radio on the registration form if it asks for equipment details.",
-    "On the DR screen: hold DR for one second to open it, and push DR to toggle FROM and TO. UR is CQCQCQ for a local call. If RPT2 is blank, the call stays on the local repeater and is not sent to the gateway.",
-    "Repeater module letters: A is 23 cm, B is 70 cm, C is 2 m, G is the gateway."
+  [
+   "Power",
+   "50 W, 15 W or 5 W; 13.8 V DC, up to about 13 A at 50 W",
+   "high"
   ],
-  "dstar_badge": "medium",
-  "dstar_note": "Which website to register at in Australia needs checking (sources disagree).",
-  "menus": "The menu is grouped: DUP/TONE (offset, repeater tone, tone squelch, DTCS), Manage Memory, Scan, Voice Memo, Voice TX, GPS (D-PRS settings), Call Sign, RX History, DV Memory, My Station, DV Set, Function (Auto Repeater), Display, Sounds, Time Set, DV Gateway, SD Card, Bluetooth Set, Others.",
-  "links": [
-    ["Icom Australia: IC-4100A support and manuals", "https://www.icom-australia.com/result/?pg=1&query=IC-4100a&row=10&odr=1"],
-    ["Icom America: ID-4100A overview", "https://www.icomamerica.com/lineup/products/91/"],
-    ["3FS: D-STAR in Australia", "https://3fs.net.au/d-star/"],
-    ["VK2BV: D-STAR notes and Sydney example", "https://vk2bv.org/?p=9832"]
+  [
+   "Antenna",
+   "One SO-239 (50 ohm). Dual-band antenna connects directly: the radio has an internal duplexer. Manual recommends an SWR of 1.5:1 or better",
+   "high"
   ],
-  "foot": "Manuals (Basic, Advanced, D-STAR Guide, DV Gateway, D-PRS) are the owner's copies from Icom Australia; they're not included here, because Icom's terms limit them to personal use. This tab is general guidance only."
+  [
+   "Memory",
+   "1000 memory channels, 1500 repeater-list entries",
+   "high"
+  ],
+  [
+   "Extras",
+   "Built-in GPS (needs clear sky), microSD slot, optional UT-137 Bluetooth, optional OPC-2350LU data cable",
+   "high"
+  ],
+  [
+   "Airband",
+   "Choose the AIR band, then AM mode. Receive only",
+   "medium"
+  ]
+ ],
+ "first": [
+  [
+   "Power for Foundation",
+   "The radio has 50 W, 15 W and 5 W settings. Foundation is limited to 10 W (class licence, which lists 430–450 MHz at the same 10 W), so only the 5 W Low setting keeps a Foundation licence within the limit. Standard and Advanced can use more.",
+   "medium"
+  ],
+  [
+   "Call channels",
+   "The radio ships with call channels set to 146.010 and 440.000 MHz FM. In Australia 146.010 is a repeater input and 440.000 is in the repeater-links block. Reprogram them to 146.500 (2 m) and 439.000 (70 cm), the national FM calling channels.",
+   "low"
+  ],
+  [
+   "Auto Repeater",
+   "A USA-only feature that sets the offset from the frequency. It's on by default and its presets (such as 145.200 to 145.495 and 70 cm 442 to 449.995) don't match Australia. Turn it OFF and set the offset yourself for each repeater.",
+   "low"
+  ],
+  [
+   "Repeater tone",
+   "The default tone is 88.5 Hz. Sydney repeaters mostly use 91.5 Hz, a few use 123 Hz. Set the tone per repeater from the listing.",
+   "low"
+  ],
+  [
+   "Offsets",
+   "2 m: 600 kHz (minus below 147.000 MHz, plus from 147.000 MHz). 70 cm: varies: minus 7 MHz, minus 5 MHz or minus 5.4 MHz. Take it from the repeater listing.",
+   "medium"
+  ],
+  [
+   "Repeater list",
+   "The preloaded list is from 2017. Icom Australia has a guide for updating it from the SD card.",
+   "medium"
+  ],
+  [
+   "Fan",
+   "The fan runs after a few minutes of transmitting and reviewers call it loud. The Function menu has Fan Control: Slow, Mid, Fast or Auto (default Auto). There is no Off.",
+   "medium"
+  ],
+  [
+   "Squelch",
+   "Menu has S-meter Squelch (the default) and Squelch Delay (Short or Long, default Short). Long can stop rapid opening and closing.",
+   "medium"
+  ],
+  [
+   "Firmware",
+   "Icom lists v1.04 (Dec 2019) as the latest, fixing D-PRS call-ending, a delayed standby beep and a repeater downlink timing fault.",
+   "medium"
+  ]
+ ],
+ "dstar": [
+  "Enter your callsign as MY callsign (menu: My Station, then My Call Sign). It must match the one registered with the gateway.",
+  "Register your callsign at a gateway repeater. Registration is only needed to use the internet gateway, not for local repeater or simplex use.",
+  "Enter the radio on the registration form if it asks for equipment details.",
+  "On the DR screen: hold DR for one second to open it, and push DR to toggle FROM and TO. UR is CQCQCQ for a local call. If RPT2 is blank, the call stays on the local repeater and is not sent to the gateway.",
+  "Repeater module letters: A is 23 cm, B is 70 cm, C is 2 m, G is the gateway.",
+  "D-PRS: set GPS TX Mode to D-PRS (menu GPS), then pick the format, SSID and symbol. D-PRS needs RPT2 set to the gateway: the repeater callsign padded to 7 characters plus G (for example VK2RBV G). Don't beacon more than about every 5 minutes."
+ ],
+ "dstar_badge": "medium",
+ "dstar_note": "Which website to register at in Australia needs checking: sources disagree (dstar.org.au registration page, US-TRUST, or the gateway's own Dstar.do form).",
+ "menus": "The menu is grouped: DUP/TONE (offset, repeater tone, tone squelch, DTCS), Manage Memory, Scan, Voice Memo, Voice TX, GPS (D-PRS settings), Call Sign, RX History, DV Memory, My Station, DV Set, Function (Auto Repeater), Display, Sounds, Time Set, DV Gateway, SD Card, Bluetooth Set, Others.",
+ "links": [
+  [
+   "Icom Australia: IC-4100A support and manuals",
+   "https://www.icom-australia.com/result/?pg=1&query=IC-4100a&row=10&odr=1"
+  ],
+  [
+   "Icom America: ID-4100A overview",
+   "https://www.icomamerica.com/lineup/products/91/"
+  ],
+  [
+   "3FS: D-STAR in Australia",
+   "https://3fs.net.au/d-star/"
+  ],
+  [
+   "VK2BV: D-STAR notes and Sydney example",
+   "https://vk2bv.org/?p=9832"
+  ]
+ ],
+ "foot": "Manuals (Basic, Advanced, D-STAR Guide, DV Gateway, D-PRS) are the owner's copies from Icom Australia; they're not included here, because Icom's terms limit them to personal use. This tab is general guidance only."
 }
