@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones pick up changes.
-const VERSION = 'wt-v49';
+const VERSION = 'wt-v50';
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',
@@ -12,6 +12,7 @@ const ASSETS = [
   'js/views/convert.js',
   'js/views/elec.js',
   'js/views/fasteners.js',
+  'js/views/fuel.js',
   'js/views/knots.js',
   'js/views/linux.js',
   'js/views/metal.js',
