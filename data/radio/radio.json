@@ -80,7 +80,7 @@
       "Many repeaters need a CTCSS access tone (e.g. 91.5 Hz). The WIA publishes the national repeater directory."
     ],
     "callsigns": "VK + state digit + 2 or 3 letters. 1 ACT, 2 NSW, 3 Vic, 4 Qld, 5 SA, 6 WA, 7 Tas, 8 NT, 9 external territories, 0 Antarctica. Old Foundation calls (VK2Fxxx) still valid; no new F-series since Feb 2024. VKnRxx = repeater or beacon.",
-    "getting": "Sit an exam with an ACMA-accredited assessor (radio clubs run them) → apply via ACMA Assist for a recognition certificate ($45.20) → apply for a callsign (next-available $30.15). No yearly licence fee since the class licence started 19 Feb 2024.",
+    "getting": "Sit an exam with an ACMA-accredited assessor (radio clubs run them) → apply via ACMA Assist for a recognition certificate ($48) → apply for a callsign (next-available $32; preferred 3-letter $44; 2-letter VK2/3/4 $56; fees from 9 Aug 2025). No yearly licence fee since the class licence started 19 Feb 2024.",
     "fees_src": "https://acma.gov.au/amateur-radio-related-fees"
   },
 

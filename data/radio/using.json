@@ -1,0 +1,165 @@
+{
+ "intro": "How Australian amateurs actually use the bands, in plain words. Figures from the WIA 2026 band plan and ACMA; the 'how people use it' notes are typical.",
+ "sections": [
+  {
+   "h": "What each band is used for",
+   "items": [
+    [
+     "2 m (144–148 MHz)",
+     "The everyday band. Local FM chat through repeaters (50–150 km) and simplex (handhelds 5–30 km). National FM calling channel 146.500. SSB and weak-signal work from 144.100. APRS 145.175, satellites 145.8–146.0. Also the home of D-STAR repeaters and WICEN emergency repeaters.",
+     "high"
+    ],
+    [
+     "70 cm (430–450 MHz)",
+     "Repeaters again, plus most digital voice: DMR (nearly all Australian DMR is on 70 cm, and each radio needs a registered DMR ID), D-STAR, Fusion and P25. National FM calling 439.000, digital voice calling 439.200, APRS 439.100. Shorter range than 2 m but better inside buildings.",
+     "high"
+    ],
+    [
+     "6 m (50–54 MHz)",
+     "Needs Standard. Quiet most of the year, then summer 'sporadic-E' openings reach interstate and across the Tasman. Calling 50.090 CW, 50.110 and 50.150 SSB, FT8 on 50.313. Beacons 50.4–50.5.",
+     "high"
+    ],
+    [
+     "10 m (28–29.7 MHz)",
+     "In Foundation. Daytime DX when the sun is active, and local FM around 29.6. Strongly solar-cycle dependent.",
+     "medium"
+    ],
+    [
+     "15 m (21 MHz)",
+     "In Foundation. Daytime DX to Asia, Pacific and sometimes Europe and North America. Good in a solar peak.",
+     "medium"
+    ],
+    [
+     "20 m (14 MHz)",
+     "Needs Standard. The main all-round HF DX band, mostly daytime and evening.",
+     "medium"
+    ],
+    [
+     "40 m (7 MHz)",
+     "In Foundation. The best-value HF band: local and national by day, DX at dawn and dusk.",
+     "medium"
+    ],
+    [
+     "80 m (3.5 MHz)",
+     "In Foundation. Night-time regional and national contacts, and many club and emergency nets. Noisy in summer.",
+     "medium"
+    ],
+    [
+     "23 cm and microwave",
+     "Needs Standard (23 cm, 13 cm, 6 cm). Experimenters, data links, and some repeaters.",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "h": "Operating habits (Australia)",
+   "items": [
+    [
+     "Identify",
+     "Give your callsign at the start and end of every transmission, and at least every 10 minutes during a longer one. (The 30 minute interval is only for emergency-service operating and training.)",
+     "high"
+    ],
+    [
+     "Calling",
+     "Listen first. To call someone, say their callsign (up to three times), 'this is', then yours. A general call is CQ. To join a conversation, wait for a gap and say just your callsign. Test into a dummy load, not on a calling channel.",
+     "high"
+    ],
+    [
+     "Calling channels",
+     "They are meeting places: make contact, then move to another frequency. The band plan is voluntary but widely followed. The 2026 plan has no 'chat' channels.",
+     "high"
+    ],
+    [
+     "Repeater manners",
+     "Leave a gap between overs so others can break in. Keep it short. Say your callsign, not 'CQ', unless you're calling for anyone.",
+     "low"
+    ],
+    [
+     "Not allowed",
+     "No payment or advertising, no entertainment, no encryption (except satellite and remote-control), third-party traffic only in disasters, and no transmitting outside the amateur bands.",
+     "medium"
+    ],
+    [
+     "Emergency channels",
+     "During an emergency declaration, keep off the WICEN and emergency channels unless you're handling emergency traffic.",
+     "high"
+    ]
+   ]
+  },
+  {
+   "h": "Nets and broadcasts",
+   "items": [
+    [
+     "VK2WI Sunday news (Dural)",
+     "Morning bulletin at 10:00 (national news relay, then local news from about 10:30) and a longer one at 19:30 with the DX report. HF: 1.845 MHz AM, 3.595 LSB, 7.146 AM, 10.125 USB, 14.170 USB, 28.320 USB. VHF/UHF FM: 52.525, 145.6 or 147.0, 438.525, 1273.5 MHz.",
+     "high"
+    ],
+    [
+     "WICEN NSW",
+     "Weekly Sunday evening nets from 6 pm on Sydney repeaters (Chatswood 2 m on 1st, 4th and 5th Sundays; Kurrajong 70 cm on the 2nd and 3rd). HF net on 7.110 MHz. Page dated Oct 2024.",
+     "medium"
+    ],
+    [
+     "Local club nets",
+     "Examples from a June 2024 bulletin: Manly-Warringah early bird on 3.690 MHz LSB at 6:30 am; Hornsby Monday 8 pm on VK2RNS 147.250; Waverley Monday 8 pm on VK2RBV 438.1125; St George Thursday 8 pm on VK2RLE 146.800; Fishers Ghost Thursday 7:30 pm. These change, so check with the club.",
+     "low"
+    ]
+   ]
+  },
+  {
+   "h": "Getting licensed and upgrading",
+   "items": [
+    [
+     "Foundation → Standard",
+     "Sit the Standard theory paper plus the common regulations paper with an ACMA-accredited assessor. If your Foundation was issued October 2005 or later you don't need the practical. Assessments are free at some clubs; some charge.",
+     "medium"
+    ],
+    [
+     "ACMA fees (from 9 Aug 2025)",
+     "Recognition certificate $48. Next-available callsign $32. Preferred 3-letter callsign $44. 2-letter VK2/3/4 callsign $56. No annual fee.",
+     "high"
+    ],
+    [
+     "Training near Sydney",
+     "Amateur Radio NSW (Dural) runs Foundation courses and assessments for all grades, usually over a weekend. St George ARS (Sutherland) offers Foundation training and free assessments at all levels (self-study for Standard and Advanced).",
+     "medium"
+    ],
+    [
+     "Useful tools",
+     "WIA repeater data (PDF, CSV and CHIRP files), RepeaterBook, the VKSpotter app, and the ACMA online callsign register.",
+     "high"
+    ]
+   ]
+  }
+ ],
+ "srcs": [
+  [
+   "WIA band plan 2026",
+   "https://www.wia.org.au/members/bandplans/data/documents/WIA%20Australian%20Band%20Plan%202026.pdf"
+  ],
+  [
+   "ACMA operating procedures",
+   "https://www.acma.gov.au/amateur-operating-procedures"
+  ],
+  [
+   "ACMA amateur fees",
+   "https://www.acma.gov.au/amateur-radio-related-fees"
+  ],
+  [
+   "ACMA qualifications",
+   "https://www.acma.gov.au/qualifications-operate-amateur-radio"
+  ],
+  [
+   "ARNSW: VK2WI broadcasts",
+   "https://arnsw.org.au/vk2wi-news-broadcasts"
+  ],
+  [
+   "ARNSW training",
+   "https://arnsw.org.au/training-and-exams"
+  ],
+  [
+   "NSW WICEN",
+   "https://nsw.wicen.org.au"
+  ]
+ ]
+}

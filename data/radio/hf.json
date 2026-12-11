@@ -1,0 +1,239 @@
+{
+ "intro": "HF (high frequency, 3–30 MHz) is where radio goes worldwide off the ionosphere. A short guide for a Foundation licensee in Sydney.",
+ "table": {
+  "head": [
+   "Class",
+   "HF bands",
+   "Power"
+  ],
+  "rows": [
+   [
+    "Foundation",
+    "80 m, 40 m, 15 m, 10 m",
+    "10 W"
+   ],
+   [
+    "Standard",
+    "Foundation's + 20 m",
+    "100 W PEP on SSB; 30 W other modes"
+   ],
+   [
+    "Advanced",
+    "Standard's + 160 m, 30 m, 17 m, 12 m",
+    "400 W PEP on SSB; 120 W other modes"
+   ]
+  ],
+  "note": "20 m is not in Foundation. All classes can use any mode (SSB, CW, digital) within the bandwidth limits."
+ },
+ "sections": [
+  {
+   "h": "How HF travels",
+   "items": [
+    [
+     "Ground wave and sky wave",
+     "Ground wave follows the surface (about 100 km over land, 300 km over sea). Sky wave bounces off the ionosphere and can go any distance. The ring where neither arrives is the skip zone: usually smaller by day and around solar peaks.",
+     "high"
+    ],
+    [
+     "Day and night",
+     "By day the D layer soaks up low frequencies, so higher bands (15 m, 10 m, 20 m) are used. At night the D layer fades and low bands (80 m, 40 m) open up. The highest usable frequency (MUF) peaks around midday.",
+     "high"
+    ],
+    [
+     "Which band when (rule of thumb)",
+     "10 m and 15 m: daytime, when the sun is active. 20 m: daytime and evening. 40 m: all day for local, dawn and dusk for DX, and the best-value Foundation band. 80 m: night, regional and national.",
+     "low"
+    ],
+    [
+     "Where we are in the solar cycle",
+     "Cycle 25 peaked around October 2024 and is declining. NASA's forecast puts the smoothed sunspot number near 74 for Nov 2026, falling to about 47 by Dec 2027. 15 m should keep opening; 10 m gets patchier through 2027–28 (my reading of the forecast).",
+     "low"
+    ],
+    [
+     "Tools",
+     "BoM Space Weather Services has HF prediction charts, MUF maps, an ionogram viewer and a T index. The NCDXF/IARU beacons on 14.100, 18.110, 21.150, 24.930 and 28.200 MHz (Australian one is VK6RBP) show which bands are open.",
+     "high"
+    ]
+   ]
+  },
+  {
+   "h": "Calling and digital frequencies (kHz, USB)",
+   "items": [
+    [
+     "80 m",
+     "FT8 3573. WSPR 3570.0–3570.2. CW 3500–3535. VK emergency 3610.",
+     "high"
+    ],
+    [
+     "40 m",
+     "FT8 7074. FT4 7047.5. WSPR 7040.0–7040.2. SSTV 7171. JS8 7077–7080. Winlink/data 7050–7056. Emergency 7110. SOTA SSB near 7090.",
+     "high"
+    ],
+    [
+     "20 m (Standard)",
+     "FT8 14074. FT4 14080. WSPR 14096.0–14096.2. SSTV 14230. Winlink/data 14101–14112. Emergency/WICEN 14300. SOTA SSB near 14285.",
+     "high"
+    ],
+    [
+     "15 m",
+     "FT8 21074. FT4 21140. WSPR 21096.0–21096.2. SSTV 21340. Emergency/WICEN 21360.",
+     "high"
+    ],
+    [
+     "10 m",
+     "FT8 28074. FT4 28180. WSPR 28126.0–28126.2. SSTV 28680. WICEN 28450.",
+     "high"
+    ]
+   ]
+  },
+  {
+   "h": "Modes and what you need",
+   "items": [
+    [
+     "SSB and CW",
+     "A radio and an antenna. CW needs a key.",
+     "high"
+    ],
+    [
+     "FT8, FT4, WSPR, JS8Call",
+     "A radio with USB audio (or a sound-card interface), a computer and WSJT-X (JS8Call for JS8). Clock must be accurate to a second or so. Weak signals work well at 10 W.",
+     "medium"
+    ],
+    [
+     "Winlink (email over radio)",
+     "Needs a modem program (VARA or similar). Whether Foundation can run a Winlink HF station is not confirmed. No mode limit applies, so it is likely allowed, but check.",
+     "low"
+    ],
+    [
+     "Equipment rule",
+     "Reported rule: Foundation holders may only operate commercially made, unmodified amateur equipment. Kit radios (such as the uBITX) can't be used on air until Standard. The sources may predate the 2024 licence.",
+     "low"
+    ]
+   ]
+  },
+  {
+   "h": "Antennas for a small or hilly block",
+   "items": [
+    [
+     "End-fed half-wave (EFHW)",
+     "A half-wave of wire fed through a 49:1 or 64:1 transformer at one end. Light, simple, multi-band on its harmonics (a 40 m one also works on 20, 15 and 10 m). Add a common-mode choke near the radio.",
+     "medium"
+    ],
+    [
+     "Dipole and inverted-V",
+     "Total length is about 142.6 divided by the frequency in MHz, in metres. 80 m: 39.6 m. 40 m: 20.1 m. 20 m: 10.0 m. 15 m: 6.7 m. 10 m: 5.0 m. Trim for the best SWR. An inverted-V needs only one tall support, which suits a hillside.",
+     "medium"
+    ],
+    [
+     "Vertical with radials",
+     "Good low-angle DX. Needs radial wires; rocky ground is poor, so use raised radials.",
+     "low"
+    ],
+    [
+     "Magnetic loop",
+     "Small and quiet on receive, but narrow (retune per frequency) and weak on 80 m.",
+     "low"
+    ],
+    [
+     "Noise",
+     "Switch-mode supplies, LED lights and solar inverters raise the noise floor, mostly on 80 m and 40 m. Keep the antenna away from the house and use chokes.",
+     "low"
+    ],
+    [
+     "Rules",
+     "NSW exempt development covers masts up to 10 m (see the Antennas tab for the limits).",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "h": "Starter HF radios (AUD, read Dec 2026)",
+   "items": [
+    [
+     "Yaesu FT-710 AESS",
+     "$1,849 (Strictly Ham). Desktop, 5–100 W, HF and 6 m. The 5 W low setting suits Foundation.",
+     "medium"
+    ],
+    [
+     "Icom IC-705",
+     "$2,195 special price (Strictly Ham). Portable HF/VHF/UHF with D-STAR; 10 W on 13.8 V, 5 W on battery. Fits the Foundation limit and the ID-4100A's D-STAR.",
+     "medium"
+    ],
+    [
+     "Icom IC-7300 MK2",
+     "$2,195 special (Strictly Ham, seen Oct 2026). Desktop 100 W class with USB audio.",
+     "medium"
+    ],
+    [
+     "Xiegu G90",
+     "$880 (Tecsun). Portable 20 W; set output to 10 W for Foundation.",
+     "medium"
+    ],
+    [
+     "Foundation power",
+     "Set any radio to 10 W or less. Prices are as listed and not checked for stock.",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "h": "Activities",
+   "items": [
+    [
+     "John Moyle Field Day",
+     "Third full weekend of March, 24 hours. HF 160–10 m plus VHF and up. Home stations can enter.",
+     "high"
+    ],
+    [
+     "Oceania DX Contest",
+     "Phone first full weekend of October, CW the second. 160–10 m.",
+     "medium"
+    ],
+    [
+     "SOTA and WWFF",
+     "Summits and parks portable operating. Most Australian SOTA is on 40 m SSB near 7.090 MHz and 20 m near 14.285 MHz. 4 contacts qualify a summit.",
+     "high"
+    ],
+    [
+     "Emergency",
+     "WICEN NSW HF channels: 3.600 LSB, 7.075 LSB, 10.115, 14.125, 18.150, 21.190, 24.950, 28.450 MHz.",
+     "high"
+    ]
+   ]
+  }
+ ],
+ "srcs": [
+  [
+   "ACMA class licence 2023",
+   "https://legislation.gov.au/F2023L01648/asmade/2023-12-12/text/original/pdf"
+  ],
+  [
+   "BoM Space Weather: intro to HF radio",
+   "https://www.sws.bom.gov.au/Category/Educational/Other%20Topics/Radio%20Communication/Intro_HF_Radio.pdf"
+  ],
+  [
+   "BoM HF tools",
+   "https://www.sws.bom.gov.au/HF_Systems/6/1"
+  ],
+  [
+   "NCDXF beacon schedule",
+   "https://ncdxf.org/beacon/beaconschedule.html"
+  ],
+  [
+   "WIA band plan 2026",
+   "https://www.wia.org.au/members/bandplans/data/documents/WIA%20Australian%20Band%20Plan%202026.pdf"
+  ],
+  [
+   "Solar Cycle 25 (SIDC)",
+   "https://www.sidc.be/article/progress-sc25-0"
+  ],
+  [
+   "WIA contests",
+   "https://www.wia.org.au/members/contests/johnmoyle"
+  ],
+  [
+   "WICEN NSW frequencies",
+   "https://www.nsw.wicen.org.au/frequencies"
+  ]
+ ]
+}

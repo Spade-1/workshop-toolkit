@@ -118,7 +118,7 @@
       <h2 class="group">Licence levels</h2>
       <table class="tbl wrapl"><thead><tr><th>Level</th><th>Max power</th><th>Bands</th></tr></thead><tbody>
       ${A.classes.map((c) => `<tr${c.k === lic ? ' class="near"' : ''}><td><b>${esc(c.name)}</b></td><td>${esc(c.power)}</td><td>${esc(c.bands)}<br><small>${esc(c.how)}</small></td></tr>`).join('')}</tbody></table>
-      <p class="intro"><b>Getting qualified:</b> ${esc(A.getting)} <span class="conf conf-medium">fees as at Sep 2024</span></p>
+      <p class="intro"><b>Getting qualified:</b> ${esc(A.getting)} <span class="conf conf-medium">fees from Aug 2025</span></p>
       <p class="intro"><b>Callsigns:</b> ${esc(A.callsigns)}</p>
       <h2 class="group">Bands – tap for details</h2>
       <ul class="list wrap" id="ab">${A.bands.map((b) => `<li class="item${allowed(b.who, lic) ? '' : ' dim'}"><button class="item-head" aria-expanded="false"><span class="item-label"><span class="bn">${esc(b.b)}</span>${needs(b.who, lic)}</span><span class="item-sum">${esc(b.r.split(' (')[0])}</span></button>
@@ -184,6 +184,39 @@
       <p class="foot">${esc(ID.foot)}</p>`;
   }
 
+  // ---- Repeaters (NSW/ACT, 2 m and 70 cm)
+  const fq = (v) => String(+v.toFixed(4)).replace(/^(\d+)$/, '$1.000').replace(/^(\d+\.\d)$/, '$1' + '00').replace(/^(\d+\.\d\d)$/, '$1' + '0');
+  function repeaters($el, RP) {
+    const area = WT.store.get('radio.rp.area', 'S'), band = WT.store.get('radio.rp.band', 'all'), sure = WT.store.get('radio.rp.sure', 'all');
+    const areaTabs = [{ key: 'all', label: 'All NSW/ACT' }].concat(RP.area_order.map((k) => ({ key: k, label: RP.areas[k] })));
+    const bandTabs = [{ key: 'all', label: 'Both' }, { key: '2', label: '2 m' }, { key: '70', label: '70 cm' }];
+    const sureTabs = [{ key: 'all', label: 'Everything' }, { key: 'ok', label: 'Better checked' }];
+    const rows = RP.rows.filter((r) => (area === 'all' || r[7] === area) && (band === 'all' || String(r[1]) === band) && (sure === 'all' || r[9] !== 'low')).sort((a, b) => a[1] - b[1] || a[2] - b[2]);
+    const mk = (id, tabs, cur) => WT.chips(tabs, cur).replace('class="chips"', `class="chips small" id="${id}"`);
+    const head = (r) => `${r[3] === null ? 'offset not listed' : (r[3] < 0 ? '−' : '+') + Math.abs(r[3]) + ' MHz'} · ${r[4] ? r[4] + ' Hz' : 'tone not listed'}${r[5] ? ' · ' + esc(r[5]) : ''}`;
+    $el.innerHTML = `<p class="intro">Repeaters on 2 m and 70 cm across NSW and the ACT. Output is what you listen on; set the offset and tone, and the radio finds the input. Foundation can use all of them (10 W).</p>
+      <label class="clab">Area</label>${mk('rpa', areaTabs, area)}<label class="clab">Band</label>${mk('rpb', bandTabs, band)}<label class="clab">Show</label>${mk('rps', sureTabs, sure)}
+      <h2 class="group">${rows.length} repeater${rows.length === 1 ? '' : 's'} – tap for details</h2>
+      <ul class="list wrap" id="rpl">${rows.map((r) => {
+        const inp = r[3] === null ? null : r[2] + r[3];
+        return `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(r[0])} <small>${esc(r[6])}</small><br><small>${head(r)}</small>${r[9] === 'low' ? ' ' + badge('low') : ''}</span><span class="item-sum">${fq(r[2])}</span></button>
+        <div class="item-body" hidden>${row('Output (you listen)', fq(r[2]) + ' MHz', 'hl')}${row('Input (you transmit)', inp === null ? 'not listed' : fq(inp) + ' MHz')}${row('Offset', r[3] === null ? 'not listed' : (r[3] < 0 ? 'DUP− ' : 'DUP+ ') + Math.abs(r[3]) + ' MHz')}${row('Tone', r[4] ? r[4] + ' Hz' : 'none listed – check before programming')}${row('Mode', r[5] ? esc(r[5]) : 'not confirmed (assume FM)')}${row('Area', esc(RP.areas[r[7]]))}${row('Status', esc((r[8] || '–') + ': ' + (RP.status[r[8]] || '')))}${r[10] ? `<p class="intro">${esc(r[10])}</p>` : ''}</div></li>`;
+      }).join('') || '<li class="item"><p class="intro">None match these filters.</p></li>'}</ul>
+      <p class="foot">Source: ${esc(RP.asof)}. A subset, not every repeater: the WIA file has no mode column, and some rows were checked against RepeaterBook and club pages. Rows badged "to check" came from the WIA file alone, or sources disagree. A blank tone means the directory lists none, which is not proof there isn't one. 70 cm offsets are −5, −5.4 or −7 MHz and vary by repeater. D-STAR and DMR need the right radio set-up.
+        ${link('https://www.wia.org.au/members/repeaters/data', 'WIA repeater data')} · ${link('https://www.repeaterbook.com/row_repeaters/Display_SS.php?state_id=AU', 'RepeaterBook')} · ${link('https://arnsw.org.au/dural-facilities', 'ARNSW Dural')}.</p>`;
+    expandable($el.querySelector('#rpl'));
+    const wire = (id, key) => $el.querySelector('#' + id).addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; WT.store.set(key, b.dataset.k); repeaters($el, RP); });
+    wire('rpa', 'radio.rp.area'); wire('rpb', 'radio.rp.band'); wire('rps', 'radio.rp.sure');
+  }
+
+  // ---- Generic expandable guide (Using the bands, HF guide)
+  function guide($el, G) {
+    const sec = (S, i) => `<h2 class="group">${esc(S.h)}</h2><ul class="list wrap" id="gl${i}">${S.items.map((it) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(it[0])}${it[2] === 'low' ? ' ' + badge('low') : ''}</span></button><div class="item-body" hidden><p class="intro">${esc(it[1])}</p></div></li>`).join('')}</ul>`;
+    const tb = G.table ? `<table class="tbl wrapl"><thead><tr>${G.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${G.table.rows.map((r) => `<tr>${r.map((c, i) => `<td>${i ? '' : '<b>'}${esc(c)}${i ? '' : '</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="intro">${esc(G.table.note)}</p>` : '';
+    $el.innerHTML = `<p class="intro">${esc(G.intro)}</p>${tb}${G.sections.map(sec).join('')}<p class="foot">Sources: ${G.srcs.map((x) => link(x[1], x[0])).join('; ')}. Items badged "to check" are general practice or from a single source.</p>`;
+    G.sections.forEach((_, i) => expandable($el.querySelector('#gl' + i)));
+  }
+
   // ---- Allocations
   const DIV = [['LF', '30–300 kHz', 'Long wave'], ['MF', '300 kHz–3 MHz', 'Medium wave (AM radio)'], ['HF', '3–30 MHz', 'Shortwave – bounces off the ionosphere'],
     ['VHF', '30–300 MHz', 'FM radio, airband, marine, 2 m'], ['UHF', '300 MHz–3 GHz', 'CB, TV, mobiles, Wi-Fi, GPS'], ['SHF', '3–30 GHz', 'Microwave: 5G, Wi-Fi, satellite'], ['EHF', '30–300 GHz', 'Millimetre wave: radar, links']];
@@ -216,16 +249,16 @@
     expandable($el.querySelector('#fq'));
   }
 
-  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ic', label: 'ID-4100A' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
+  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'rp', label: 'Repeaters' }, { key: 'us', label: 'Using the bands' }, { key: 'hf', label: 'HF guide' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ic', label: 'ID-4100A' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
   async function radio() {
     WT.setHeader('Radio', true);
-    const [R, S, AL, BP, AB, AN, ID] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id4100.json')]);
+    const [R, S, AL, BP, AB, AN, ID, RP, US, HF] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id4100.json'), WT.load('data/radio/repeaters.json'), WT.load('data/radio/using.json'), WT.load('data/radio/hf.json')]);
     let tab = WT.store.get('radio.tab', 'cb');
     WT.$view.innerHTML = `${WT.chips(TABS, tab)}<div id="pane"></div>`;
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), ab: () => airband($p, AB), an: () => antennas($p, AN), ic: () => id4100($p, ID), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
+      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ic: () => id4100($p, ID), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
     }
     WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); render(); });
     render();
