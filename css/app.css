@@ -339,3 +339,8 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .row2.ident select, .row2.ident input { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 .row2.ident select { width: 190px; }
 .row2.ident input { min-width: 0; }
+.net-chk { display: flex; gap: 12px; align-items: flex-start; padding: 12px; font-size: 14px; }
+.net-chk input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); }
+.net-chk input:checked + span { color: var(--muted); text-decoration: line-through; }
+.net-bin { font: 13px ui-monospace, monospace; margin: 6px 0; overflow-wrap: anywhere; } .net-bin small { color: var(--muted); font-family: system-ui, sans-serif; }
+.tbl.net-split td, .tbl.net-split th { padding: 6px 4px; font-size: 13px; }

@@ -1,4 +1,4 @@
-// Networking: RJ45 pinout (T568A / T568B) with live graphic, cable categories and run lengths, PoE, tips.
+// Networking cable pages: RJ45 wiring (pinout graphic, tips and AU rules) and Run lengths. PoE table is shared with netplus.js.
 (function () {
   'use strict';
   const { esc, row } = WT;
@@ -203,19 +203,35 @@
     expandable($el.querySelector('#au'));
   }
 
-  const TABS = [{ key: 'pin', label: 'Pinout' }, { key: 'cab', label: 'Cables' }, { key: 'poe', label: 'PoE' }, { key: 'tip', label: 'Tips & rules' }];
-  async function network() {
-    WT.setHeader('Networking', true);
-    const D = await WT.load('data/network/network.json');
-    let tab = WT.store.get('net.tab', 'pin');
-    WT.$view.innerHTML = `${WT.chips(TABS, tab)}<div id="pane"></div>`;
+  const CABLER = '<p class="foot">Australia: cabling that connects, or can connect, to a phone or internet network needs a registered cabler or one supervising. See RJ45 wiring > Tips &amp; rules.</p>';
+  const load = () => WT.load('data/network/network.json');
+  WT.netPoe = async ($el) => poe($el, await load());
+
+  async function wiring() {
+    WT.setHeader('RJ45 wiring', true);
+    const D = await load();
+    let tab = WT.store.get('net.tab', 'pin') === 'tip' ? 'tip' : 'pin';
+    WT.$view.innerHTML = `${WT.chips([{ key: 'pin', label: 'Termination' }, { key: 'tip', label: 'Tips & rules' }], tab)}<div id="pane"></div>`;
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      ({ pin: () => pinout($p, D), cab: () => cables($p, D), poe: () => poe($p, D), tip: () => tips($p, D) })[tab]();
+      $p.innerHTML = '';
+      const $d = document.createElement('div'); $p.appendChild($d);
+      ({ pin: pinout, tip: tips })[tab]($d, D);
     }
     WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('net.tab', tab); render(); });
     render();
   }
-  WT.section('network', { name: 'Networking', desc: 'RJ45 pinout A / B, cable types, run lengths, PoE' }, network);
+
+  async function runs() {
+    WT.setHeader('Run lengths', true);
+    const D = await load();
+    WT.$view.innerHTML = '<div id="pane"></div>';
+    const $p = WT.$view.querySelector('#pane');
+    cables($p, D);
+    $p.insertAdjacentHTML('beforeend', CABLER);
+  }
+
+  WT.section('network', { name: 'RJ45 wiring', desc: 'T568A / T568B termination diagram' }, wiring);
+  WT.section('netrun', { name: 'Run lengths', desc: 'How far Cat5e / 6 / 6A / 8 can run' }, runs);
 })();

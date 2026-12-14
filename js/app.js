@@ -7,7 +7,8 @@
     { name: 'Workshop', ids: ['welding', 'metal', 'knots', 'linux'] },
     { name: 'Calculators', ids: ['elec', 'trig', 'area', 'convert'] },
     { name: 'Automotive', ids: ['auto', 'autoelec', 'fuel', 'solar', 'tyres'] },
-    { name: 'Radio & networking', ids: ['radio', 'network'] },
+    { name: 'Networking', ids: ['network', 'netrun', 'netguide', 'netsetup', 'netcalc', 'netfault', 'netref'] },
+    { name: 'Radio', ids: ['radio'] },
     { name: 'Residential', ids: ['reselec'], soon: [['Residential construction', 'Timber, spans, fixings']] },
   ];
   // extra search words per section (tabs and common terms)
@@ -30,7 +31,13 @@
     radio: 'radio uhf cb channel 40 18 10 29 emergency 5 35 repeater duplex 27mhz hf fm am station frequency callsign abc triple j amateur ham callsign foundation band 2m 70cm 40m repeater allocation spectrum wifi gps marine airband dab faq band plan calling frequency 146.500 439.000 wicen emergency avoid beacon satellite 123.45 126.7 121.5 sydney tower atis air traffic control licence level grey repeater list vk2 tone offset ctcss dmr hf guide propagation ft8 sota wicen using the bands antenna dipole yagi vertical collinear j-pole discone swr coax icom id-4100a d-star',
     linux: 'linux terminal command line bash shell cd ls pwd rm kill vim nano less man ssh ctrl stuck frozen exit quit stop back up folder directory sudo pid',
     knots: 'knot knots bowline hitch lashing rope climbing rescue prusik munter figure eight clove sheet bend whipping unconfirmed',
-    network: 'network networking ethernet rj45 cat5e cat6 cat6a cat8 cable lan t568a t568b pinout crossover straight through patch lead poe krone 110 punch down keystone jack wall socket run length internet nbn gaming',
+    network: 'network networking ethernet rj45 rj 45 termination terminate crimp diagram pinout wiring colour code t568a t568b 568a 568b 568 crossover straight through patch lead krone 110 punch down keystone jack wall socket cat5e cat6 cable lan',
+    netrun: 'network cable run runs length distance how far maximum metres cat5 cat5e cat6 cat6a cat8 ethernet speed 100 m',
+    netguide: 'network guide basics beginner intermediate router switch access point modem nbn ip address subnet mask gateway dns dhcp vlan firewall nat vpn poe wifi',
+    netsetup: 'network setup set up checklist home small office router password dhcp static reservation vlan guest',
+    netcalc: 'network subnet calculator cidr prefix mask hosts broadcast split vlsm poe budget watts switch',
+    netfault: 'network fault finding troubleshoot no internet no link 169.254 ping dns slow drops',
+    netref: 'network reference ip cidr private range mask ports port number ssh rdp rtsp https poe 802.3af 802.3at 802.3bt wifi channels 2.4 5 6 ghz dfs',
     reselec: 'house mains 230 tps twin earth cable rating breaker circuit conduit fill',
   };
 

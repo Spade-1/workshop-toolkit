@@ -1,0 +1,91 @@
+{
+  "basics": [
+    ["The boxes", "Modem or NBN box connects you to the internet. The router shares that connection. A switch adds wired ports. An access point adds Wi-Fi. A home router often does the last three in one."],
+    ["IP address", "Each device's number on the network, for example 192.168.1.20."],
+    ["Subnet mask and /prefix", "Says which part of the address is the network and which is the device. /24 is the same as 255.255.255.0 and gives 254 usable addresses."],
+    ["Gateway", "The router's address. Traffic for anywhere outside your network goes there."],
+    ["DNS", "Turns names like a website address into IP addresses."],
+    ["DHCP", "Hands out addresses automatically, usually from the router."],
+    ["Private and public addresses", "10.x.x.x, 172.16.x.x to 172.31.x.x and 192.168.x.x are private and stay inside your network. Your provider gives the router the outside address."],
+    ["Basic security", "Change default passwords, use WPA2 or WPA3 on Wi-Fi, keep firmware updated."]
+  ],
+  "intermediate": [
+    ["Subnetting", "Splitting one network into smaller ones. A /24 makes four /26 networks of 62 usable addresses each."],
+    ["Static address or DHCP reservation", "A static address is typed into the device. A reservation is set on the router, so it is managed in one place. Keep static addresses outside the DHCP pool."],
+    ["VLANs", "Separate networks on the same hardware, such as main, guest, cameras and smart devices. Needs a router and switch that support them."],
+    ["Firewall rules", "Decide which network can reach which. A common start is to stop guest and smart devices reaching the main network."],
+    ["NAT and port forwarding", "NAT lets many private devices share one public address. Port forwarding lets outside traffic in, so open as little as possible."],
+    ["VPN", "An encrypted way in from outside. Safer than forwarding ports to cameras or remote desktop."],
+    ["PoE", "Powers cameras and access points over the data cable. Check the switch's total power budget, not only the per-port figure."],
+    ["Wi-Fi planning", "2.4 GHz reaches further, 5 and 6 GHz are faster over shorter distances. Wire access points back to the switch where you can."]
+  ],
+  "setup": {
+    "home": [
+      "Plug the router into the modem or NBN box (WAN or internet port)",
+      "Change the router's admin password",
+      "Update the router firmware",
+      "Set the Wi-Fi name and a long password, WPA2 or WPA3",
+      "Turn off WPS",
+      "Check the DHCP range and leave room below it for fixed devices",
+      "Reserve addresses for printers, servers and cameras",
+      "Put visitors on a guest network",
+      "Turn off remote administration and unneeded port forwards",
+      "Write down the addresses and passwords somewhere safe"
+    ],
+    "office": [
+      "Plan the addresses before plugging in: networks, ranges, fixed devices",
+      "Change all default passwords and update firmware",
+      "Set up VLANs for staff, guests, cameras and printers as needed",
+      "Set firewall rules between the VLANs",
+      "Set a DHCP pool for each VLAN and keep static addresses outside it",
+      "Check the PoE budget of the switch against the devices",
+      "Label both ends of every cable and each switch port",
+      "Use a VPN for remote access",
+      "Put the router and switch on a UPS",
+      "Back up the router and switch settings, and keep a network diagram"
+    ]
+  },
+  "steps": [
+    ["Power and lights", "Is everything powered? Is there a link light at both ends of the cable?"],
+    ["Has the device got an address?", "Windows: ipconfig. Linux: ip a. An address starting 169.254 means it got nothing from DHCP."],
+    ["Ping the gateway", "ping followed by the router's address. No reply points to the cable, Wi-Fi, port or address settings. Some devices ignore ping."],
+    ["Ping a public address", "ping 1.1.1.1. If the gateway answers and this fails, look at the modem, router or provider."],
+    ["Look up a name", "nslookup example.com. If the step above works and this fails, it is DNS."]
+  ],
+  "symptoms": [
+    ["Address starts 169.254", "No answer from DHCP. Check the cable or Wi-Fi, that DHCP is on, and that the pool is not full."],
+    ["No link light", "Plug not fully in, wires in the wrong order, a broken wire or a disabled port."],
+    ["Stuck at 100 Mbps", "Gigabit uses all 8 wires. One damaged wire or a bad crimp drops it back."],
+    ["Sites fail but ping 1.1.1.1 works", "DNS. Check the DNS setting on the router or device."],
+    ["Address conflict", "Two devices share an address. Usually a static address inside the DHCP pool."],
+    ["Drops in and out", "Loose clip, poor crimp, pinched cable, or weak or crowded Wi-Fi."],
+    ["Slow Wi-Fi", "Test close to the access point, try 5 GHz, change channel, or wire the access point back."],
+    ["PoE device dead or rebooting", "Switch budget exceeded, or the port's PoE type is lower than the device needs."]
+  ],
+  "cidr_note": "Usable = total less the network and broadcast addresses.",
+  "ranges": [
+    ["10.0.0.0/8", "Private"], ["172.16.0.0/12", "Private"], ["192.168.0.0/16", "Private"],
+    ["169.254.0.0/16", "Link-local (no DHCP)"], ["100.64.0.0/10", "Carrier-grade NAT"], ["127.0.0.0/8", "This device (loopback)"]
+  ],
+  "ports": [
+    ["20, 21", "TCP", "FTP file transfer"], ["22", "TCP", "SSH and SFTP"], ["23", "TCP", "Telnet (not encrypted)"],
+    ["25", "TCP", "Mail between servers"], ["53", "TCP/UDP", "DNS"], ["67, 68", "UDP", "DHCP"], ["80", "TCP", "HTTP web"],
+    ["123", "UDP", "NTP time"], ["161", "UDP", "SNMP monitoring"], ["443", "TCP/UDP", "HTTPS web"], ["445", "TCP", "Windows file sharing (SMB)"],
+    ["554", "TCP/UDP", "RTSP camera streams"], ["587", "TCP", "Sending mail"], ["993", "TCP", "IMAP mail, encrypted"],
+    ["1194", "UDP", "OpenVPN (default)"], ["1883", "TCP", "MQTT"], ["3389", "TCP/UDP", "Windows Remote Desktop"],
+    ["5900", "TCP", "VNC"], ["9100", "TCP", "Network printing"], ["51820", "UDP", "WireGuard (default)"]
+  ],
+  "wifi": [
+    ["2.4 GHz", "1 to 13", "Only 1, 6 and 11 avoid overlapping at 20 MHz"],
+    ["5 GHz", "36 to 48", "Indoor only"],
+    ["5 GHz", "52 to 64", "Indoor only, DFS"],
+    ["5 GHz", "100 to 116, 132 to 140", "DFS"],
+    ["5 GHz", "149 to 165", ""],
+    ["6 GHz", "5925 to 6585 MHz", "Wi-Fi 6E and 7 gear"]
+  ],
+  "wifi_src": [
+    ["6 GHz range (ACMA five-year spectrum outlook 2026-31)", "https://www.acma.gov.au/sites/default/files/2026-11/Five-year%20spectrum%20outlook%202026-31.pdf"],
+    ["5 GHz conditions, LIPD Schedule 1 summary (IPTel)", "https://blog.iptel.com.au/what-is-eirp-eirp-vs-transmit-power"],
+    ["LIPD Class Licence 2025", "https://www.legislation.gov.au/F2025L01047/asmade/2025-09-05/text/original/pdf"]
+  ]
+}
