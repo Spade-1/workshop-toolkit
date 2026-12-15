@@ -347,3 +347,7 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 
 .mc { font-family: ui-monospace, monospace; letter-spacing: 1px; white-space: nowrap; font-size: 13px; }
 .phs { margin: 0; font-size: 18px; line-height: 1.6; }
+
+/* Fiducial markers: white paper previews */
+.mk-prev { background: #fff; border-radius: 10px; padding: 6px; overflow: auto; max-height: 520px; margin-top: 6px; }
+.mk-prev svg { display: block; width: 100%; height: auto; }

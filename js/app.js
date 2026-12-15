@@ -4,7 +4,7 @@
   const GROUPS = [
     { name: 'Cooking', ids: ['cooking'] },
     { name: 'Threads & fasteners', ids: ['taps', 'drillcheck', 'fasteners'] },
-    { name: 'Workshop', ids: ['welding', 'metal', 'knots', 'linux'] },
+    { name: 'Workshop', ids: ['welding', 'metal', 'knots', 'linux', 'markers'] },
     { name: 'Calculators', ids: ['elec', 'trig', 'area', 'convert'] },
     { name: 'Automotive', ids: ['auto', 'autoelec', 'fuel', 'solar', 'tyres'] },
     { name: 'Networking', ids: ['network', 'netrun', 'netguide', 'netsetup', 'netcalc', 'netfault', 'netref'] },
@@ -38,6 +38,7 @@
     netcalc: 'network subnet calculator cidr prefix mask hosts broadcast split vlsm poe budget watts switch',
     netfault: 'network fault finding troubleshoot no internet no link 169.254 ping dns slow drops',
     netref: 'network reference ip cidr private range mask ports port number ssh rdp rtsp https poe 802.3af 802.3at 802.3bt wifi channels 2.4 5 6 ghz dfs',
+    markers: 'fiducial marker aruco apriltag april tag charuco checkerboard scale bar photogrammetry drone photo neo 2 s25 ultra gsd ground sample distance altitude size print a3 qr code perspective homography rectify top down car diagram trace stick gauge metashape realitycapture opencv',
     reselec: 'house mains 230 tps twin earth cable rating breaker circuit conduit fill',
   };
 

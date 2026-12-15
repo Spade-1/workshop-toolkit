@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones pick up changes.
-const VERSION = 'wt-v57';
+const VERSION = 'wt-v58';
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',
@@ -15,6 +15,7 @@ const ASSETS = [
   'js/views/fuel.js',
   'js/views/knots.js',
   'js/views/linux.js',
+  'js/views/markers.js',
   'js/views/metal.js',
   'js/views/netplus.js',
   'js/views/network.js',
@@ -43,6 +44,8 @@ const ASSETS = [
   'data/linux/perms.json',
   'data/linux/procnet.json',
   'data/linux/stuck.json',
+  'data/markers/dicts.json',
+  'data/markers/rectify_script.json',
   'data/metal/catalogue.json',
   'data/network/guide.json',
   'data/network/network.json',

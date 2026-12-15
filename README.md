@@ -9,6 +9,9 @@ Offline, ad-free workshop and handyman reference, built as an installable web ap
 - Automotive table
 - Welding settings: MIG, TIG, stick starting points
 
+## Fiducial markers (added)
+Workshop > Fiducial markers: size rule for a camera and altitude (presets for DJI Neo 2 and Galaxy S25 Ultra), true-size A3/A4/A5 sheets as PDF or SVG (AprilTag, ArUco, ChArUco, checkerboard, scale bar, stick gauge), a car layout, and `tools/marker_rectify.py` (OpenCV) to detect markers and correct perspective. Dictionaries are in `data/markers/dicts.json`, extracted from OpenCV 5.0.
+
 ## V2 (planned)
 - Cutting speed → RPM
 - Bolt grades / identification, screw heads and drives
