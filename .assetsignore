@@ -1,7 +1,0 @@
-wrangler.jsonc
-.assetsignore
-README.md
-tools
-.git
-.github
-node_modules

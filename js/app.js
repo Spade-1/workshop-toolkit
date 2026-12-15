@@ -30,7 +30,7 @@
     tyres: 'tyre tire size speedo load index speed rating fitment stud pattern pcd centre bore offset',
     radio: 'radio uhf cb channel 40 18 10 29 emergency 5 35 repeater duplex 27mhz hf fm am station frequency callsign abc triple j amateur ham callsign foundation band 2m 70cm 40m repeater allocation spectrum wifi gps marine airband dab faq band plan calling frequency 146.500 439.000 wicen emergency avoid beacon satellite 123.45 126.7 121.5 sydney tower atis air traffic control licence level grey repeater list vk2 tone offset ctcss dmr hf guide propagation ft8 sota wicen using the bands antenna dipole yagi vertical collinear j-pole discone swr coax icom id-4100a d-star',
     linux: 'linux terminal command line bash shell cd ls pwd rm kill vim nano less man ssh ctrl stuck frozen exit quit stop back up folder directory sudo pid',
-    knots: 'knot knots bowline hitch lashing rope climbing rescue prusik munter figure eight clove sheet bend whipping unconfirmed',
+    knots: 'knot knots bowline hitch lashing rope climbing rescue prusik munter figure eight clove sheet bend whipping',
     network: 'network networking ethernet rj45 rj 45 termination terminate crimp diagram pinout wiring colour code t568a t568b 568a 568b 568 crossover straight through patch lead krone 110 punch down keystone jack wall socket cat5e cat6 cable lan',
     netrun: 'network cable run runs length distance how far maximum metres cat5 cat5e cat6 cat6a cat8 ethernet speed 100 m',
     netguide: 'network guide basics beginner intermediate router switch access point modem nbn ip address subnet mask gateway dns dhcp vlan firewall nat vpn poe wifi',

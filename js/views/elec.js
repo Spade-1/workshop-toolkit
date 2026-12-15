@@ -374,64 +374,118 @@
     drawLoads(); go();
   }
 
-  // ---------- Resistor colour code
+  // ---------- Resistor colour code (4, 5 and 6 band)
   const RC = [['black', '#111', 0], ['brown', '#7a4a1e', 1], ['red', '#d22', 2], ['orange', '#f08a12', 3], ['yellow', '#f2d30c', 4], ['green', '#1f9e3a', 5], ['blue', '#1f5fd1', 6], ['violet', '#8a3fc7', 7], ['grey', '#8b8b8b', 8], ['white', '#f4f4f4', 9]];
   const MULT = [...RC.map(([n, c, d]) => [n, c, 10 ** d]), ['gold', '#c9a227', 0.1], ['silver', '#c0c0c0', 0.01]];
   const TOL = [['brown', '#7a4a1e', '±1%'], ['red', '#d22', '±2%'], ['green', '#1f9e3a', '±0.5%'], ['blue', '#1f5fd1', '±0.25%'], ['violet', '#8a3fc7', '±0.1%'], ['grey', '#8b8b8b', '±0.05%'], ['gold', '#c9a227', '±5%'], ['silver', '#c0c0c0', '±10%']];
+  // 6th band, ppm per kelvin. Values vary slightly between makers; these are the common IEC 60062 set.
+  const TC = [['black', '#111', 250], ['brown', '#7a4a1e', 100], ['red', '#d22', 50], ['orange', '#f08a12', 15], ['yellow', '#f2d30c', 25], ['green', '#1f9e3a', 20], ['blue', '#1f5fd1', 10], ['violet', '#8a3fc7', 5], ['grey', '#8b8b8b', 1]];
+  const RDEF = { 4: ['yellow', 'violet', 'red', 'gold'], 5: ['yellow', 'violet', 'black', 'brown', 'brown'], 6: ['yellow', 'violet', 'black', 'brown', 'brown', 'brown'] };
   function rcc($el) {
-    const st = WT.store.get('elec.rcc', { n: 4, b: ['yellow', 'violet', 'red', 'gold', 'gold'], val: '' });
-    $el.innerHTML = `<p class="intro">Tap a band colour, or type a value to get the bands. Read with the tolerance band (gold/silver, often spaced apart) on the right.</p>
-      <div id="rs"></div>${WT.chips([{ key: '4', label: '4 band' }, { key: '5', label: '5 band (precision)' }], String(st.n)).replace('class="chips"', 'class="chips small"')}
+    let st = WT.store.get('elec.rcc2', { n: 4, b: RDEF[4] });
+    if (!RDEF[st.n] || !Array.isArray(st.b) || st.b.length !== st.n) st = { n: 4, b: RDEF[4] };
+    $el.innerHTML = `<p class="intro">Tap a band colour, or type a value to get the bands. Read with the tolerance band (gold/silver, often spaced apart) on the right. 6-band parts add a temperature coefficient band.</p>
+      <div id="rs"></div>${WT.chips([{ key: '4', label: '4 band' }, { key: '5', label: '5 band' }, { key: '6', label: '6 band (temp. coeff.)' }], String(st.n)).replace('class="chips"', 'class="chips small"')}
       <form class="calc" onsubmit="return false"><div id="bands"></div>
       <label>Or type a value (e.g. 4k7, 220, 1M)<input id="rv" autocomplete="off"></label></form><div id="ro"></div>`;
     const $ = (id) => $el.querySelector('#' + id);
+    const dg = () => (st.n === 4 ? 2 : 3);
     const opts = (L, sel) => L.map(([n]) => `<option value="${n}"${n === sel ? ' selected' : ''}>${n}</option>`).join('');
-    function bandLists() { const d = st.n === 4 ? 2 : 3; return [...Array(d).fill(RC), MULT, TOL]; }
-    function bandNames() { return st.n === 4 ? ['1st digit', '2nd digit', 'Multiplier', 'Tolerance'] : ['1st digit', '2nd digit', '3rd digit', 'Multiplier', 'Tolerance']; }
+    function lists() { const L = [...Array(dg()).fill(RC), MULT, TOL]; if (st.n === 6) L.push(TC); return L; }
+    function names() { const N = st.n === 4 ? ['1st digit', '2nd digit'] : ['1st digit', '2nd digit', '3rd digit']; N.push('Multiplier', 'Tolerance'); if (st.n === 6) N.push('Temp. coeff.'); return N; }
     function draw() {
-      const L = bandLists(), sel = st.b.slice(0, L.length - 1).concat([st.b[4] || 'gold']);
-      const cols = sel.map((n, i) => (L[i].find((x) => x[0] === n) || L[i][0])[1]);
-      const xs = st.n === 4 ? [95, 125, 155, 205] : [90, 115, 140, 165, 210];
+      const L = lists();
+      const cols = st.b.map((n, i) => (L[i].find((x) => x[0] === n) || L[i][0])[1]);
+      const xs = { 4: [95, 125, 155, 205], 5: [90, 115, 140, 165, 210], 6: [85, 105, 125, 145, 185, 207] }[st.n];
       $('rs').innerHTML = `<svg class="geo" viewBox="0 0 300 80" role="img"><title>Resistor</title><line x1="10" y1="40" x2="290" y2="40" stroke="var(--muted)" stroke-width="3"/>
-        <rect x="70" y="18" width="160" height="44" rx="18" fill="#d9c49a"/>${cols.map((c, i) => `<rect x="${xs[i]}" y="18" width="12" height="44" fill="${c}" stroke="#0004"/>`).join('')}</svg>`;
-      return sel;
+        <rect x="70" y="18" width="160" height="44" rx="18" fill="#d9c49a"/>${cols.map((c, i) => `<rect x="${xs[i]}" y="18" width="${st.n === 6 ? 10 : 12}" height="44" fill="${c}" stroke="#0004"/>`).join('')}</svg>`;
     }
     function bandsUI() {
-      const L = bandLists(), N = bandNames(), sel = draw();
-      $('bands').innerHTML = `<div class="gform">${L.map((list, i) => `<div class="gf"><label>${N[i]}</label><select data-i="${i}">${opts(list, sel[i])}</select></div>`).join('')}</div>`;
+      const L = lists(), N = names(); draw();
+      $('bands').innerHTML = `<div class="gform">${L.map((list, i) => `<div class="gf"><label>${N[i]}</label><select data-i="${i}">${opts(list, st.b[i])}</select></div>`).join('')}</div>`;
     }
     function read() {
-      const L = bandLists(), sel = draw(), d = st.n === 4 ? 2 : 3;
-      const digits = sel.slice(0, d).map((n) => RC.find((x) => x[0] === n)[2]).join('');
-      const mult = MULT.find((x) => x[0] === sel[d])[2], tol = TOL.find((x) => x[0] === sel[d + 1]);
+      draw();
+      const d = dg();
+      const digits = st.b.slice(0, d).map((n) => RC.find((x) => x[0] === n)[2]).join('');
+      const mult = MULT.find((x) => x[0] === st.b[d])[2], tol = TOL.find((x) => x[0] === st.b[d + 1]);
       const R = +digits * mult;
-      $('ro').innerHTML = `<div class="out">${row('Value', `<b class="acc">${si(R, 'Ω', 4)}</b> ${tol ? tol[2] : ''}`, 'hl')}</div>${work([`${sel.slice(0, d).join(' – ')} = ${digits}`, `× ${sel[d]} (${mult}) = ${si(R, 'Ω', 4)}`])}`;
-      void L;
+      const tc = st.n === 6 ? TC.find((x) => x[0] === st.b[d + 2]) : null;
+      const lines = [`${st.b.slice(0, d).join(' – ')} = ${digits}`, `× ${st.b[d]} (${mult}) = ${si(R, 'Ω', 4)}`];
+      if (tol) lines.push(`Tolerance ${st.b[d + 1]} = ${tol[2]}, so ${si(R * (1 - parseFloat(tol[2].slice(1)) / 100), 'Ω', 4)} to ${si(R * (1 + parseFloat(tol[2].slice(1)) / 100), 'Ω', 4)}`);
+      if (tc) lines.push(`Temp. coeff. ${st.b[d + 2]} = ${tc[2]} ppm/K (about ${sig(R * tc[2] * 1e-6 * 50, 3)} Ω change over 50 K)`);
+      $('ro').innerHTML = `<div class="out">${row('Value', `<b class="acc">${si(R, 'Ω', 4)}</b> ${tol ? tol[2] : ''}`, 'hl')}${tc ? row('Temp. coeff.', `${tc[2]} ppm/K`) : ''}</div>${work(lines)}`;
     }
     function fromValue() {
       const v = parseSI($('rv').value); if (!v) return;
-      const d = st.n === 4 ? 2 : 3;
+      const d = dg();
       let e = Math.floor(Math.log10(v)) - (d - 1); let m = Math.round(v / 10 ** e);
       if (m >= 10 ** d) { m /= 10; e += 1; }
       if (e < -2 || e > 9) { $('ro').innerHTML = `<div class="out">${row('Out of range', 'use 0.1 Ω to 999 MΩ')}</div>`; return; }
       const ds = String(m).padStart(d, '0').split('').map((c) => RC[+c][0]);
       const mn = e >= 0 ? RC[e][0] : e === -1 ? 'gold' : 'silver';
-      st.b = st.n === 4 ? [ds[0], ds[1], mn, 'gold', 'gold'] : [ds[0], ds[1], ds[2], mn, 'brown'];
+      const keep = st.b.slice(d + 1);
+      st.b = [...ds, mn, ...keep];
       bandsUI(); read();
       if (Math.abs(m * 10 ** e - v) / v > 1e-6) $('ro').insertAdjacentHTML('beforeend', `<p class="foot">Rounded to ${d} significant figures – nearest E-series part may differ.</p>`);
     }
-    const save = () => WT.store.set('elec.rcc', st);
-    $('bands').addEventListener('change', (e) => { const i = +e.target.dataset.i; const d = st.n === 4 ? 2 : 3; if (i === d + 1) st.b[4] = e.target.value; else st.b[i] = e.target.value; save(); read(); });
+    const save = () => WT.store.set('elec.rcc2', st);
+    $('bands').addEventListener('change', (e) => { st.b[+e.target.dataset.i] = e.target.value; save(); read(); });
     $el.querySelector('.chips').addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return; st.n = +b.dataset.k;
       $el.querySelectorAll('.chips .chip').forEach((c) => c.setAttribute('aria-selected', c.dataset.k === b.dataset.k));
-      st.b = st.n === 4 ? ['yellow', 'violet', 'red', 'gold', 'gold'] : ['yellow', 'violet', 'black', 'brown', 'brown']; save(); bandsUI(); read();
+      st.b = RDEF[st.n].slice(); save(); bandsUI(); read();
     });
     $('rv').addEventListener('input', () => { fromValue(); save(); });
     bandsUI(); read();
   }
 
-  const TABS = [{ key: 'virp', label: 'V I R P' }, { key: 'vdrop', label: 'Voltage drop' }, { key: 'combo', label: 'Series / parallel' }, { key: 'led', label: 'LED resistor' }, { key: 'bat', label: 'Battery' }, { key: 'rcc', label: 'Resistor colours' }];
+  // ---------- SMD resistor codes (3-digit, 4-digit, R notation, EIA-96)
+  const E96 = [100, 102, 105, 107, 110, 113, 115, 118, 121, 124, 127, 130, 133, 137, 140, 143, 147, 150, 154, 158, 162, 165, 169, 174, 178, 182, 187, 191, 196, 200, 205, 210, 215, 221, 226, 232, 237, 243, 249, 255, 261, 267, 274, 280, 287, 294, 301, 309, 316, 324, 332, 340, 348, 357, 365, 374, 383, 392, 402, 412, 422, 432, 442, 453, 464, 475, 487, 499, 511, 523, 536, 549, 562, 576, 590, 604, 619, 634, 649, 665, 681, 698, 715, 732, 750, 768, 787, 806, 825, 845, 866, 887, 909, 931, 953, 976];
+  const E96M = { Z: 0.001, Y: 0.01, R: 0.01, X: 0.1, S: 0.1, A: 1, B: 10, H: 10, C: 100, D: 1000, E: 10000, F: 100000 };
+  const close = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a), Math.abs(b), 1e-12);
+  function decodeSMD(raw) {
+    const t = raw.trim().toUpperCase().replace(/\s+/g, '');
+    let m;
+    if (/^0+$/.test(t) && t.length >= 1) return { R: 0, how: 'zero-ohm link', tol: '' };
+    if ((m = t.match(/^(\d\d)([ZYRXSABHCDEF])$/)) && +m[1] >= 1 && +m[1] <= 96) { const base = E96[+m[1] - 1]; return { R: base * E96M[m[2]], how: `EIA-96: code ${m[1]} = ${base}, letter ${m[2]} = × ${E96M[m[2]]}`, tol: '±1%' }; }
+    if ((m = t.match(/^(\d*)R(\d*)$/)) && (m[1] || m[2])) return { R: parseFloat(`${m[1] || 0}.${m[2] || 0}`), how: `R marks the decimal point: ${m[1] || 0}.${m[2] || 0} Ω`, tol: m[1] + m[2] ? (`${m[1]}${m[2]}`.length >= 3 ? '±1% (4-char)' : '±5% (3-char)') : '' };
+    if ((m = t.match(/^(\d{2})(\d)$/))) return { R: +m[1] * 10 ** +m[2], how: `3 digits: ${m[1]} × 10^${m[2]}`, tol: '±5% (usually)' };
+    if ((m = t.match(/^(\d{3})(\d)$/))) return { R: +m[1] * 10 ** +m[2], how: `4 digits: ${m[1]} × 10^${m[2]}`, tol: '±1% (usually)' };
+    return null;
+  }
+  function encodeSMD(v) {
+    const out = [];
+    for (let e = 0; e <= 9; e++) { const m = v / 10 ** e; if (Number.isInteger(+m.toPrecision(12)) && m >= 10 && m <= 99) { out.push(['3-digit', `${Math.round(m)}${e}`]); break; } }
+    for (let e = 0; e <= 9; e++) { const m = v / 10 ** e; if (Number.isInteger(+m.toPrecision(12)) && m >= 100 && m <= 999) { out.push(['4-digit', `${Math.round(m)}${e}`]); break; } }
+    if (v < 100 && !Number.isInteger(+v.toPrecision(12))) { const s = String(+v.toPrecision(3)); out.push(['R notation', s.replace('0.', 'R').replace('.', 'R')]); }
+    else if (v < 10) out.push(['R notation', `${Math.round(v)}R0`]);
+    for (const L of ['Z', 'Y', 'X', 'A', 'B', 'C', 'D', 'E', 'F']) { const base = v / E96M[L]; const i = E96.findIndex((x) => close(x, base)); if (i >= 0) { out.push(['EIA-96 (1%)', `${String(i + 1).padStart(2, '0')}${L}`]); break; } }
+    return out;
+  }
+  function smd($el) {
+    const st = WT.store.get('elec.smd', '');
+    $el.innerHTML = `<p class="intro">Type the code printed on a surface-mount resistor to get its value, or type a value to get the code. Examples: 103, 4R7, 1002, 01C.</p>
+      <form class="calc" onsubmit="return false"><label>Code or value<input id="sv" autocomplete="off" value="${esc(st)}"></label></form><div id="so"></div>
+      <p class="foot">3 digits = two digits then a power of ten (±5% parts). 4 digits = three digits then a power of ten (±1% parts). R is the decimal point. Two digits plus a letter is EIA-96 (±1%): the number picks a value from the E96 list and the letter is the multiplier. Tolerance is the usual one for that style, not printed on the part.</p>`;
+    const go = () => {
+      const t = $el.querySelector('#sv').value.trim(); WT.store.set('elec.smd', t);
+      const $o = $el.querySelector('#so'); if (!t) { $o.innerHTML = ''; return; }
+      const val = parseSI(t);
+      const looksCode = /^\d{3,4}$/.test(t) || /^\d*R\d*$/i.test(t) || /^\d\d[A-Za-z]$/.test(t) || /^0+$/.test(t);
+      if (looksCode) {
+        const d = decodeSMD(t);
+        if (d) { $o.innerHTML = `<div class="out">${row('Value', `<b class="acc">${d.R < 1 && d.R > 0 ? sig(d.R, 3) + ' Ω' : si(d.R, 'Ω', 4)}</b>`, 'hl')}${d.tol ? row('Usual tolerance', esc(d.tol)) : ''}</div>${work([esc(d.how)])}${/^\d+$/.test(t) && val ? `<p class="foot">Read as a code. If ${esc(t)} is a value in ohms, its code is ${encodeSMD(val).map(([k, c]) => `${esc(c)} (${esc(k)})`).join(', ') || 'not a standard one'}.</p>` : ''}`; return; }
+      }
+      if (val) {
+        const codes = encodeSMD(val);
+        $o.innerHTML = `<div class="out">${row('Value', `<b class="acc">${val < 1 ? sig(val, 3) + ' Ω' : si(val, 'Ω', 4)}</b>`, 'hl')}${codes.length ? codes.map(([k, c]) => row(k, `<b>${esc(c)}</b>`)).join('') : row('Code', 'no standard 3, 4 or EIA-96 code for this value')}</div>`; return;
+      }
+      $o.innerHTML = `<div class="out">${row('Not recognised', 'try 103, 4R7, 1002, 01C or 4.7k')}</div>`;
+    };
+    $el.querySelector('#sv').addEventListener('input', go); go();
+  }
+  const TABS = [{ key: 'virp', label: 'V I R P' }, { key: 'vdrop', label: 'Voltage drop' }, { key: 'combo', label: 'Series / parallel' }, { key: 'led', label: 'LED resistor' }, { key: 'bat', label: 'Battery' }, { key: 'rcc', label: 'Resistor colours' }, { key: 'smd', label: 'SMD codes' }];
   async function elec() {
     WT.setHeader('Electrical calculators', true);
     let tab = WT.store.get('elec.tab', 'virp');
@@ -439,7 +493,7 @@
     const $p = WT.$view.querySelector('#pane');
     async function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      await ({ virp, vdrop, combo, led, bat: battery, rcc })[tab]($p);
+      await ({ virp, vdrop, combo, led, bat: battery, rcc, smd })[tab]($p);
     }
     WT.$view.querySelector('.chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('elec.tab', tab); render(); });
     await render();

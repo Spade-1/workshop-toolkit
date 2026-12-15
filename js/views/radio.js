@@ -184,6 +184,56 @@
       <p class="foot">${esc(ID.foot)}</p>`;
   }
 
+  // ---- Antenna length calculator (free-space wavelength, end-effect factor, coax velocity factor)
+  const lenFmt = (m) => (m >= 1 ? `${+m.toFixed(3)} m` : `${+(m * 100).toFixed(1)} cm`);
+  function antcalc($el) {
+    const st = WT.store.get('radio.ac', { f: '146.5', k: '0.95', vf: '0.66' });
+    const picks = [['3.6', '80 m'], ['7.1', '40 m'], ['14.2', '20 m'], ['27.185', 'CB'], ['146.5', '2 m'], ['439', '70 cm'], ['477', 'UHF CB']];
+    $el.innerHTML = `<p class="intro">Starting lengths for simple antennas from the frequency. Cut long and trim while watching SWR: the real length depends on wire or tube thickness, height and nearby metal.</p>
+      <label class="clab">Frequency</label>${WT.chips(picks.map(([f, l]) => ({ key: f, label: `${l} · ${f}` })), '').replace('class="chips"', 'class="chips small" id="acp"')}
+      <form class="calc" onsubmit="return false"><label>Frequency (MHz)<input id="acf" inputmode="decimal" value="${esc(st.f)}"></label>
+      <label>End-effect factor for wire or tube (typically 0.95)<input id="ack" inputmode="decimal" value="${esc(st.k)}"></label>
+      <label>Coax velocity factor (solid PE 0.66, foam PE about 0.80–0.85; check the cable data)<input id="acv" inputmode="decimal" value="${esc(st.vf)}"></label></form><div id="aco"></div>
+      <p class="foot">Wavelength = 299.79 ÷ frequency in MHz. Wire and tube elements are electrically longer than their physical length, so the end-effect factor shortens them. A full-wave loop is about 1.022 wavelengths. Radials for a quarter-wave or 5/8 vertical should each be at least the quarter-wave length. Not a substitute for an antenna analyser.</p>`;
+    const $ = (id) => $el.querySelector('#' + id);
+    function calc() {
+      const f = parseFloat($('acf').value), k = parseFloat($('ack').value), vf = parseFloat($('acv').value);
+      WT.store.set('radio.ac', { f: $('acf').value, k: $('ack').value, vf: $('acv').value });
+      if (!(f > 0)) { $('aco').innerHTML = ''; return; }
+      const L = 299.792458 / f, kk = k > 0 && k <= 1 ? k : 0.95, v = vf > 0 && vf <= 1 ? vf : 0.66;
+      $('aco').innerHTML = `<div class="out">${row('Wavelength', `<b class="acc">${lenFmt(L)}</b>`, 'hl')}
+        ${row('Half-wave dipole, total wire', lenFmt(kk * L / 2))}${row('Each dipole leg', lenFmt(kk * L / 4))}
+        ${row('Quarter-wave vertical (radiator)', lenFmt(kk * L / 4))}${row('Each radial (at least)', lenFmt(kk * L / 4))}
+        ${row('5/8-wave vertical (radiator)', lenFmt(kk * L * 0.625))}${row('Full-wave loop, total wire', lenFmt(L * 1.022))}
+        ${row('Quarter-wave of coax (stub or match)', lenFmt(v * L / 4))}${row('Half-wave of coax (1:1 repeat)', lenFmt(v * L / 2))}</div>
+        ${`<div class="work"><p>λ = 299.79 ÷ ${f} = ${lenFmt(L)}</p><p>Dipole = ${kk} × λ ÷ 2 = ${lenFmt(kk * L / 2)}</p><p>Coax ¼λ = ${v} × λ ÷ 4 = ${lenFmt(v * L / 4)}</p></div>`}`;
+    }
+    ['acf', 'ack', 'acv'].forEach((id) => $(id).addEventListener('input', calc));
+    $('acp').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; $('acf').value = b.dataset.k; calc(); });
+    calc();
+  }
+
+  // ---- CHIRP CSV export (generic CHIRP format; the ID-4100A imports it through CHIRP)
+  function chirpCsv(list) {
+    const q = (x) => { const t = String(x == null ? '' : x); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const head = 'Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE';
+    const lines = list.map((r, i) => {
+      const note = [r[4] ? '' : 'TONE NOT LISTED - check before use', r[9] === 'low' ? 'to check' : '', r[6]].filter(Boolean).join('; ');
+      return [i, r[0], r[2].toFixed(6), r[3] < 0 ? '-' : '+', Math.abs(r[3]).toFixed(6), r[4] ? 'Tone' : '', r[4] || '88.5', '88.5', '023', 'NN', '023', 'Tone->Tone', 'FM', '5.00', '', '', note, '', '', '', ''].map(q).join(',');
+    });
+    return [head, ...lines].join('\r\n') + '\r\n';
+  }
+  function exportBox(rows) {
+    const dig = (r) => /D-STAR|DMR|DV|C4FM|Fusion/i.test(r[5] || '');
+    const usable = rows.filter((r) => r[3] !== null && !dig(r));
+    const skipped = rows.length - usable.length;
+    const noTone = usable.filter((r) => !r[4]).length;
+    const over = [2, 70].filter((b) => usable.filter((r) => r[1] === b).length > 100);
+    return { usable, html: `<h2 class="group">Export to your radio</h2><div class="card"><p class="intro">Download these ${usable.length} analogue repeaters as a CHIRP CSV, then open it in CHIRP and upload to the ID-4100A. It follows the filters above, so pick an area and band first.</p>
+      ${row('To export', String(usable.length))}${skipped ? row('Left out', `${skipped} (D-STAR/DMR, or offset not listed)`) : ''}${noTone ? row('No tone listed', `${noTone} – marked in the comment column; check before use`) : ''}${over.length ? row('Over the limit', 'the radio holds 100 per band – trim the list') : ''}
+      <button class="btn" id="chirp"${usable.length ? '' : ' disabled'}>Download CHIRP CSV</button></div>` };
+  }
+
   // ---- Repeaters (NSW/ACT, 2 m and 70 cm)
   const fq = (v) => String(+v.toFixed(4)).replace(/^(\d+)$/, '$1.000').replace(/^(\d+\.\d)$/, '$1' + '00').replace(/^(\d+\.\d\d)$/, '$1' + '0');
   function repeaters($el, RP) {
@@ -193,9 +243,11 @@
     const sureTabs = [{ key: 'all', label: 'Everything' }, { key: 'ok', label: 'Better checked' }];
     const rows = RP.rows.filter((r) => (area === 'all' || r[7] === area) && (band === 'all' || String(r[1]) === band) && (sure === 'all' || r[9] !== 'low')).sort((a, b) => a[1] - b[1] || a[2] - b[2]);
     const mk = (id, tabs, cur) => WT.chips(tabs, cur).replace('class="chips"', `class="chips small" id="${id}"`);
+    const EXP = exportBox(rows);
     const head = (r) => `${r[3] === null ? 'offset not listed' : (r[3] < 0 ? '−' : '+') + Math.abs(r[3]) + ' MHz'} · ${r[4] ? r[4] + ' Hz' : 'tone not listed'}${r[5] ? ' · ' + esc(r[5]) : ''}`;
     $el.innerHTML = `<p class="intro">Repeaters on 2 m and 70 cm across NSW and the ACT. Output is what you listen on; set the offset and tone, and the radio finds the input. Foundation can use all of them (10 W).</p>
       <label class="clab">Area</label>${mk('rpa', areaTabs, area)}<label class="clab">Band</label>${mk('rpb', bandTabs, band)}<label class="clab">Show</label>${mk('rps', sureTabs, sure)}
+      ${EXP.html}
       <h2 class="group">${rows.length} repeater${rows.length === 1 ? '' : 's'} – tap for details</h2>
       <ul class="list wrap" id="rpl">${rows.map((r) => {
         const inp = r[3] === null ? null : r[2] + r[3];
@@ -205,6 +257,10 @@
       <p class="foot">Source: ${esc(RP.asof)}. A subset, not every repeater: the WIA file has no mode column, and some rows were checked against RepeaterBook and club pages. Rows badged "to check" came from the WIA file alone, or sources disagree. A blank tone means the directory lists none, which is not proof there isn't one. 70 cm offsets are −5, −5.4 or −7 MHz and vary by repeater. D-STAR and DMR need the right radio set-up.
         ${link('https://www.wia.org.au/members/repeaters/data', 'WIA repeater data')} · ${link('https://www.repeaterbook.com/row_repeaters/Display_SS.php?state_id=AU', 'RepeaterBook')} · ${link('https://arnsw.org.au/dural-facilities', 'ARNSW Dural')}.</p>`;
     expandable($el.querySelector('#rpl'));
+    $el.querySelector('#chirp').addEventListener('click', () => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([chirpCsv(EXP.usable)], { type: 'text/csv' })); a.download = 'repeaters-chirp.csv';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
     const wire = (id, key) => $el.querySelector('#' + id).addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; WT.store.set(key, b.dataset.k); repeaters($el, RP); });
     wire('rpa', 'radio.rp.area'); wire('rpb', 'radio.rp.band'); wire('rps', 'radio.rp.sure');
   }
@@ -249,7 +305,7 @@
     expandable($el.querySelector('#fq'));
   }
 
-  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'rp', label: 'Repeaters' }, { key: 'us', label: 'Using the bands' }, { key: 'hf', label: 'HF guide' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ic', label: 'ID-4100A' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
+  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'rp', label: 'Repeaters' }, { key: 'us', label: 'Using the bands' }, { key: 'hf', label: 'HF guide' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ac', label: 'Antenna calc' }, { key: 'ic', label: 'ID-4100A' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
   async function radio() {
     WT.setHeader('Radio', true);
     const [R, S, AL, BP, AB, AN, ID, RP, US, HF] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id4100.json'), WT.load('data/radio/repeaters.json'), WT.load('data/radio/using.json'), WT.load('data/radio/hf.json')]);
@@ -258,7 +314,7 @@
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ic: () => id4100($p, ID), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
+      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ac: () => antcalc($p), ic: () => id4100($p, ID), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
     }
     WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); render(); });
     render();
