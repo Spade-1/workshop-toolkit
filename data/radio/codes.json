@@ -1,0 +1,53 @@
+{
+  "phonetic": {
+    "intro": "The international spelling alphabet, used on the radio to spell callsigns, names and places so they can't be confused on a weak or noisy signal. Say each word clearly; the letter is the first sound.",
+    "letters": [
+      ["A", "Alfa", "AL-fah"], ["B", "Bravo", "BRAH-voh"], ["C", "Charlie", "CHAR-lee"], ["D", "Delta", "DELL-tah"], ["E", "Echo", "ECK-oh"],
+      ["F", "Foxtrot", "FOKS-trot"], ["G", "Golf", "GOLF"], ["H", "Hotel", "hoh-TELL"], ["I", "India", "IN-dee-ah"], ["J", "Juliett", "JEW-lee-ETT"],
+      ["K", "Kilo", "KEY-loh"], ["L", "Lima", "LEE-mah"], ["M", "Mike", "MIKE"], ["N", "November", "no-VEM-ber"], ["O", "Oscar", "OSS-kah"],
+      ["P", "Papa", "pah-PAH"], ["Q", "Quebec", "keh-BECK"], ["R", "Romeo", "ROW-me-oh"], ["S", "Sierra", "see-AIR-rah"], ["T", "Tango", "TANG-go"],
+      ["U", "Uniform", "YOU-nee-form"], ["V", "Victor", "VIK-tah"], ["W", "Whiskey", "WISS-key"], ["X", "X-ray", "ECKS-ray"], ["Y", "Yankee", "YANG-key"], ["Z", "Zulu", "ZOO-loo"]
+    ],
+    "digits": [["0", "Zero"], ["1", "One"], ["2", "Two"], ["3", "Three"], ["4", "Four"], ["5", "Five"], ["6", "Six"], ["7", "Seven"], ["8", "Eight"], ["9", "Nine (some say 'niner')"]],
+    "tips": [
+      ["Callsigns", "Say each character in order: VK2XYZ is 'Victor Kilo Two X-ray Yankee Zulu'. Digits are said as plain numbers."],
+      ["When to use it", "Use it when the signal is weak, the band is noisy, or you are asked to repeat. On a clear local repeater, many operators just say the callsign normally, then spell it if asked."],
+      ["Stick to the standard words", "Made-up words (such as 'sugar' or 'london') are common on air, but the standard words are understood by everyone, including overseas stations."],
+      ["Say it, don't shout it", "Slow down and pause between words rather than raising your voice."],
+      ["Zero, not 'oh'", "Say 'zero' for 0 so it isn't mistaken for the letter O."],
+      ["Frequencies", "Say each digit, with 'decimal' or 'point' for the dot: 146.500 is 'one four six decimal five'."]
+    ],
+    "example": "VK2XYZ",
+    "src": "ITU radiotelephony spelling alphabet (ICAO and ITU spellings: Alfa, Juliett). Pronunciation guides are the usual English ones."
+  },
+  "morse": {
+    "intro": "International Morse code (ITU). Each character is a pattern of short signals (dit) and long signals (dah). Learn it by sound, not by looking at dots and dashes: the 'sounds like' column is how it should sound in your head. Morse is not required for any Australian amateur licence, but it is still used on HF and for beacons and repeater identification.",
+    "timing": [
+      ["Dit (short)", "1 unit"], ["Dah (long)", "3 units"], ["Gap inside a character", "1 unit"], ["Gap between characters", "3 units"], ["Gap between words", "7 units"],
+      ["Unit length", "1200 ÷ speed in words per minute = milliseconds. 12 WPM is 100 ms; 20 WPM is 60 ms."]
+    ],
+    "letters": [
+      ["A", ".-"], ["B", "-..."], ["C", "-.-."], ["D", "-.."], ["E", "."], ["F", "..-."], ["G", "--."], ["H", "...."], ["I", ".."], ["J", ".---"],
+      ["K", "-.-"], ["L", ".-.."], ["M", "--"], ["N", "-."], ["O", "---"], ["P", ".--."], ["Q", "--.-"], ["R", ".-."], ["S", "..."], ["T", "-"],
+      ["U", "..-"], ["V", "...-"], ["W", ".--"], ["X", "-..-"], ["Y", "-.--"], ["Z", "--.."]
+    ],
+    "digits": [["1", ".----"], ["2", "..---"], ["3", "...--"], ["4", "....-"], ["5", "....."], ["6", "-...."], ["7", "--..."], ["8", "---.."], ["9", "----."], ["0", "-----"]],
+    "punct": [[".", ".-.-.-"], [",", "--..--"], ["?", "..--.."], ["/", "-..-."], ["=", "-...-"], ["+", ".-.-."], ["-", "-....-"], ["'", ".----."], ["(", "-.--."], [")", "-.--.-"], [":", "---..."], ["\"", ".-..-."], ["@", ".--.-."]],
+    "prosigns": [
+      ["AR", ".-.-.", "End of message"], ["SK", "...-.-", "End of contact (silent key)"], ["BT", "-...-", "Break, new paragraph (same as =)"], ["KN", "-.--.", "Over: only the station called should reply"],
+      ["K", "-.-", "Over: go ahead, anyone"], ["AS", ".-...", "Wait, stand by"], ["CT", "-.-.-", "Start of transmission"], ["SOS", "...---...", "Distress (sent as one run-together signal)"], ["Error", "........", "Eight or more dits: mistake, start the word again"]
+    ],
+    "abbr": [
+      ["CQ", "General call: any station reply"], ["DE", "From (this is)"], ["73", "Best regards"], ["88", "Love and kisses"], ["R", "Received OK"], ["TNX / TKS", "Thanks"], ["RST", "Readability, strength, tone report. 599 is the best"],
+      ["QTH", "Location"], ["QRZ", "Who is calling me?"], ["QSL", "I confirm / message received"], ["QRM", "Man-made interference"], ["QRN", "Natural noise (static)"], ["QSB", "Signal fading"], ["QRP", "Low power"], ["QRT", "I am closing down"], ["QSY", "Change frequency"]
+    ],
+    "learn": [
+      ["Learn by sound", "Think 'dah-di-dit' for B, not 'dash dot dot dot'. Count the sounds, not the symbols."],
+      ["Send fast, space wide (Farnsworth)", "Play each character at 15–20 WPM but leave longer gaps between characters, so you recognise whole sounds instead of counting."],
+      ["Short and often", "10–15 minutes a day beats an hour once a week."],
+      ["Order", "Learn a few characters at a time (for example K, M, R, S, U, A, P, T), practise until you recognise them instantly, then add more. Letters first, then numbers, then prosigns."],
+      ["Later", "Writing a message and hearing it sent back as Morse, and decoding what you hear, is planned as a later addition to this page."]
+    ],
+    "src": "ITU-R M.1677-1 International Morse code. Prosigns and abbreviations are the common amateur usage."
+  }
+}

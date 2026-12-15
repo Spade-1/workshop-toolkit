@@ -234,6 +234,46 @@
       <button class="btn" id="chirp"${usable.length ? '' : ' disabled'}>Download CHIRP CSV</button></div>` };
   }
 
+  // ---- Phonetic alphabet and Morse code (data/radio/codes.json)
+  const sound = (pat) => pat.split('').map((c, i, a) => (c === '.' ? (i === a.length - 1 ? 'dit' : 'di') : 'dah')).join('-');
+  const pat = (p) => `<span class="mc" aria-label="${esc(p)}">${p.split('').map((c) => (c === '.' ? '●' : '▬')).join('')}</span>`;
+  function phonetic($el, C) {
+    const P = C.phonetic;
+    const map = {}; P.letters.forEach(([l, w]) => { map[l] = w; }); P.digits.forEach(([d, w]) => { map[d] = w.split(' ')[0]; });
+    const st = WT.store.get('radio.ph', P.example);
+    $el.innerHTML = `<p class="intro">${esc(P.intro)}</p>
+      <h2 class="group">Spell it out</h2>
+      <form class="calc" onsubmit="return false"><label>Type a callsign, name or place<input id="phi" autocomplete="off" autocapitalize="characters" value="${esc(st)}"></label></form><div id="pho"></div>
+      <h2 class="group">Letters</h2>
+      <table class="tbl"><thead><tr><th>Letter</th><th>Say</th><th>Sounds like</th></tr></thead><tbody>${P.letters.map(([l, w, s2]) => `<tr><td><b>${l}</b></td><td>${esc(w)}</td><td>${esc(s2)}</td></tr>`).join('')}</tbody></table>
+      <h2 class="group">Numbers</h2>
+      <table class="tbl"><thead><tr><th>Digit</th><th>Say</th></tr></thead><tbody>${P.digits.map(([d, w]) => `<tr><td><b>${d}</b></td><td>${esc(w)}</td></tr>`).join('')}</tbody></table>
+      <h2 class="group">Using it</h2><ul class="list wrap" id="pht">${P.tips.map(([h, b]) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(h)}</span></button><div class="item-body" hidden><p class="intro">${esc(b)}</p></div></li>`).join('')}</ul>
+      <p class="foot">${esc(P.src)}</p>`;
+    expandable($el.querySelector('#pht'));
+    const go = () => {
+      const t = $el.querySelector('#phi').value; WT.store.set('radio.ph', t);
+      const words = t.toUpperCase().split('').map((c) => (c === ' ' ? '/' : map[c] || '')).filter(Boolean);
+      $el.querySelector('#pho').innerHTML = words.length ? `<div class="out"><p class="phs">${words.map((w) => (w === '/' ? '<br>' : `<b>${esc(w)}</b>`)).join(' ')}</p></div>` : '';
+    };
+    $el.querySelector('#phi').addEventListener('input', go); go();
+  }
+  function morse($el, C) {
+    const M = C.morse;
+    const tbl = (head, rows) => `<table class="tbl wrapl"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+    const crow = ([c, p]) => `<tr><td><b>${esc(c)}</b></td><td>${pat(p)}</td><td>${sound(p)}</td></tr>`;
+    $el.innerHTML = `<p class="intro">${esc(M.intro)}</p>
+      <h2 class="group">Timing</h2>${M.timing.map(([a, b]) => row(esc(a), esc(b))).join('')}
+      <h2 class="group">Letters</h2>${tbl(['Letter', 'Pattern', 'Sounds like'], M.letters.map(crow))}
+      <h2 class="group">Numbers</h2>${tbl(['Digit', 'Pattern', 'Sounds like'], M.digits.map(crow))}
+      <h2 class="group">Punctuation</h2>${tbl(['Mark', 'Pattern', 'Sounds like'], M.punct.map(crow))}
+      <h2 class="group">Prosigns</h2><p class="intro">Sent as one run-together signal with no gap between the letters.</p>${tbl(['Sign', 'Pattern', 'Meaning'], M.prosigns.map(([n, p, m]) => `<tr><td><b>${esc(n)}</b></td><td>${pat(p)}</td><td>${esc(m)}</td></tr>`))}
+      <h2 class="group">Common abbreviations</h2>${tbl(['Sent', 'Meaning'], M.abbr.map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`))}
+      <h2 class="group">Learning it</h2><ul class="list wrap" id="mol">${M.learn.map(([h, b]) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(h)}</span></button><div class="item-body" hidden><p class="intro">${esc(b)}</p></div></li>`).join('')}</ul>
+      <p class="foot">${esc(M.src)} ● is a dit and ▬ is a dah.</p>`;
+    expandable($el.querySelector('#mol'));
+  }
+
   // ---- Repeaters (NSW/ACT, 2 m and 70 cm)
   const fq = (v) => String(+v.toFixed(4)).replace(/^(\d+)$/, '$1.000').replace(/^(\d+\.\d)$/, '$1' + '00').replace(/^(\d+\.\d\d)$/, '$1' + '0');
   function repeaters($el, RP) {
@@ -305,16 +345,16 @@
     expandable($el.querySelector('#fq'));
   }
 
-  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'rp', label: 'Repeaters' }, { key: 'us', label: 'Using the bands' }, { key: 'hf', label: 'HF guide' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ac', label: 'Antenna calc' }, { key: 'ic', label: 'ID-4100A' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
+  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'rp', label: 'Repeaters' }, { key: 'us', label: 'Using the bands' }, { key: 'ph', label: 'Phonetic alphabet' }, { key: 'mo', label: 'Morse code' }, { key: 'hf', label: 'HF guide' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ac', label: 'Antenna calc' }, { key: 'ic', label: 'ID-4100A' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
   async function radio() {
     WT.setHeader('Radio', true);
-    const [R, S, AL, BP, AB, AN, ID, RP, US, HF] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id4100.json'), WT.load('data/radio/repeaters.json'), WT.load('data/radio/using.json'), WT.load('data/radio/hf.json')]);
+    const [R, S, AL, BP, AB, AN, ID, RP, US, HF, CD] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id4100.json'), WT.load('data/radio/repeaters.json'), WT.load('data/radio/using.json'), WT.load('data/radio/hf.json'), WT.load('data/radio/codes.json')]);
     let tab = WT.store.get('radio.tab', 'cb');
     WT.$view.innerHTML = `${WT.chips(TABS, tab)}<div id="pane"></div>`;
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ac: () => antcalc($p), ic: () => id4100($p, ID), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
+      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), ph: () => phonetic($p, CD), mo: () => morse($p, CD), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ac: () => antcalc($p), ic: () => id4100($p, ID), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
     }
     WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); render(); });
     render();

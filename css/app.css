@@ -344,3 +344,6 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .net-chk input:checked + span { color: var(--muted); text-decoration: line-through; }
 .net-bin { font: 13px ui-monospace, monospace; margin: 6px 0; overflow-wrap: anywhere; } .net-bin small { color: var(--muted); font-family: system-ui, sans-serif; }
 .tbl.net-split td, .tbl.net-split th { padding: 6px 4px; font-size: 13px; }
+
+.mc { font-family: ui-monospace, monospace; letter-spacing: 1px; white-space: nowrap; font-size: 13px; }
+.phs { margin: 0; font-size: 18px; line-height: 1.6; }
