@@ -11,12 +11,16 @@ Typical use
 
 layout.json comes from the Car layout tab of the generator page:
   {"dict": "AprilTag 36h11", "tag_mm": 120,
-   "planes": {"ground": {"z_mm": 0, "markers": {"0": [0, 0], "1": [2600, 0], ...}}}}
+   "planes": {"ground": {"z_mm": 0, "markers": {"0": [0, 0], "1": [5800, 3200]}},
+              "roof": {"z_mm": 1450, "markers": {"2": [2900, 1600]}}}}
 Marker coordinates are CENTRE positions in mm on that plane, x right, y down.
 Only centres are used, so the markers may be rotated any way on the ground.
+Tags per plane: 4 or more = full perspective fit; 2 or 3 = scale and rotation only
+(camera near straight down); 1 (roof, bonnet) = scale from the tag, rotation from
+--ref-plane. Use --plane roof / --plane bonnet to rectify that surface.
 
 Limits
-  * One homography is exact for ONE flat plane. Anything standing off that plane
+  * One fit is exact for ONE flat plane. Anything standing off that plane
     (car roof, bonnet) is magnified by H/(H-h) for a camera at height H, so
     rectify using markers that sit on the same plane as the thing you trace.
   * Lens distortion is not removed. Pass --camera calib.npz (arrays K, dist,
@@ -60,12 +64,69 @@ def side_px(c):
     return float(np.mean([np.linalg.norm(c[k] - c[(k + 1) % 4]) for k in range(4)]))
 
 
+def similarity(src, dst):
+    """Least-squares scale + rotation + shift (4 numbers) taking src points to dst, as a 3x3 matrix."""
+    ms, md = src.mean(0), dst.mean(0)
+    U, sig, Vt = np.linalg.svd((dst - md).T @ (src - ms))
+    d = np.sign(np.linalg.det(U @ Vt)) or 1.0
+    R = U @ np.diag([1.0, d]) @ Vt
+    sc = (sig[0] + d * sig[1]) / ((src - ms) ** 2).sum()
+    t = md - sc * R @ ms
+    M = np.eye(3)
+    M[:2, :2] = sc * R
+    M[:2, 2] = t
+    return M
+
+
+def fit_plane(layout, name, found, tag_mm, ref_name, _depth=0):
+    """Image px -> mm on one plane. 4+ tags: full homography. 2-3 tags: scale, rotation and shift only
+    (assumes the camera looks nearly straight down). 1 tag (roof, bonnet): scale from the tag itself,
+    rotation taken from the reference plane (ground)."""
+    plane = layout["planes"][name]
+    world = {int(k): np.array(v, np.float64) for k, v in plane["markers"].items()}
+    ids = sorted(set(found) & set(world))
+    src = np.array([found[i].mean(axis=0) for i in ids])
+    dst = np.array([world[i] for i in ids])
+    if len(ids) >= 4:
+        H, mask = cv2.findHomography(src, dst, cv2.RANSAC, 3.0)
+        if H is None:
+            sys.exit("homography failed (markers collinear?)")
+        used = [i for i, m in zip(ids, mask.ravel()) if m]
+        return H, f"plane '{name}': homography from {len(used)} of {len(ids)} markers (ids {used})"
+    if len(ids) >= 2:
+        return similarity(src, dst), f"plane '{name}': scale + rotation fit from {len(ids)} markers (ids {ids}), camera assumed near straight down"
+    if len(ids) == 1:
+        if not tag_mm:
+            sys.exit(f"plane '{name}' has one marker: layout.json needs tag_mm")
+        if name == ref_name or _depth:
+            sys.exit(f"plane '{name}' needs 2 or more markers to set its own rotation")
+        Hr, _ = fit_plane(layout, ref_name, found, tag_mm, ref_name, 1)
+        c = found[ids[0]]
+        mid = c.mean(axis=0)
+        p = lambda q: cv2.perspectiveTransform(np.array([[q]], np.float64), Hr)[0, 0]
+        ang = np.arctan2(*(p(mid + [1, 0]) - p(mid))[::-1])
+        sc = tag_mm / side_px(c)
+        R = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]])
+        H = np.eye(3)
+        H[:2, :2] = sc * R
+        H[:2, 2] = world[ids[0]] - sc * R @ mid
+        sg = float(np.linalg.norm(p(mid + [1, 0]) - p(mid)))  # ground mm per px at this spot
+        msg = f"plane '{name}': one tag (id {ids[0]}) sets the scale ({sc:.3f} mm/px), rotation comes from '{ref_name}'"
+        h = float(plane.get("z_mm", 0))
+        if h > 0 and sg / sc > 1.001:
+            r = sg / sc
+            msg += f"\n  parallax check: {name} is {100 * (r - 1):.1f}% larger than the ground, which implies a camera height of {r * h / (r - 1) / 1000:.1f} m above the ground (rough: 1% scale error moves this a lot)"
+        return H, msg
+    sys.exit(f"no markers of plane '{name}' found in the photo (it expects ids {sorted(world)})")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("image")
     ap.add_argument("--layout", help="layout.json from the generator page")
     ap.add_argument("--dict", help="marker dictionary (overrides layout.json)")
     ap.add_argument("--plane", default="ground", help="plane name in layout.json (default ground)")
+    ap.add_argument("--ref-plane", default="ground", help="plane that gives the rotation for a one-tag plane such as roof or bonnet (default ground)")
     ap.add_argument("--px-per-mm", type=float, default=1.0, help="output scale (default 1.0)")
     ap.add_argument("--margin-mm", type=float, default=300.0, help="border around the markers")
     ap.add_argument("--out", default="rectified.png")
@@ -100,26 +161,28 @@ def main():
     if not layout:
         sys.exit("--layout is required to rectify")
 
+    tag_mm = float(layout.get("tag_mm", 0)) or None
+    H, how = fit_plane(layout, a.plane, found, tag_mm, a.ref_plane)
     plane = layout["planes"][a.plane]
     world = {int(k): np.array(v, np.float64) for k, v in plane["markers"].items()}
     ids = sorted(set(found) & set(world))
-    if len(ids) < 4:
-        sys.exit(f"need at least 4 markers on plane '{a.plane}', matched {len(ids)}: {ids}")
     src = np.array([found[i].mean(axis=0) for i in ids])
     dst = np.array([world[i] for i in ids])
-
-    H, mask = cv2.findHomography(src, dst, cv2.RANSAC, 3.0)  # image px -> mm
-    if H is None:
-        sys.exit("homography failed (markers collinear?)")
-    used = [i for i, m in zip(ids, mask.ravel()) if m]
-    print(f"homography from {len(used)} of {len(ids)} markers (ids {used})")
 
     def project(Hm, pts):
         p = cv2.perspectiveTransform(pts.reshape(-1, 1, 2), Hm)
         return p.reshape(-1, 2)
 
-    err = np.linalg.norm(project(H, src) - dst, axis=1)
-    print(f"fit residual: mean {err.mean():.2f} mm, max {err.max():.2f} mm")
+    print(how)
+    if len(ids) >= 2:
+        err = np.linalg.norm(project(H, src) - dst, axis=1)
+        print(f"fit residual: mean {err.mean():.2f} mm, max {err.max():.2f} mm" + ("  (2 markers always fit exactly: check with --pair)" if len(ids) == 2 else ""))
+    if tag_mm and len(ids) >= 2:  # independent scale check: printed tag size against the scale the fit gives
+        sides = []
+        for i in ids:
+            q = project(H, found[i])
+            sides.append(np.mean([np.linalg.norm(q[k] - q[(k + 1) % 4]) for k in range(4)]))
+        print(f"tag size check: {np.mean(sides):.1f} mm measured vs {tag_mm:.1f} mm printed ({(np.mean(sides) / tag_mm - 1) * 100:+.2f}%)  [one tag is a short ruler: +-1-2% is normal near 4 px per cell]")
     if len(ids) >= 5:  # leave-one-out gives an honest accuracy figure
         loo = []
         for k in range(len(ids)):
@@ -133,13 +196,15 @@ def main():
     for spec in a.pair:
         try:
             ia, ib, mm = spec.split(","); ia, ib, mm = int(ia), int(ib), float(mm)
+            if ia not in world or ib not in world:
+                print(f"pair {ia}-{ib}: skipped, both ids must be on plane '{a.plane}'"); continue
             pa, pb = project(H, found[ia].mean(axis=0, keepdims=True))[0], project(H, found[ib].mean(axis=0, keepdims=True))[0]
             d = float(np.linalg.norm(pa - pb))
             print(f"pair {ia}-{ib}: measured {d:.1f} mm, printed {mm:.1f} mm, error {d - mm:+.2f} mm ({(d - mm) / mm * 100:+.2f}%)")
         except (KeyError, ValueError):
             print(f"pair '{spec}': need ids a,b found in the photo and a distance in mm")
 
-    allw = np.array(list(world.values()))
+    allw = np.array(list(world.values()) + [np.array(b, np.float64) for b in plane.get("bounds", [])])
     lo = allw.min(axis=0) - a.margin_mm
     hi = allw.max(axis=0) + a.margin_mm
     s = a.px_per_mm
