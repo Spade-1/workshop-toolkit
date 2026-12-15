@@ -9,19 +9,19 @@ Typical use
   python marker_rectify.py car.jpg --layout layout.json --out car_top.png --px-per-mm 1.0
   python marker_rectify.py car.jpg --detect-only --dict "AprilTag 36h11"
 
-layout.json comes from the Car layout tab of the generator page:
+layout.json comes from the Layout tab of the generator page:
   {"dict": "AprilTag 36h11", "tag_mm": 120,
    "planes": {"ground": {"z_mm": 0, "markers": {"0": [0, 0], "1": [5800, 3200]}},
-              "roof": {"z_mm": 1450, "markers": {"2": [2900, 1600]}}}}
+              "top": {"z_mm": 1450, "markers": {"2": [2900, 1600]}}}}
 Marker coordinates are CENTRE positions in mm on that plane, x right, y down.
 Only centres are used, so the markers may be rotated any way on the ground.
 Tags per plane: 4 or more = full perspective fit; 2 or 3 = scale and rotation only
-(camera near straight down); 1 (roof, bonnet) = scale from the tag, rotation from
---ref-plane. Use --plane roof / --plane bonnet to rectify that surface.
+(camera near straight down); 1 (top, mid, e.g. roof and bonnet) = scale from the tag, rotation from
+--ref-plane. Use --plane top / --plane mid to rectify that surface.
 
 Limits
   * One fit is exact for ONE flat plane. Anything standing off that plane
-    (car roof, bonnet) is magnified by H/(H-h) for a camera at height H, so
+    (a car roof or bonnet, say) is magnified by H/(H-h) for a camera at height H, so
     rectify using markers that sit on the same plane as the thing you trace.
   * Lens distortion is not removed. Pass --camera calib.npz (arrays K, dist,
     e.g. from a ChArUco calibration) to undistort first.
@@ -80,7 +80,7 @@ def similarity(src, dst):
 
 def fit_plane(layout, name, found, tag_mm, ref_name, _depth=0):
     """Image px -> mm on one plane. 4+ tags: full homography. 2-3 tags: scale, rotation and shift only
-    (assumes the camera looks nearly straight down). 1 tag (roof, bonnet): scale from the tag itself,
+    (assumes the camera looks nearly straight down). 1 tag (top, mid): scale from the tag itself,
     rotation taken from the reference plane (ground)."""
     plane = layout["planes"][name]
     world = {int(k): np.array(v, np.float64) for k, v in plane["markers"].items()}

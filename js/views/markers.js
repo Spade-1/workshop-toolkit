@@ -1,5 +1,5 @@
 // Fiducial markers: size rule for a camera and altitude, true-size AprilTag / ArUco / ChArUco / checkerboard / scale-bar sheets (PDF and SVG),
-// a car layout and a perspective-correction script. Detection limits were measured with OpenCV 5.0 on synthetic photos (blur, noise, JPEG).
+// a layout for any object and a perspective-correction script. Detection limits were measured with OpenCV 5.0 on synthetic photos (blur, noise, JPEG).
 (function () {
   'use strict';
   let DICTS = null; // data/markers/dicts.json: { family: { n: data cells per side, codes: [hex bit patterns] } }
@@ -236,17 +236,17 @@ const gsd = (alt, sw, iw, fl) => alt * 1000 * sw / (fl * iw);                 //
 const maxAlt = (cellMm, ppc, sw, iw, fl) => cellMm / ppc * fl * iw / (sw * 1000); // metres
 const STD = [20, 25, 30, 40, 50, 60, 75, 100, 120, 150, 200, 250];
 
-/* ---- car layout ---- */
+/* ---- object layout (cars are just one preset) ---- */
 function carLayout(o){
-  // Small practical set: 2-4 ground tags (diagonal corners first), one tag on the roof, one on the bonnet.
-  // Ground tags fix scale and rotation of the ground plane; the roof and bonnet tags give each height its own scale.
+  // Small practical set: 2-4 ground tags (diagonal corners first), one tag on the top surface, one on a mid-height surface (roof and bonnet on a car).
+  // Ground tags fix scale and rotation of the ground plane; the top and mid tags give each height its own scale.
   const X = o.L + 2 * o.g, Y = o.W + 2 * o.g, r1 = v => Math.round(v * 10) / 10;
   const gpos = [[0, 0], [X, Y], [X, 0], [0, Y]].slice(0, Math.max(2, Math.min(4, o.ng || 2)));
   const ground = {}; let id = 0;
   gpos.forEach(p => { ground[id++] = p; });
   const planes = { ground: { z_mm: 0, markers: ground, bounds: [[o.g, o.g], [o.g + o.L, o.g + o.W]] } };
-  if (o.roof) planes.roof = { z_mm: o.H, markers: { [id++]: [r1(o.g + o.L * 0.5), r1(o.g + o.W * 0.5)] }, bounds: [[o.g, o.g], [o.g + o.L, o.g + o.W]] };
-  if (o.bonnet) planes.bonnet = { z_mm: o.Hb, markers: { [id++]: [r1(o.g + o.L * 0.15), r1(o.g + o.W * 0.5)] }, bounds: [[o.g, o.g], [o.g + o.L, o.g + o.W]] };
+  if (o.roof) planes.top = { z_mm: o.H, markers: { [id++]: [r1(o.g + o.L * 0.5), r1(o.g + o.W * 0.5)] }, bounds: [[o.g, o.g], [o.g + o.L, o.g + o.W]] };
+  if (o.bonnet) planes.mid = { z_mm: o.Hb, markers: { [id++]: [r1(o.g + o.L * 0.15), r1(o.g + o.W * 0.5)] }, bounds: [[o.g, o.g], [o.g + o.L, o.g + o.W]] };
   return { X, Y, planes, total: id };
 }
   /* ---------- view ---------- */
@@ -265,8 +265,8 @@ function carLayout(o){
   const DEF = { preset: Object.keys(PRESETS)[0], sw: '6.4', iw: '4000', ih: '3000', fl: '3.05', alt: '10', fam: AUTOFAM, auto: true, stamp: true, mkmax: '', qrs: '40', ppc: '4', qz: '1',
     subh: '1450', mkmm: '200', mkpx: '', mode: 'grid', paper: '297x420', tsz: '200', id0: '0', cnt: '1', sp: '260', sl: '1000', sd: '170', sww: '42',
     csx: '5', csy: '7', csq: '40', cr: '0.75', kc: '9', kr: '6', bl: '250', bs: '10', lab: true, gd: false,
-    cl: '4400', cw: '1800', ch: '1450', cbh: '900', cg: '700', ctag: '150', ng: '2', croof: true, cbon: true, tab: 'size' };
-  const TABS = [{ key: 'size', label: 'Size' }, { key: 'sheets', label: 'Sheets' }, { key: 'layout', label: 'Car layout' }, { key: 'script', label: 'Script' }, { key: 'which', label: 'Which marker' }];
+    cl: '4400', cw: '1800', ch: '1450', cbh: '900', cg: '700', ctag: '150', ng: '2', obj: 'Custom (any object)', croof: true, cbon: true, tab: 'size' };
+  const TABS = [{ key: 'size', label: 'Size' }, { key: 'sheets', label: 'Sheets' }, { key: 'layout', label: 'Layout' }, { key: 'script', label: 'Script' }, { key: 'which', label: 'Which marker' }];
   const CHECKS = ['lab', 'gd', 'croof', 'cbon', 'auto', 'stamp'];
   const SHEET_IDS = ['mode', 'paper', 'tsz', 'id0', 'cnt', 'sp', 'sl', 'sd', 'sww', 'csx', 'csy', 'csq', 'cr', 'kc', 'kr', 'bl', 'bs'];
 
@@ -281,12 +281,13 @@ function carLayout(o){
     WT.setHeader('Fiducial markers', true);
     const D = await WT.load('data/markers/dicts.json');
     const SCR = await WT.load('data/markers/rectify_script.json');
+    const OBJ = await WT.load('data/markers/objects.json');
     DICTS = D;
     const st = Object.assign({}, DEF, WT.store.get('markers', {}));
     const fams = [AUTOFAM].concat(Object.keys(D));
     const opt = (list, v) => list.map((x) => `<option${x === v ? ' selected' : ''}>${wesc(x)}</option>`).join('');
     const field = (id, label, extra) => `<label data-f="${id}">${label}<input id="mk-${id}" inputmode="decimal" ${extra || ''}></label>`;
-    WT.$view.innerHTML = `<p class="intro">Printable AprilTag, ArUco, ChArUco, checkerboard and scale-bar sheets at true size, a size rule for your camera, a car layout and a script to correct perspective.</p>
+    WT.$view.innerHTML = `<p class="intro">Printable AprilTag, ArUco, ChArUco, checkerboard and scale-bar sheets at true size, a size rule for your camera, a layout for any object and a script to correct perspective.</p>
       <form class="calc" onsubmit="return false">
         <label>Camera preset<select id="mk-preset">${opt(Object.keys(PRESETS), st.preset)}</select></label>
         <div class="row2">${field('sw', 'Sensor width (mm)')}${field('fl', 'Focal length, real (mm)')}</div>
@@ -333,27 +334,29 @@ function carLayout(o){
       </div>
       <div id="mk-layout" data-t="layout" hidden>
         <form class="calc" onsubmit="return false">
-          <div class="row2">${field('cl', 'Car length (mm)')}${field('cw', 'Car width (mm)')}</div>
-          <div class="row2">${field('ch', 'Roof height (mm)')}${field('cbh', 'Bonnet height (mm)')}</div>
-          <div class="row2">${field('cg', 'Ground tag to car edge (mm)')}${field('ctag', 'Tag size (mm)')}</div>
+          <label>Object<select id="mk-obj"></select></label>
+          <div class="row2">${field('cl', 'Length (mm)')}${field('cw', 'Width (mm)')}</div>
+          <div class="row2">${field('ch', 'Top height (mm)')}${field('cbh', 'Mid height, e.g. bonnet (mm)')}</div>
+          <div class="row2">${field('cg', 'Ground tag to object edge (mm)')}${field('ctag', 'Tag size (mm)')}</div>
           <div class="row2"><label>Ground tags<select id="mk-ng"><option>2</option><option>3</option><option>4</option></select></label>
-            <label class="inline"><input id="mk-croof" type="checkbox"> Roof tag</label><label class="inline"><input id="mk-cbon" type="checkbox"> Bonnet tag</label></div>
+            <label class="inline"><input id="mk-croof" type="checkbox"> Top tag</label><label class="inline"><input id="mk-cbon" type="checkbox"> Mid tag</label></div>
         </form>
+        <p class="foot" id="mk-lobj"></p>
         <p class="foot" id="mk-lsz"></p>
         <div class="mk-prev" id="mk-lprev"></div>
-        <p class="foot">Markers drawn at 3× real size. Millimetres, origin at the centre of ID 0, x along the car (front at left), y across it. Black = ground, orange = roof, blue = bonnet.</p>
+        <p class="foot">Markers drawn at 3× real size. Millimetres, origin at the centre of ID 0, x along the length, y across it. Black = ground, orange = top, blue = mid.</p>
         <table class="tbl" id="mk-ltab"></table>
         <div class="row2" style="margin-top:10px"><button class="btn" id="mk-json" type="button">Download layout.json</button><button class="btn" id="mk-tosh" type="button">Make sheets for these IDs</button></div>
         <h3 class="sub">How to place them</h3>
         <div class="notes"><p><b>Ground tags (lowest IDs):</b> two on opposite corners fix scale and rotation. Add a third or fourth only if you want a check. Measure the centre-to-centre distance between them (a stick or the stick gauge sheets) and put it in layout.json.</p>
         <p><b>Stick gauge:</b> two A3 sheets with printed stop lines. Lay them stop lines facing with a stick of known length between, ends on the lines. Centre to centre = stick + 2 × printed distance. Pass it to the script with <b>--pair</b> as an independent scale check.</p>
-        <p><b>Roof and bonnet tags:</b> each sits on its own height, so it gets its own scale. Roof is magnified by <b id="mk-mag">8%</b> and bonnet by <b id="mk-magb">5%</b> at this altitude. Use <b>--plane roof</b> or <b>--plane bonnet</b> to measure on that surface. Tape each tag flat, not on a curve.</p>
-        <p><b>Flight:</b> fly straight down, car near the image centre, markers well inside the frame, camera level.</p></div>
+        <p><b>Top and mid tags:</b> each sits on its own height, so it gets its own scale. The top surface is magnified by <b id="mk-mag">8%</b> and the mid one by <b id="mk-magb">5%</b> at this altitude. Use <b>--plane top</b> or <b>--plane mid</b> to measure on that surface. Tape each tag flat, not on a curve. On a car: top = roof, mid = bonnet.</p>
+        <p><b>Flight:</b> fly straight down, the object near the image centre, markers well inside the frame, camera level.</p></div>
       </div>
       <div id="mk-script" data-t="script" hidden>
-        <p class="intro">Python with OpenCV 4.7 or newer: <b>pip install opencv-contrib-python numpy</b>. Finds the markers, reports each tag's px per cell, fits the plane in layout.json and writes a top-down image at a set px per mm. 4+ tags on a plane give a full perspective fit, 2 or 3 give scale and rotation only (camera near straight down), and a single roof or bonnet tag sets that surface's scale. Use <b>--plane roof</b> or <b>--plane bonnet</b> to measure on those surfaces. With five or more markers it prints a leave-one-out error in mm.</p>
-        <div class="cmdbox"><span class="cmd">python marker_rectify.py car.jpg --detect-only --dict "AprilTag 36h11"</span></div>
-        <div class="cmdbox"><span class="cmd">python marker_rectify.py car.jpg --layout layout.json --plane ground --px-per-mm 1 --out car_top.png --pair 20,21,1340</span></div>
+        <p class="intro">Python with OpenCV 4.7 or newer: <b>pip install opencv-contrib-python numpy</b>. Finds the markers, reports each tag's px per cell, fits the plane in layout.json and writes a top-down image at a set px per mm. 4+ tags on a plane give a full perspective fit, 2 or 3 give scale and rotation only (camera near straight down), and a single top or mid tag sets that surface's scale. Use <b>--plane top</b> or <b>--plane mid</b> to measure on those surfaces. With five or more markers it prints a leave-one-out error in mm.</p>
+        <div class="cmdbox"><span class="cmd">python marker_rectify.py photo.jpg --detect-only --dict "AprilTag 36h11"</span></div>
+        <div class="cmdbox"><span class="cmd">python marker_rectify.py photo.jpg --layout layout.json --plane ground --px-per-mm 1 --out top_down.png --pair 20,21,1340</span></div>
         <div class="row2"><button class="btn" id="mk-dlpy" type="button">Download script</button><button class="btn" id="mk-cppy" type="button">Copy script</button></div>
         <p class="foot" id="mk-pym"></p>
         <pre class="work" id="mk-src" style="white-space:pre;overflow:auto;max-height:360px;margin-top:8px"></pre>
@@ -374,6 +377,8 @@ function carLayout(o){
     const num = (id) => parseFloat($(id).value);
     Object.keys(DEF).forEach((k) => { const el = $(k); if (!el) return; if (CHECKS.includes(k)) el.checked = !!st[k]; else if (k !== 'tab') el.value = st[k]; });
     $('src').textContent = SCR.src;
+    $('obj').innerHTML = ['Custom (any object)'].concat(OBJ.items.map((x) => x.name)).map((n) => `<option>${wesc(n)}</option>`).join('');
+    $('obj').value = st.obj; if ($('obj').value !== st.obj) $('obj').value = 'Custom (any object)';
     const camRaw = () => ({ sw: num('sw'), iw: num('iw'), ih: num('ih'), fl: num('fl'), alt: num('alt'), ppc: num('ppc'), qz: num('qz') });
     // Auto family: AprilTag 36h11 unless the tag is so small that only the 6-cell ArUco 4x4 reaches 3 px per cell.
     function famFor(size) {
@@ -495,10 +500,9 @@ function carLayout(o){
       $('mag').textContent = mg(o.H); $('magb').textContent = mg(o.Hb);
       const pad = o.tag * 4, vw = L.X + 2 * pad, vh = L.Y + 3 * pad, sc = o.tag * 3; let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vw} ${vh}" font-family="Helvetica, Arial, sans-serif"><rect width="${vw}" height="${vh}" fill="#fff"/>`;
       s += `<rect x="${pad + o.g}" y="${pad + o.g}" width="${o.L}" height="${o.W}" rx="${o.W * 0.18}" fill="#e8e8e4" stroke="#222" stroke-width="${vw / 400}"/>`;
-      s += `<text x="${pad + o.g + o.L * 0.03}" y="${pad + o.g + o.W * 0.14}" font-size="${vw / 45}" fill="#666">front</text>`;
       const draw = (mm, col) => Object.keys(mm).forEach((id) => { const x = pad + mm[id][0], y = pad + mm[id][1];
         s += `<rect x="${x - sc / 2}" y="${y - sc / 2}" width="${sc}" height="${sc}" fill="${col}"/><text x="${x}" y="${y + sc / 2 + vw / 40}" font-size="${vw / 42}" text-anchor="middle" fill="#111" font-weight="bold">${id}</text>`; });
-      draw(L.planes.ground.markers, '#111'); if (L.planes.roof) draw(L.planes.roof.markers, '#c2410c'); if (L.planes.bonnet) draw(L.planes.bonnet.markers, '#1d4ed8');
+      draw(L.planes.ground.markers, '#111'); if (L.planes.top) draw(L.planes.top.markers, '#c2410c'); if (L.planes.mid) draw(L.planes.mid.markers, '#1d4ed8');
       $('lprev').innerHTML = s + '</svg>';
       $('ltab').innerHTML = '<thead><tr><th>ID</th><th>Plane</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody>' + Object.keys(L.planes).map((pn) => Object.keys(L.planes[pn].markers).map((id) =>
         `<tr><td>${id}</td><td>${pn}</td><td>${fmt(L.planes[pn].markers[id][0], 1)}</td><td>${fmt(L.planes[pn].markers[id][1], 1)}</td><td>${L.planes[pn].z_mm}</td></tr>`).join('')).join('') + '</tbody>';
@@ -506,6 +510,13 @@ function carLayout(o){
     const all = () => { save(); renderSize(); renderSheet(); renderLayout(); };
     WT.$view.querySelectorAll('input,select').forEach((x) => x.addEventListener(x.tagName === 'SELECT' || x.type === 'checkbox' ? 'change' : 'input', all));
     $('preset').addEventListener('change', () => { const p = PRESETS[$('preset').value]; if (p) { $('sw').value = p[0]; $('iw').value = p[1]; $('ih').value = p[2]; $('fl').value = p[3]; } all(); });
+    $('obj').addEventListener('change', () => {
+      const it = OBJ.items.find((x) => x.name === $('obj').value);
+      if (it) { $('cl').value = it.L; $('cw').value = it.W; $('ch').value = it.H; }
+      $('lobj').textContent = it ? `${it.L} × ${it.W} × ${it.H} mm from published specs${it.note ? ' (' + it.note + ')' : ''}. ${OBJ.note}` : '';
+      all();
+    });
+    ['cl', 'cw', 'ch'].forEach((id) => $(id).addEventListener('input', () => { $('obj').value = 'Custom (any object)'; $('lobj').textContent = ''; save(); }));
     ['sw', 'iw', 'ih', 'fl'].forEach((id) => $(id).addEventListener('input', () => { $('preset').value = 'Custom'; save(); }));
     $('mode').addEventListener('change', () => { if ($('mode').value === 'gauge') $('paper').value = '420x297'; all(); });
     $('use').addEventListener('click', () => { if (mkFl) { $('fl').value = +mkFl.toFixed(2); $('preset').value = 'Custom'; all(); } });
@@ -517,7 +528,7 @@ function carLayout(o){
     $('svg').addEventListener('click', () => curSheet && download(base() + '.svg', toSVG(curSheet, false), 'image/svg+xml'));
     $('pdf').addEventListener('click', () => { if (!curSheet) return; const s = toPDF(curSheet), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; download(base() + '.pdf', u, 'application/pdf'); });
     $('json').addEventListener('click', () => { if (!curLayout) return; const c = cam();
-      download('layout.json', JSON.stringify({ note: 'Marker CENTRE coordinates in mm, x right, y down, origin = centre of marker 0. Edit to measured values. Roof and bonnet positions only need to be roughly right: each is scaled from its own tag.', dict: famFor(num('ctag')), tag_mm: num('ctag'), planes: curLayout.planes }, null, 1), 'application/json'); });
+      download('layout.json', JSON.stringify({ note: 'Marker CENTRE coordinates in mm, x right, y down, origin = centre of marker 0. Edit to measured values. Top and mid positions only need to be roughly right: each is scaled from its own tag.', dict: famFor(num('ctag')), tag_mm: num('ctag'), planes: curLayout.planes }, null, 1), 'application/json'); });
     $('tosh').addEventListener('click', () => { $('mode').value = 'grid'; $('tsz').value = num('ctag'); $('id0').value = 0; $('cnt').value = curLayout ? curLayout.total : 4; $('paper').value = '297x420'; all(); showTab('sheets'); });
     $('dlpy').addEventListener('click', () => { download(SCR.file, SCR.src, 'text/x-python'); $('pym').textContent = 'Saved ' + SCR.file; });
     $('cppy').addEventListener('click', async () => { $('pym').textContent = (await WT.copy(SCR.src)) ? 'Copied.' : 'Copy failed. Use Download.'; });

@@ -1,0 +1,42 @@
+{
+ "note": "Overall length x width (without mirrors) x height in mm, from published Australian specs. Variants differ by a few tens of mm: measure your own if it matters.",
+ "items": [
+  {
+   "name": "Toyota Celica ZZT231 (2000-06)",
+   "L": 4335,
+   "W": 1735,
+   "H": 1315,
+   "src": "https://www.carsales.com.au/research/toyota/celica/2003/sx"
+  },
+  {
+   "name": "Toyota LandCruiser 200 GXL (2015)",
+   "L": 4990,
+   "W": 1980,
+   "H": 1970,
+   "src": "https://www.carsales.com.au/research/toyota/landcruiser/2015/gxl/3ce4a467-72cc-4f2f-a6b4-e9e8498e91f9/",
+   "note": "height is 1905-1970 by variant"
+  },
+  {
+   "name": "Toyota RAV4 CV (2010)",
+   "L": 4625,
+   "W": 1815,
+   "H": 1695,
+   "src": "https://www.carexpert.com.au/toyota/rav4/2010-cv-2-4l-suv-fwd-petrol-manual-josmkfo820121114",
+   "note": "4x4 Cruiser variants are 1855 wide, 1730 high"
+  },
+  {
+   "name": "Toyota HiLux SR5 double cab (2012)",
+   "L": 5260,
+   "W": 1835,
+   "H": 1860,
+   "src": "https://www.carexpert.com.au/toyota/hilux/2012-sr5-4l-utility-4x4-petrol-automatic-jjmgf5s520121114"
+  },
+  {
+   "name": "Toyota HiLux SR5 double cab (2026)",
+   "L": 5320,
+   "W": 1885,
+   "H": 1865,
+   "src": "https://www.carexpert.com.au/toyota/hilux/2026--jjoa5gss20251112"
+  }
+ ]
+}
