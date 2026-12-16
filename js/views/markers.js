@@ -305,12 +305,12 @@ function carLayout(o){
   };
   const AUTOFAM = 'Auto (recommended)';
   const DEF = { preset: Object.keys(PRESETS)[0], sw: '6.4', iw: '4000', ih: '3000', fl: '3.05', alt: '10', fam: AUTOFAM, auto: true, stamp: true, mkmax: '', qrs: '60', ppc: '4', qz: '1',
-    subh: '1450', mkmm: '200', mkpx: '', mode: 'full', stk: false, mdist: '0.8', paper: 'A3', job: '', objn: '', purp: '', note: '', qlay: true, tsz: '200', id0: '0', cnt: '1', sp: '260', sl: '1000', sd: '170', sww: '42',
+    subh: '1450', mkmm: '200', mkpx: '', mode: 'full', gsz: '40', gcnt: '10', stk: false, mdist: '0.8', paper: 'A3', job: '', objn: '', purp: '', note: '', qlay: true, tsz: '200', id0: '0', cnt: '1', sp: '260', sl: '1000', sd: '170', sww: '42',
     csx: '5', csy: '7', csq: '40', cr: '0.75', kc: '9', kr: '5', bl: '250', bs: '10', lab: true, gd: false,
     cl: '4400', cw: '1800', ch: '1450', cbh: '900', cg: '700', ctag: '150', ng: '2', obj: 'Custom (any object)', croof: true, cbon: true, tab: 'size' };
   const TABS = [{ key: 'size', label: 'Size' }, { key: 'sheets', label: 'Sheets' }, { key: 'layout', label: 'Layout' }, { key: 'script', label: 'Script' }, { key: 'which', label: 'Which marker' }];
   const CHECKS = ['lab', 'gd', 'croof', 'cbon', 'auto', 'stamp', 'qlay', 'stk'];
-  const SHEET_IDS = ['mode', 'stk', 'mdist', 'paper', 'tsz', 'id0', 'cnt', 'sp', 'sl', 'sd', 'sww', 'csx', 'csy', 'csq', 'cr', 'kc', 'kr', 'bl', 'bs'];
+  const SHEET_IDS = ['mode', 'gsz', 'gcnt', 'stk', 'mdist', 'paper', 'tsz', 'id0', 'cnt', 'sp', 'sl', 'sd', 'sww', 'csx', 'csy', 'csq', 'cr', 'kc', 'kr', 'bl', 'bs'];
 
   function download(name, data, type) {
     const a = document.createElement('a');
@@ -326,7 +326,7 @@ function carLayout(o){
     const OBJ = await WT.load('data/markers/objects.json');
     DICTS = D;
     const st = Object.assign({}, DEF, WT.store.get('markers', {}));
-    if (st.paper !== 'A3' && st.paper !== 'A4') st.paper = 'A3';   // older saves held a paper size with orientation
+    if (!['A2', 'A3', 'A4', 'A5'].includes(st.paper)) st.paper = 'A3';   // older saves held a paper size with orientation
     if (st.mode === 'gauge') { st.mode = 'full'; st.stk = true; }
     if (!['full', 'mat', 'grid', 'strip', 'charuco', 'checker', 'bar'].includes(st.mode)) st.mode = 'full';
     const fams = [AUTOFAM].concat(Object.keys(D));
@@ -359,8 +359,9 @@ function carLayout(o){
       <div id="mk-sheets" data-t="sheets" hidden>
         <form class="calc" onsubmit="return false">
           <div class="row2"><label>Sheet type<select id="mk-mode">${[['full', 'Large tag, one per sheet'], ['mat', 'Photo mat (tags in the corners)'], ['grid', 'Cut-out tags (several per sheet)']].map((o) => `<option value="${o[0]}"${o[0] === st.mode ? ' selected' : ''}>${o[1]}</option>`).join('')}<optgroup label="Other sheets">${[['strip', 'Fixed-spacing strip'], ['charuco', 'ChArUco board'], ['checker', 'Checkerboard'], ['bar', 'Scale bar']].map((o) => `<option value="${o[0]}"${o[0] === st.mode ? ' selected' : ''}>${o[1]}</option>`).join('')}</optgroup></select></label>
-            <label>Paper<select id="mk-paper"><option value="A3">A3</option><option value="A4">A4</option></select></label></div>
-          <div class="row2"><span data-m="full grid strip" style="flex:1">${field('cnt', 'Number of sheets (tags for cut-outs)')}</span><span data-q="1" style="flex:1">${tfield('job', 'Job name')}</span></div>
+            <label>Paper<select id="mk-paper"><option value="A5">A5</option><option value="A4">A4</option><option value="A3">A3</option><option value="A2">A2</option></select></label></div>
+          <div class="row2" data-m="grid">${field('gsz', 'Tag size (mm)')}${field('gcnt', 'Tags on the sheet')}</div>
+          <div class="row2"><span data-m="full strip" style="flex:1">${field('cnt', 'Number of sheets')}</span><span data-q="1" style="flex:1">${tfield('job', 'Job name')}</span></div>
           <div class="row2" data-m="strip">${field('sp', 'Centre spacing (mm)')}</div>
           <div class="row2" data-m="charuco">${field('csx', 'Squares across')}${field('csy', 'Squares down')}</div>
           <div class="row2" data-m="charuco checker">${field('csq', 'Square (mm)')}<span data-m="charuco" style="flex:1">${field('cr', 'Marker / square')}</span></div>
@@ -373,8 +374,8 @@ function carLayout(o){
           </details>
           <details><summary>Advanced</summary>
             <div class="row2"><label class="inline"><input id="mk-auto" type="checkbox"> Auto: family and tag size</label><label class="inline"><input id="mk-stamp" type="checkbox"> Print settings and QR</label></div>
-            <div class="row2" data-m="full grid strip mat">${field('tsz', 'Tag size, outer black (mm)')}${field('id0', 'First ID')}</div>
-            <div class="row2"><span data-m="grid strip mat" style="flex:1">${field('mkmax', 'Or max tag block (mm), optional')}</span>${field('qrs', 'QR size (mm, 0 = off)')}</div>
+            <div class="row2"><span data-m="full grid strip mat" data-tsz="1" style="flex:1">${field('tsz', 'Tag size, outer black (mm)')}</span><span data-m="full grid strip mat" style="flex:1">${field('id0', 'First ID')}</span></div>
+            <div class="row2"><span data-m="strip mat" style="flex:1">${field('mkmax', 'Or max tag block (mm), optional')}</span>${field('qrs', 'QR size (mm, 0 = off)')}</div>
             <label class="inline" data-m="full"><input id="mk-stk" type="checkbox"> Stick stop lines (42 mm timber gauge, landscape)</label>
             <div class="row2" data-m="gauge">${field('sl', 'Stick length (mm)')}${field('sd', 'Tag centre to stop line (mm)')}</div>
             <div class="row2" data-m="gauge">${field('sww', 'Stick width (mm)')}</div>
@@ -480,18 +481,18 @@ function carLayout(o){
     const camShort = () => { const p = $('preset').value; return p === 'Custom' ? '' : p.split(/ \(|, /)[0]; };
     const TAGM = ['full', 'grid', 'strip', 'gauge', 'mat'];
     const LAND = ['mat', 'strip'];   // sheets that suit a wide page; the rest take a tall one. The user only picks A3 or A4.
-    const PK = { A3: ['297x420', '420x297'], A4: ['210x297', '297x210'] };
+    const PK = { A2: ['420x594', '594x420'], A3: ['297x420', '420x297'], A4: ['210x297', '297x210'], A5: ['148x210', '210x148'] };
     const pkFor = (paper, m) => PK[paper][LAND.includes(m) || (m === 'full' && $('stk').checked) ? 1 : 0];
     let curPages = [];
     function readSheet(pk, auto) {
       const [W, H] = pk.split('x').map(Number), raw = camRaw(), m = $('mode').value, qz = raw.qz;
-      let size = num('tsz'), mx = num('mkmax');
+      let size = m === 'grid' ? num('gsz') : num('tsz'), mx = m === 'grid' ? 0 : num('mkmax');
       if (auto && ['grid', 'strip', 'gauge', 'mat'].includes(m) && mx > 0) {   // user fixed the footprint: work the tag size back from it
         let f = famFor(mx / (1 + 2 * qz / 8)); size = Math.floor(mx / (1 + 2 * qz / CELLS(f)));
         f = famFor(size); size = Math.floor(mx / (1 + 2 * qz / CELLS(f)));
       }
       const fam = TAGM.includes(m) ? famFor(m === 'full' && auto ? 250 : size) : famFor(num('csq') * num('cr'));
-      return { W, H, fam, qz, size, id0: Math.round(num('id0')), count: Math.round(num('cnt')), spacing: num('sp'), sl: num('sl'), sd: num('sd'), sww: num('sww'),
+      return { W, H, fam, qz, size, id0: Math.round(num('id0')), count: Math.round(num(m === 'grid' ? 'gcnt' : 'cnt')), spacing: num('sp'), sl: num('sl'), sd: num('sd'), sww: num('sww'),
         labels: $('lab').checked, guides: $('gd').checked, sx: Math.round(num('csx')), sy: Math.round(num('csy')), sq: num('csq'), ratio: num('cr'), cols: Math.round(num('kc')), rows: Math.round(num('kr')), len: num('bl'), segs: Math.round(num('bs')) };
     }
     function stampLinesFor(o, m, pk, ctx) {
@@ -574,14 +575,16 @@ function carLayout(o){
       const em = m === 'full' && $('stk').checked ? ['full', 'gauge'] : [m];
       WT.$view.querySelectorAll('#mk-sheets [data-m]').forEach((e) => { e.style.display = e.dataset.m.split(' ').some((x) => em.includes(x)) ? '' : 'none'; });
       WT.$view.querySelectorAll('#mk-sheets [data-q]').forEach((e) => { e.style.display = stampOn ? '' : 'none'; });
-      $('tsz').disabled = auto && (m === 'full' || m === 'mat' || (['grid', 'strip', 'gauge', 'mat'].includes(m) && num('mkmax') > 0));
+      const autoSz = auto && (m === 'full' || m === 'mat') && !(num('mkmax') > 0);
+      WT.$view.querySelectorAll('#mk-sheets [data-tsz]').forEach((e) => { e.style.display = autoSz || !e.dataset.m.split(' ').some((x) => em.includes(x)) ? 'none' : ''; });
+      $('tsz').disabled = false;
       const res = buildSheets(); if (!res) return;
       const { pgs, o, pk } = res, c = camRaw(); curPages = pgs;
       const sel = $('pgsel'); let idx = Math.min(parseInt(sel.value || '0', 10) || 0, pgs.length - 1);
       if (sel.options.length !== pgs.length) { sel.innerHTML = pgs.map((_, k) => `<option value="${k}">${k + 1} of ${pgs.length}</option>`).join(''); }
       sel.value = String(idx); WT.$view.querySelector('[data-pg]').hidden = pgs.length < 2;
       const pg = pgs[idx]; curSheet = pg; curFam = o.fam; $('prev').innerHTML = toSVG(pg, true);
-      if ((m === 'full' || m === 'mat') && auto) $('tsz').value = o.size;
+      
       if (res.m !== 'mat') $('matjson').style.display = 'none';
       const g = gsd(c.alt, c.sw, c.iw, c.fl); let s = '';
       if (auto && TAGM.includes(m)) s += `<b>Auto:</b> ${wesc(o.fam)}, ${$('paper').value}, tag ${o.size} mm${m === 'full' ? ' (fills the sheet)' : ''}. `;
@@ -628,7 +631,8 @@ function carLayout(o){
     $('use').addEventListener('click', () => { if (mkFl) { $('fl').value = +mkFl.toFixed(2); $('preset').value = 'Custom'; all(); } });
     $('fit').addEventListener('click', () => {
       const c = cam(), [W, H] = pkFor($('paper').value, $('mode').value).split('x').map(Number), n = cells(), k = 1 + 2 * c.qz / n, lab = $('lab').checked ? 6 : 0;
-      $('tsz').value = Math.floor(Math.min((W - 2 * MARGIN) / k, (H - MARGIN - 12 - MARGIN - lab) / k)); $('cnt').value = 1; all();
+      const big = Math.floor(Math.min((W - 2 * MARGIN) / k, (H - MARGIN - 12 - MARGIN - lab) / k));
+      if ($('mode').value === 'grid') { $('gsz').value = big; $('gcnt').value = 1; } else { $('tsz').value = big; $('cnt').value = 1; } all();
     });
     const base = () => `marker-${$('mode').value}-${curFam.replace(/\s+/g, '-').toLowerCase()}-${$('paper').value}`;
     $('matjson').addEventListener('click', () => { const pg = curPages[0]; if (!pg || !pg.info || !pg.info.mat) return; const t = pg.info.mat;
