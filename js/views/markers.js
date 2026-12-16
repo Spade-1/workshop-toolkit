@@ -476,8 +476,9 @@ function carLayout(o){
             while (r.pg.notes.some((n) => /taller/.test(n)) && ov > 40) { ov -= 5; r = buildSheet(pk, true, ov); }
             if (ov < was) r.shrunk = [was, ov];
           }
-          res = r;
-          if (m === 'gauge' || (m === 'grid' ? r.pg.info && r.pg.info.n >= want : r.pg.info)) break;
+          const got = r.pg.info ? r.pg.info.n : 0;
+          if (!res || got > res.got) { res = r; res.got = got; }   // keep the paper that holds the most, in case none holds all
+          if (m === 'gauge' || (m === 'grid' ? got >= want : got > 0)) { res = r; break; }
         }
         $('paper').value = res.pk; if (num('mkmax') > 0) $('tsz').value = res.o.size;
       } else { res = buildSheet($('paper').value, auto); if (!res) return; }
