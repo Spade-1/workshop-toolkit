@@ -52,14 +52,15 @@ function stampLines(pg){
 function foot(pg, text){ if (STAMP) (pg.feet = pg.feet || []).push(text); else Tx(pg, pg.w - MARGIN, pg.h - MARGIN - 1, text, 2.4, 'end'); }
 function applyStamp(pg){
   if (!STAMP) return pg;
-  const q = qrFor(pg.w), max = Math.floor((pg.w - 2 * MARGIN - (q ? q + 10 : 0)) / CHW);
+  const sp = pg.sp, q = sp ? sp.q : qrFor(pg.w), max = sp ? sp.max : Math.floor((pg.w - 2 * MARGIN - (q ? q + 10 : 0)) / CHW);
   let feet = []; (pg.feet || []).forEach(f => feet.push(...wrapTxt(f, max)));
   if (feet.length > 2) feet = feet.slice(0, 2);
-  const lines = stampLines(pg).concat(feet), yb = pg.h - MARGIN - 13.5;
-  lines.forEach((l, k) => Tx(pg, MARGIN, yb - 3.5 * (lines.length - 1 - k), l, 2.4, 'start', k === 0));
+  const base = sp ? [].concat(...STAMP.lines.map(l => wrapTxt(l, max))) : stampLines(pg);
+  const lines = base.concat(feet), yb = sp ? sp.yb : pg.h - MARGIN - 13.5, lx = sp ? sp.lx : MARGIN;
+  lines.forEach((l, k) => Tx(pg, lx, yb - 3.5 * (lines.length - 1 - k), l, 2.4, 'start', k === 0));
   if (q){
     const m = qrcode(0, 'M'); m.addData(STAMP.text); m.make();
-    const n = m.getModuleCount(), c = q / n, x0 = pg.w - MARGIN - q, y0 = pg.h - MARGIN - q;
+    const n = m.getModuleCount(), c = q / n, x0 = sp ? sp.qx : pg.w - MARGIN - q, y0 = sp ? sp.qy : pg.h - MARGIN - q;
     for (let r = 0; r < n; r++){
       let k = 0;
       while (k < n){
@@ -67,19 +68,28 @@ function applyStamp(pg){
       }
     }
     pg.qr = { n, cell: c, q, chars: STAMP.text.length };
-  } else if (STAMP.q > 0) pg.notes.push('QR left off: this paper is too narrow beside the scale check.');
+  } else if (STAMP.q > 0) pg.notes.push('QR left off: not enough room on this paper.');
   return pg;
 }
 
-function scaleCheck(pg){
-  const len = pg.w - 2 * MARGIN >= 100 ? 100 : 50;
-  const y = pg.h - MARGIN - 4, x = MARGIN;
+function scaleCheck(pg, opt){
+  opt = opt || {};
+  const len = opt.len || (pg.w - 2 * MARGIN >= 100 ? 100 : 50);
+  const y = pg.h - MARGIN - 4, x = opt.x == null ? MARGIN : opt.x;
   Ln(pg, x, y, x + len, y, 0.35);
   for (let i = 0; i <= len; i += 10){ Ln(pg, x + i, y - (i % 50 === 0 ? 3.5 : 2), x + i, y + 1.5, 0.25); }
-  Tx(pg, x, y - 5.2, 'SCALE CHECK: this bar must measure ' + len + '.0 mm. Print at 100% / Actual size.', 2.6, 'start', true);
+  Tx(pg, x, y - 5.2, opt.short ? 'SCALE CHECK: bar = ' + len + '.0 mm at 100% print' : 'SCALE CHECK: this bar must measure ' + len + '.0 mm. Print at 100% / Actual size.', 2.6, 'start', true);
   let bot = y - 8;   // lowest y free for content
   if (STAMP){ const q = qrFor(pg.w), nl = stampLines(pg).length + 2; bot = Math.min(bot, pg.h - MARGIN - Math.max(q ? q + 6 : 0, 16 + 3.5 * nl)); }
   return bot;
+}
+
+/* Short ticks on the four paper edges, on the tag's centre lines, so the sheet can be set out from tape measurements. */
+function edgeTicks(pg){
+  if (!pg.cen) return;
+  const a = 5.5, b = 10, x = pg.cen.x, y = pg.cen.y;
+  Ln(pg, x, a, x, b, 0.35); Ln(pg, x, pg.h - b, x, pg.h - a, 0.35);
+  Ln(pg, a, y, b, y, 0.35); Ln(pg, pg.w - b, y, pg.w - a, y, 0.35);
 }
 
 function tagSheet(o){
@@ -100,8 +110,9 @@ function tagSheet(o){
     if (o.labels) Tx(pg, x0 + bw / 2, y0 + bw + lab * 0.72, 'ID ' + (o.id0 + i), Math.min(3.2, lab * 0.7), 'middle');
     if (o.guides){ const g = 0.12; Ln(pg, x0, y0, x0 + bw, y0, g, 1); Ln(pg, x0, y0 + bh, x0 + bw, y0 + bh, g, 1); Ln(pg, x0, y0, x0, y0 + bh, g, 1); Ln(pg, x0 + bw, y0, x0 + bw, y0 + bh, g, 1); }
   }
-  foot(pg, STAMP ? 'IDs ' + o.id0 + ' to ' + (o.id0 + fitN - 1) + ' (' + fitN + ' tags)' : o.fam + ' | tag ' + o.size + ' mm | cell ' + c.toFixed(2) + ' mm | margin ' + o.qz + ' cell');
+  foot(pg, STAMP ? (fitN === 1 ? 'Tag ID ' + o.id0 : 'IDs ' + o.id0 + ' to ' + (o.id0 + fitN - 1) + ' (' + fitN + ' tags)') : o.fam + ' | tag ' + o.size + ' mm | cell ' + c.toFixed(2) + ' mm | margin ' + o.qz + ' cell');
   pg.info = { cell: c, block: bw, n: fitN };
+  if (fitN === 1) pg.cen = { x: gx + bw / 2, y: gy + qz + o.size / 2 };
   return pg;
 }
 
@@ -128,6 +139,28 @@ function stripSheet(o){
   return pg;
 }
 
+/* Photo mat: one tag in each corner, the middle left clear for a small object. IDs run TL, TR, BR, BL. */
+function matSheet(o){
+  const pg = mkPage(o.W, o.H), n = CELLS(o.fam), c = o.size / n, qz = o.qz * c, bw = o.size + 2 * qz;
+  if (o.id0 + 4 > DICTS[o.fam].codes.length){ pg.notes.push('Not enough IDs in this family.'); return pg; }
+  if (2 * bw + 40 > Math.min(o.W, o.H) - 2 * MARGIN){ pg.notes.push('Tags are too big for this paper. Reduce the size.'); return pg; }
+  const xl = MARGIN + qz, xr = o.W - MARGIN - qz - o.size, yt = MARGIN + qz, yb = o.H - MARGIN - qz - o.size;
+  const pos = [[xl, yt], [xr, yt], [xr, yb], [xl, yb]];
+  pos.forEach((p, i) => {
+    addTag(pg, o.fam, o.id0 + i, p[0], p[1], o.size);
+    const top = i < 2;
+    if (o.labels) Tx(pg, p[0] + o.size / 2, top ? p[1] + o.size + qz + 4 : p[1] - qz - 1.5, 'ID ' + (o.id0 + i), 3, 'middle');
+  });
+  const dx = xr - xl, dy = yb - yt, free = o.W - 2 * MARGIN - 2 * bw - 12, lx = MARGIN + bw + 6;
+  scaleCheck(pg, { x: lx, len: free >= 112 ? 100 : 50, short: free < 112 });
+  const q = STAMP ? Math.max(0, Math.min(STAMP.q, 28)) : 0;
+  pg.sp = { q, max: Math.floor(free / CHW), lx, yb: o.H - MARGIN - 13.5, qx: MARGIN + bw + 6, qy: MARGIN + (bw - q) / 2 };
+  const mt = 'Mat: ID ' + o.id0 + ' top left, ' + (o.id0 + 1) + ' top right, ' + (o.id0 + 2) + ' bottom right, ' + (o.id0 + 3) + ' bottom left | tag centres ' + dx.toFixed(1) + ' x ' + dy.toFixed(1) + ' mm';
+  if (STAMP) foot(pg, mt); else Tx(pg, o.W / 2, o.H - MARGIN - 1, mt, 2.4, 'middle');
+  pg.info = { cell: c, block: bw, n: 4, mat: { dx, dy, ids: [0, 1, 2, 3].map(i => o.id0 + i), pts: [[0, 0], [dx, 0], [dx, dy], [0, dy]] } };
+  return pg;
+}
+
 function gaugeSheet(o){
   const pg = mkPage(o.W, o.H), c = o.size / CELLS(o.fam), qz = o.qz * c, half = o.size / 2 + qz;
   const bottom = scaleCheck(pg), cx = pg.w / 2, cy = (MARGIN + bottom) / 2, d = o.sd, S = o.sl + 2 * d;
@@ -150,6 +183,7 @@ function gaugeSheet(o){
   });
   foot(pg, 'Stick gauge | ' + o.fam + ' | tag ' + o.size + ' mm | two sheets, stop lines facing, stick between: centre to centre = ' + o.sl + ' + 2 x ' + d + ' = ' + S + ' mm');
   pg.info = { cell: c, block: 2 * half, n: 1, S };
+  pg.cen = { x: cx, y: cy };
   return pg;
 }
 
@@ -206,8 +240,8 @@ function toSVG(pg, preview){
   return s + '</g></svg>';
 }
 
-function toPDF(pg){
-  const k = 72 / 25.4, W = pg.w * k, H = pg.h * k; let c = '', fill = null;
+function pdfContent(pg){
+  const k = 72 / 25.4, H = pg.h * k; let c = '', fill = null;
   for (const it of pg.items){
     if (it.t === 'r'){ const g = it.f === 'k' ? '0' : '1'; if (fill !== g){ c += g + ' g\n'; fill = g; } c += f3(it.x * k) + ' ' + f3(H - (it.y + it.h) * k) + ' ' + f3(it.w * k) + ' ' + f3(it.h * k) + ' re f\n'; }
     else if (it.t === 'l') c += (it.g ? '0.6' : '0') + ' G ' + f3(it.w * k) + ' w ' + f3(it.x1 * k) + ' ' + f3(H - it.y1 * k) + ' m ' + f3(it.x2 * k) + ' ' + f3(H - it.y2 * k) + ' l S\n';
@@ -217,18 +251,26 @@ function toPDF(pg){
       c += '0 g BT /' + (it.b ? 'F2' : 'F1') + ' ' + f3(it.z * k) + ' Tf ' + f3(x * k) + ' ' + f3(H - it.y * k) + ' Td (' + txt + ') Tj ET\n'; fill = '0';
     }
   }
-  const o = [];
+  return c;
+}
+function toPDF(pgs){
+  pgs = Array.isArray(pgs) ? pgs : [pgs];
+  const k = 72 / 25.4, o = [], n = pgs.length;   // objects: 1 catalog, 2 pages, 3-4 fonts, then page + content per sheet
   o[1] = '<< /Type /Catalog /Pages 2 0 R >>';
-  o[2] = '<< /Type /Pages /Kids [3 0 R] /Count 1 >>';
-  o[3] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + f3(W) + ' ' + f3(H) + '] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>';
-  o[4] = '<< /Length ' + c.length + ' >>\nstream\n' + c + 'endstream';
-  o[5] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
-  o[6] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
+  o[2] = '<< /Type /Pages /Kids [' + pgs.map((_, i) => (5 + 2 * i) + ' 0 R').join(' ') + '] /Count ' + n + ' >>';
+  o[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+  o[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
+  pgs.forEach((pg, i) => {
+    const c = pdfContent(pg);
+    o[5 + 2 * i] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + f3(pg.w * k) + ' ' + f3(pg.h * k) + '] /Contents ' + (6 + 2 * i) + ' 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>';
+    o[6 + 2 * i] = '<< /Length ' + c.length + ' >>\nstream\n' + c + 'endstream';
+  });
+  const last = 4 + 2 * n;
   let out = '%PDF-1.4\n', off = [];
-  for (let i = 1; i <= 6; i++){ off[i] = out.length; out += i + ' 0 obj\n' + o[i] + '\nendobj\n'; }
-  const xr = out.length; out += 'xref\n0 7\n0000000000 65535 f \n';
-  for (let i = 1; i <= 6; i++) out += String(off[i]).padStart(10, '0') + ' 00000 n \n';
-  return out + 'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF\n';
+  for (let i = 1; i <= last; i++){ off[i] = out.length; out += i + ' 0 obj\n' + o[i] + '\nendobj\n'; }
+  const xr = out.length; out += 'xref\n0 ' + (last + 1) + '\n0000000000 65535 f \n';
+  for (let i = 1; i <= last; i++) out += String(off[i]).padStart(10, '0') + ' 00000 n \n';
+  return out + 'trailer\n<< /Size ' + (last + 1) + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF\n';
 }
 
 /* ---- sizing maths ---- */
@@ -262,13 +304,13 @@ function carLayout(o){
     Custom: null,
   };
   const AUTOFAM = 'Auto (recommended)';
-  const DEF = { preset: Object.keys(PRESETS)[0], sw: '6.4', iw: '4000', ih: '3000', fl: '3.05', alt: '10', fam: AUTOFAM, auto: true, stamp: true, mkmax: '', qrs: '40', ppc: '4', qz: '1',
-    subh: '1450', mkmm: '200', mkpx: '', mode: 'grid', paper: '297x420', tsz: '200', id0: '0', cnt: '1', sp: '260', sl: '1000', sd: '170', sww: '42',
-    csx: '5', csy: '7', csq: '40', cr: '0.75', kc: '9', kr: '6', bl: '250', bs: '10', lab: true, gd: false,
+  const DEF = { preset: Object.keys(PRESETS)[0], sw: '6.4', iw: '4000', ih: '3000', fl: '3.05', alt: '10', fam: AUTOFAM, auto: true, stamp: true, mkmax: '', qrs: '60', ppc: '4', qz: '1',
+    subh: '1450', mkmm: '200', mkpx: '', mode: 'full', stk: false, mdist: '0.8', paper: 'A3', job: '', objn: '', purp: '', note: '', qlay: true, tsz: '200', id0: '0', cnt: '1', sp: '260', sl: '1000', sd: '170', sww: '42',
+    csx: '5', csy: '7', csq: '40', cr: '0.75', kc: '9', kr: '5', bl: '250', bs: '10', lab: true, gd: false,
     cl: '4400', cw: '1800', ch: '1450', cbh: '900', cg: '700', ctag: '150', ng: '2', obj: 'Custom (any object)', croof: true, cbon: true, tab: 'size' };
   const TABS = [{ key: 'size', label: 'Size' }, { key: 'sheets', label: 'Sheets' }, { key: 'layout', label: 'Layout' }, { key: 'script', label: 'Script' }, { key: 'which', label: 'Which marker' }];
-  const CHECKS = ['lab', 'gd', 'croof', 'cbon', 'auto', 'stamp'];
-  const SHEET_IDS = ['mode', 'paper', 'tsz', 'id0', 'cnt', 'sp', 'sl', 'sd', 'sww', 'csx', 'csy', 'csq', 'cr', 'kc', 'kr', 'bl', 'bs'];
+  const CHECKS = ['lab', 'gd', 'croof', 'cbon', 'auto', 'stamp', 'qlay', 'stk'];
+  const SHEET_IDS = ['mode', 'stk', 'mdist', 'paper', 'tsz', 'id0', 'cnt', 'sp', 'sl', 'sd', 'sww', 'csx', 'csy', 'csq', 'cr', 'kc', 'kr', 'bl', 'bs'];
 
   function download(name, data, type) {
     const a = document.createElement('a');
@@ -284,8 +326,12 @@ function carLayout(o){
     const OBJ = await WT.load('data/markers/objects.json');
     DICTS = D;
     const st = Object.assign({}, DEF, WT.store.get('markers', {}));
+    if (st.paper !== 'A3' && st.paper !== 'A4') st.paper = 'A3';   // older saves held a paper size with orientation
+    if (st.mode === 'gauge') { st.mode = 'full'; st.stk = true; }
+    if (!['full', 'mat', 'grid', 'strip', 'charuco', 'checker', 'bar'].includes(st.mode)) st.mode = 'full';
     const fams = [AUTOFAM].concat(Object.keys(D));
     const opt = (list, v) => list.map((x) => `<option${x === v ? ' selected' : ''}>${wesc(x)}</option>`).join('');
+    const tfield = (id, label) => `<label data-f="${id}">${label}<input id="mk-${id}" type="text" maxlength="60"></label>`;
     const field = (id, label, extra) => `<label data-f="${id}">${label}<input id="mk-${id}" inputmode="decimal" ${extra || ''}></label>`;
     WT.$view.innerHTML = `<p class="intro">Printable AprilTag, ArUco, ChArUco, checkerboard and scale-bar sheets at true size, a size rule for your camera, a layout for any object and a script to correct perspective.</p>
       <form class="calc" onsubmit="return false">
@@ -312,24 +358,36 @@ function carLayout(o){
       </div>
       <div id="mk-sheets" data-t="sheets" hidden>
         <form class="calc" onsubmit="return false">
-          <div class="row2"><label class="inline"><input id="mk-auto" type="checkbox"> Auto: family, paper, QR from tag size</label><label class="inline"><input id="mk-stamp" type="checkbox"> Print settings and QR</label></div>
-          <div class="row2" data-m="grid strip gauge">${field('mkmax', 'Or max tag block (mm), optional')}${field('qrs', 'QR size (mm, 0 = off)')}</div>
-          <div class="row2"><label>Sheet type<select id="mk-mode">${[['grid', 'Tags on a grid'], ['strip', 'Fixed-spacing strip'], ['gauge', 'Stick gauge (one tag per sheet)'], ['charuco', 'ChArUco board'], ['checker', 'Checkerboard'], ['bar', 'Scale bar']].map((o) => `<option value="${o[0]}"${o[0] === st.mode ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
-            <label>Paper<select id="mk-paper">${Object.keys(PAPERS).map((k) => `<option value="${k}"${k === st.paper ? ' selected' : ''}>${PAPERS[k]}</option>`).join('')}</select></label></div>
-          <div class="row2" data-m="grid strip gauge">${field('tsz', 'Tag size, outer black (mm)')}${field('id0', 'First ID')}</div>
-          <div class="row2" data-m="grid strip">${field('cnt', 'How many')}<span data-m="strip" style="flex:1">${field('sp', 'Centre spacing (mm)')}</span></div>
-          <div class="row2" data-m="gauge">${field('sl', 'Stick length (mm)')}${field('sd', 'Tag centre to stop line (mm)')}</div>
-          <div class="row2" data-m="gauge">${field('sww', 'Stick width (mm)')}</div>
+          <div class="row2"><label>Sheet type<select id="mk-mode">${[['full', 'Large tag, one per sheet'], ['mat', 'Photo mat (tags in the corners)'], ['grid', 'Cut-out tags (several per sheet)']].map((o) => `<option value="${o[0]}"${o[0] === st.mode ? ' selected' : ''}>${o[1]}</option>`).join('')}<optgroup label="Other sheets">${[['strip', 'Fixed-spacing strip'], ['charuco', 'ChArUco board'], ['checker', 'Checkerboard'], ['bar', 'Scale bar']].map((o) => `<option value="${o[0]}"${o[0] === st.mode ? ' selected' : ''}>${o[1]}</option>`).join('')}</optgroup></select></label>
+            <label>Paper<select id="mk-paper"><option value="A3">A3</option><option value="A4">A4</option></select></label></div>
+          <div class="row2"><span data-m="full grid strip" style="flex:1">${field('cnt', 'Number of sheets (tags for cut-outs)')}</span><span data-q="1" style="flex:1">${tfield('job', 'Job name')}</span></div>
+          <div class="row2" data-m="strip">${field('sp', 'Centre spacing (mm)')}</div>
           <div class="row2" data-m="charuco">${field('csx', 'Squares across')}${field('csy', 'Squares down')}</div>
           <div class="row2" data-m="charuco checker">${field('csq', 'Square (mm)')}<span data-m="charuco" style="flex:1">${field('cr', 'Marker / square')}</span></div>
           <div class="row2" data-m="checker">${field('kc', 'Columns')}${field('kr', 'Rows')}</div>
           <div class="row2" data-m="bar">${field('bl', 'Bar length (mm)')}${field('bs', 'Segments')}</div>
-          <div class="row2"><label class="inline" data-m="grid strip"><input id="mk-lab" type="checkbox"> ID labels</label><label class="inline" data-m="grid"><input id="mk-gd" type="checkbox"> Cut guides</label>
-            <button class="btn" id="mk-fit" type="button" data-m="grid strip">Largest tag that fits</button></div>
+          <details data-q="1"><summary>Job details (for the QR)</summary>
+            <div class="row2">${tfield('objn', 'Object')}${tfield('purp', 'Purpose')}</div>
+            <div class="row2">${tfield('note', 'Note for the QR')}</div>
+            <label class="inline"><input id="mk-qlay" type="checkbox"> Include the Layout tab's tag positions in the QR</label>
+          </details>
+          <details><summary>Advanced</summary>
+            <div class="row2"><label class="inline"><input id="mk-auto" type="checkbox"> Auto: family and tag size</label><label class="inline"><input id="mk-stamp" type="checkbox"> Print settings and QR</label></div>
+            <div class="row2" data-m="full grid strip mat">${field('tsz', 'Tag size, outer black (mm)')}${field('id0', 'First ID')}</div>
+            <div class="row2"><span data-m="grid strip mat" style="flex:1">${field('mkmax', 'Or max tag block (mm), optional')}</span>${field('qrs', 'QR size (mm, 0 = off)')}</div>
+            <label class="inline" data-m="full"><input id="mk-stk" type="checkbox"> Stick stop lines (42 mm timber gauge, landscape)</label>
+            <div class="row2" data-m="gauge">${field('sl', 'Stick length (mm)')}${field('sd', 'Tag centre to stop line (mm)')}</div>
+            <div class="row2" data-m="gauge">${field('sww', 'Stick width (mm)')}</div>
+            <div class="row2" data-m="mat">${field('mdist', 'Camera distance (m)')}</div>
+            <div class="row2"><label class="inline" data-m="full grid strip mat"><input id="mk-lab" type="checkbox"> ID labels</label><label class="inline" data-m="grid"><input id="mk-gd" type="checkbox"> Cut guides</label>
+              <button class="btn" id="mk-fit" type="button" data-m="grid strip">Largest tag that fits</button></div>
+          </details>
         </form>
         <p class="foot" id="mk-sst"></p>
         <div class="mk-prev" id="mk-prev"></div>
-        <div class="row2" style="margin-top:10px"><button class="btn" id="mk-pdf" type="button">Download PDF (true size)</button><button class="btn" id="mk-svg" type="button">Download SVG</button></div>
+        <label data-pg="1" hidden>Sheet shown<select id="mk-pgsel"></select></label>
+        <div class="row2" style="margin-top:10px"><button class="btn" id="mk-pdf" type="button">Download PDF (true size)</button><button class="btn" id="mk-svg" type="button">Download SVG (sheet shown)</button></div>
+        <button class="btn" id="mk-matjson" type="button" data-m="mat" style="margin-top:8px">Download layout.json for this mat</button>
         <p class="foot">Print at 100% / Actual size with page scaling off. Then measure the scale-check bar at the foot of the sheet: it must read 100.0 mm (50 mm on A5). If not, fix the print scale before trusting any size or spacing.</p>
       </div>
       <div id="mk-layout" data-t="layout" hidden>
@@ -420,76 +478,122 @@ function carLayout(o){
     }
     const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
     const camShort = () => { const p = $('preset').value; return p === 'Custom' ? '' : p.split(/ \(|, /)[0]; };
-    const TAGM = ['grid', 'strip', 'gauge'];
+    const TAGM = ['full', 'grid', 'strip', 'gauge', 'mat'];
+    const LAND = ['mat', 'strip'];   // sheets that suit a wide page; the rest take a tall one. The user only picks A3 or A4.
+    const PK = { A3: ['297x420', '420x297'], A4: ['210x297', '297x210'] };
+    const pkFor = (paper, m) => PK[paper][LAND.includes(m) || (m === 'full' && $('stk').checked) ? 1 : 0];
+    let curPages = [];
     function readSheet(pk, auto) {
       const [W, H] = pk.split('x').map(Number), raw = camRaw(), m = $('mode').value, qz = raw.qz;
       let size = num('tsz'), mx = num('mkmax');
-      if (auto && TAGM.includes(m) && mx > 0) {   // user fixed the footprint: work the tag size back from it
+      if (auto && ['grid', 'strip', 'gauge', 'mat'].includes(m) && mx > 0) {   // user fixed the footprint: work the tag size back from it
         let f = famFor(mx / (1 + 2 * qz / 8)); size = Math.floor(mx / (1 + 2 * qz / CELLS(f)));
         f = famFor(size); size = Math.floor(mx / (1 + 2 * qz / CELLS(f)));
       }
-      const fam = TAGM.includes(m) ? famFor(size) : famFor(num('csq') * num('cr'));
+      const fam = TAGM.includes(m) ? famFor(m === 'full' && auto ? 250 : size) : famFor(num('csq') * num('cr'));
       return { W, H, fam, qz, size, id0: Math.round(num('id0')), count: Math.round(num('cnt')), spacing: num('sp'), sl: num('sl'), sd: num('sd'), sww: num('sww'),
         labels: $('lab').checked, guides: $('gd').checked, sx: Math.round(num('csx')), sy: Math.round(num('csy')), sq: num('csq'), ratio: num('cr'), cols: Math.round(num('kc')), rows: Math.round(num('kr')), len: num('bl'), segs: Math.round(num('bs')) };
     }
-    function stampLinesFor(o, m, pk) {
-      const raw = camRaw(), g = gsd(raw.alt, raw.sw, raw.iw, raw.fl), cs = camShort();
+    function stampLinesFor(o, m, pk, ctx) {
+      const raw = camRaw(); if (m === 'mat') raw.alt = num('mdist') || 0.8;
+      const g = gsd(raw.alt, raw.sw, raw.iw, raw.fl), cs = camShort(), paper = $('paper').value;
       const a = TAGM.includes(m) ? `SETTINGS: ${o.fam} | tag ${o.size} mm | cell ${(o.size / CELLS(o.fam)).toFixed(2)} mm | margin ${o.qz} cell`
         : m === 'charuco' ? `SETTINGS: ChArUco ${o.sx}x${o.sy} | square ${o.sq} mm | marker ${(o.sq * o.ratio).toFixed(1)} mm | ${o.fam}`
         : m === 'checker' ? `SETTINGS: checkerboard ${o.cols}x${o.rows} | square ${o.sq} mm` : `SETTINGS: scale bar ${o.len} mm | ${o.segs} segments`;
-      return [a, `${PAPERS[pk]} | printed ${today()} | planned for ${cs ? cs + ', ' : ''}${fmt(raw.alt, 1)} m = ${fmt(g, 2)} mm/px`];
+      const jb = ($('job').value || '').trim(), sh = m === 'full' ? ` | sheet ${ctx.i + 1} of ${ctx.N}, ID ${o.id0}` : '';
+      return [a, `${paper} | printed ${today()} | ${m === 'mat' ? 'camera ' : 'planned for '}${cs ? cs + ', ' : ''}${fmt(raw.alt, m === 'mat' ? 2 : 1)} m = ${fmt(g, 2)} mm/px${sh}${ctx.stk ? ' | stick ' + o.sl + ' mm, stops ' + o.sd + ' mm' : ''}`].concat(jb ? ['JOB: ' + jb] : []);
     }
-    function payloadText(o, m, pk, pg) {
-      const a = ['WTM1', m === 'charuco' || TAGM.includes(m) ? o.fam : m];
-      if (TAGM.includes(m)) a.push('tag=' + o.size + 'mm', 'cell=' + (o.size / CELLS(o.fam)).toFixed(2) + 'mm', 'qz=' + o.qz);
-      a.push(m);
-      if (m === 'grid' || m === 'strip') { const n = pg.info ? pg.info.n : 0; a.push('ids=' + o.id0 + '-' + (o.id0 + Math.max(0, n - 1))); if (m === 'strip') a.push('sp=' + o.spacing + 'mm'); }
-      if (m === 'gauge') a.push('id=' + o.id0, 'stick=' + o.sl + 'mm', 'stop=' + o.sd + 'mm', 'S=' + (o.sl + 2 * o.sd) + 'mm');
-      if (m === 'charuco') a.push(o.sx + 'x' + o.sy, 'sq=' + o.sq + 'mm', 'mk=' + (o.sq * o.ratio).toFixed(1) + 'mm');
-      if (m === 'checker') a.push(o.cols + 'x' + o.rows, 'sq=' + o.sq + 'mm');
-      if (m === 'bar') a.push(o.len + 'mm', o.segs + 'seg');
-      a.push(pk === '420x297' ? 'A3L' : pk === '297x420' ? 'A3' : pk === '297x210' ? 'A4L' : pk === '210x297' ? 'A4' : 'A5', 'alt=' + fmt(num('alt'), 1) + 'm', today());
-      return a.join(';');
+    function layoutText(m, pg) {
+      if (m === 'mat' && pg.info && pg.info.mat) { const t = pg.info.mat; return 'mat tags (mm, origin = centre of ID ' + t.ids[0] + ', x right, y down): ' + t.ids.map((id, k) => id + ' at ' + fmt(t.pts[k][0], 1) + ',' + fmt(t.pts[k][1], 1)).join('; '); }
+      if (!$('qlay').checked || !curLayout || ['mat', 'grid'].includes(m)) return '';
+      const ob = $('obj').value === 'Custom (any object)' ? 'object' : $('obj').value;
+      const pl = Object.keys(curLayout.planes).map((k) => { const P = curLayout.planes[k]; return k + ' z=' + P.z_mm + ': ' + Object.keys(P.markers).map((id) => id + ' at ' + fmt(P.markers[id][0], 0) + ',' + fmt(P.markers[id][1], 0)).join('; '); });
+      return 'layout (mm, origin = centre of ID 0, x along length, y across): ' + ob + ' ' + num('cl') + ' x ' + num('cw') + ' x ' + num('ch') + ' high; ' + pl.join(' | ') + '; ground tag size ' + num('ctag') + ' mm';
     }
-    function buildSheet(pk, auto, ov) {
-      const m = $('mode').value, o = readSheet(pk, auto); if (ov) o.size = ov;
+    function payloadText(o, m, pk, pg, ctx) {
+      if (m === 'mat' && pg.info && pg.info.mat) {   // short: this sits on a sheet with an object on it
+        const t = pg.info.mat, jb = ($('job').value || '').trim().slice(0, 24);
+        return ['WTM1', 'mat', o.fam, 'tag=' + o.size, 'ids=' + t.ids[0] + '-' + t.ids[3], 'dx=' + fmt(t.dx, 1), 'dy=' + fmt(t.dy, 1), $('paper').value].concat(jb ? [jb] : []).join(';');
+      }
+      const raw = camRaw(), g = gsd(raw.alt, raw.sw, raw.iw, raw.fl), L = [];
+      const kv = [['job', $('job').value], ['object', $('objn').value], ['purpose', $('purp').value], ['note', $('note').value]].filter((x) => (x[1] || '').trim()).map((x) => x[0] + '=' + x[1].trim());
+      L.push('WTM1 ' + (kv.length ? kv.join('; ') : 'Workshop Toolkit fiducial sheet'));
+      const a = [m === 'charuco' || TAGM.includes(m) ? o.fam : m];
+      if (TAGM.includes(m)) a.push('tag=' + o.size + 'mm', 'cell=' + (o.size / CELLS(o.fam)).toFixed(2) + 'mm', 'margin=' + o.qz + 'cell');
+      a.push('sheet=' + m, 'paper=' + $('paper').value, 'n=' + (ctx.i + 1) + '/' + ctx.N);
+      if (m === 'full' || m === 'gauge') a.push('id=' + o.id0);
+      if (m === 'grid' || m === 'strip') a.push('ids=' + o.id0 + '-' + (o.id0 + Math.max(0, (pg.info ? pg.info.n : 1) - 1)));
+      if (m === 'strip') a.push('spacing=' + o.spacing + 'mm');
+      if (m === 'mat') a.push('ids=' + o.id0 + '-' + (o.id0 + 3), 'corners=TL,TR,BR,BL');
+      if (m === 'gauge' || ctx.stk) a.push('stick=' + o.sl + 'mm', 'stop=' + o.sd + 'mm', 'centre-to-centre=' + (o.sl + 2 * o.sd) + 'mm');
+      if (m === 'charuco') a.push(o.sx + 'x' + o.sy, 'square=' + o.sq + 'mm', 'marker=' + (o.sq * o.ratio).toFixed(1) + 'mm');
+      if (m === 'checker') a.push(o.cols + 'x' + o.rows, 'square=' + o.sq + 'mm');
+      if (m === 'bar') a.push(o.len + 'mm', o.segs + 'segments');
+      L.push(a.join('; '));
+      const lt = layoutText(m, pg); if (lt) L.push(lt);
+      L.push('plan: ' + (camShort() || 'camera') + ' at ' + fmt(raw.alt, 1) + ' m, ' + fmt(g, 2) + ' mm/px; printed ' + today() + '; print scale must be 100% (check the bar)');
+      return L.join('\n');
+    }
+    function makePage(m, o, pk, ctx) {
+      STAMP = $('stamp').checked && m !== 'grid' ? { q: Math.max(0, num('qrs') || 0), lines: stampLinesFor(o, m, pk, ctx), text: '' } : null;
+      const pg = m === 'full' && ctx.stk ? gaugeSheet(o) : m === 'full' || m === 'grid' ? tagSheet(o) : m === 'mat' ? matSheet(o) : m === 'strip' ? stripSheet(o) : m === 'gauge' ? gaugeSheet(o) : m === 'charuco' ? charucoSheet(o) : m === 'checker' ? checkerSheet(o) : barSheet(o);
+      if (STAMP) { STAMP.text = ctx.probe ? 'x' : payloadText(o, m, pk, pg, ctx); applyStamp(pg); }
+      STAMP = null;
+      if (m === 'full') { edgeTicks(pg); if (pg.cen){ pg.items = pg.items.filter((it) => !(it.t === 't' && it.s === 'ID ' + o.id0 && it.z === 4)); Tx(pg, MARGIN, MARGIN + 11, 'ID ' + o.id0, 14, 'start', true); } }
+      return pg;
+    }
+    function fillSize(o, pk, N, stk) {   // largest tag that leaves the settings block and QR clear
+      let size = Math.floor((o.W - 2 * MARGIN) / (1 + 2 * o.qz / CELLS(o.fam)));
+      for (; size > 20; size--) { const t = makePage('full', Object.assign({}, o, { size, count: 1 }), pk, { i: 0, N, probe: true, stk }); if (t.info && t.info.n === 1 && !t.notes.some((x) => /fit/.test(x))) return size; }
+      return size;
+    }
+    const mx0 = () => num('mkmax');
+    function buildSheets() {
+      const m = $('mode').value, auto = $('auto').checked, pk = pkFor($('paper').value, m), o = readSheet(pk, auto);
       if (TAGM.includes(m) && ![o.size, o.id0 + 1].every((v) => v > 0)) return null;
       if (m === 'gauge' && ![o.sl, o.sd, o.sww].every((v) => v > 0)) return null;
-      const q = $('stamp').checked ? Math.max(0, num('qrs') || 0) : 0;
-      STAMP = $('stamp').checked ? { q, lines: stampLinesFor(o, m, pk), text: '' } : null;
-      const pg = m === 'grid' ? tagSheet(o) : m === 'strip' ? stripSheet(o) : m === 'gauge' ? gaugeSheet(o) : m === 'charuco' ? charucoSheet(o) : m === 'checker' ? checkerSheet(o) : barSheet(o);
-      if (STAMP) { STAMP.text = payloadText(o, m, pk, pg); applyStamp(pg); }
-      STAMP = null;
-      return { pg, o, pk };
+      if (m === 'mat' && auto && !(mx0() > 0)) o.size = Math.floor(Math.min(o.W, o.H) * 0.21 / 5) * 5;   // corner tags about a fifth of the short side
+      let pgs = [], extra = '';
+      if (m === 'full') {
+        let N = Math.max(1, Math.min(60, o.count || 1)); const cap = DICTS[o.fam].codes.length - o.id0;
+        if (N > cap) { extra = 'Family has IDs up to ' + (DICTS[o.fam].codes.length - 1) + ', so sheets stop at ' + cap + '.'; N = Math.max(1, cap); }
+        const stk = $('stk').checked;
+        if (auto) o.size = fillSize(o, pk, N, stk);
+        for (let k = 0; k < N; k++) pgs.push(makePage('full', Object.assign({}, o, { id0: o.id0 + k, count: 1 }), pk, { i: k, N, stk }));
+      } else {
+        pgs = [makePage(m, o, pk, { i: 0, N: 1 })];
+        if (['charuco', 'checker'].includes(m) && pgs[0].notes.some((x) => /fit/.test(x))) {   // boards take whichever way up fits
+          const alt = PK[$('paper').value].find((k) => k !== pk), o2 = readSheet(alt, auto), t = makePage(m, o2, alt, { i: 0, N: 1 });
+          if (!t.notes.some((x) => /fit/.test(x))) { pgs = [t]; return { pgs, o: o2, pk: alt, m, extra }; }
+        }
+      }
+      return { pgs, o, pk, m, extra };
     }
     function renderSheet() {
-      const m = $('mode').value, auto = $('auto').checked;
-      WT.$view.querySelectorAll('#mk-sheets [data-m]').forEach((e) => { e.style.display = e.dataset.m.split(' ').includes(m) ? '' : 'none'; });
-      $('paper').disabled = auto && TAGM.includes(m); $('tsz').disabled = auto && TAGM.includes(m) && num('mkmax') > 0;
-      let res;
-      if (auto && TAGM.includes(m)) {   // smallest paper that holds the request, with room for the settings block
-        const tries = m === 'gauge' ? ['420x297'] : m === 'strip' ? ['297x210', '420x297'] : ['210x297', '297x420', '420x297'], want = Math.round(num('cnt')) || 1;
-        for (const pk of tries) {
-          let r = buildSheet(pk, true); if (!r) return;
-          if (m === 'gauge') {   // the settings block takes paper height: shrink the tag until it fits, and say so
-            let ov = r.o.size; const was = ov;
-            while (r.pg.notes.some((n) => /taller/.test(n)) && ov > 40) { ov -= 5; r = buildSheet(pk, true, ov); }
-            if (ov < was) r.shrunk = [was, ov];
-          }
-          const got = r.pg.info ? r.pg.info.n : 0;
-          if (!res || got > res.got) { res = r; res.got = got; }   // keep the paper that holds the most, in case none holds all
-          if (m === 'gauge' || (m === 'grid' ? got >= want : got > 0)) { res = r; break; }
-        }
-        $('paper').value = res.pk; if (num('mkmax') > 0) $('tsz').value = res.o.size;
-      } else { res = buildSheet($('paper').value, auto); if (!res) return; }
-      const { pg, o, pk } = res, c = camRaw(); if (res.shrunk) pg.notes.push(`Tag cut from ${res.shrunk[0]} to ${res.shrunk[1]} mm to fit beside the settings block. Turn off Print settings and QR to keep ${res.shrunk[0]} mm.`); curSheet = pg; curFam = o.fam; $('prev').innerHTML = toSVG(pg, true);
+      const m = $('mode').value, auto = $('auto').checked, stampOn = $('stamp').checked && m !== 'grid';
+      const em = m === 'full' && $('stk').checked ? ['full', 'gauge'] : [m];
+      WT.$view.querySelectorAll('#mk-sheets [data-m]').forEach((e) => { e.style.display = e.dataset.m.split(' ').some((x) => em.includes(x)) ? '' : 'none'; });
+      WT.$view.querySelectorAll('#mk-sheets [data-q]').forEach((e) => { e.style.display = stampOn ? '' : 'none'; });
+      $('tsz').disabled = auto && (m === 'full' || m === 'mat' || (['grid', 'strip', 'gauge', 'mat'].includes(m) && num('mkmax') > 0));
+      const res = buildSheets(); if (!res) return;
+      const { pgs, o, pk } = res, c = camRaw(); curPages = pgs;
+      const sel = $('pgsel'); let idx = Math.min(parseInt(sel.value || '0', 10) || 0, pgs.length - 1);
+      if (sel.options.length !== pgs.length) { sel.innerHTML = pgs.map((_, k) => `<option value="${k}">${k + 1} of ${pgs.length}</option>`).join(''); }
+      sel.value = String(idx); WT.$view.querySelector('[data-pg]').hidden = pgs.length < 2;
+      const pg = pgs[idx]; curSheet = pg; curFam = o.fam; $('prev').innerHTML = toSVG(pg, true);
+      if ((m === 'full' || m === 'mat') && auto) $('tsz').value = o.size;
+      if (res.m !== 'mat') $('matjson').style.display = 'none';
       const g = gsd(c.alt, c.sw, c.iw, c.fl); let s = '';
-      if (auto && TAGM.includes(m)) s += `<b>Auto:</b> ${wesc(o.fam)}, ${PAPERS[pk]}, tag ${o.size} mm. `;
-      if (m === 'gauge' && pg.info) s += `Print twice, IDs ${o.id0} and ${o.id0 + 1}. Stop lines facing, stick between with its ends on the lines. Centre to centre = ${o.sl} + 2 × ${o.sd} = <b>${fmt(pg.info.S, 1)} mm</b>. For exactly 1000 mm centres cut the stick to ${fmt(1000 - 2 * o.sd, 1)} mm. `;
-      if (TAGM.includes(m) && pg.info) { const p = pg.info.cell / g; s += `Cell ${fmt(pg.info.cell, 2)} mm = ${fmt(p, 1)} px/cell at ${fmt(c.alt, 1)} m (${p >= c.ppc ? 'meets target' : p >= 3 ? 'marginal' : 'too small'}). `; }
+      if (auto && TAGM.includes(m)) s += `<b>Auto:</b> ${wesc(o.fam)}, ${$('paper').value}, tag ${o.size} mm${m === 'full' ? ' (fills the sheet)' : ''}. `;
+      if (m === 'full' && $('stk').checked && pg.info && pg.info.S) s += `Any two sheets work as a pair. Stop lines facing, stick between with its ends on the lines. Centre to centre = ${o.sl} + 2 × ${o.sd} = <b>${fmt(pg.info.S, 1)} mm</b>. For exactly 1000 mm centres cut the stick to ${fmt(1000 - 2 * o.sd, 1)} mm. `;
+      if (m === 'mat' && pg.info && pg.info.mat) s += `Tag centres ${fmt(pg.info.mat.dx, 1)} × ${fmt(pg.info.mat.dy, 1)} mm apart. Check the bar before trusting them. `;
+      if (TAGM.includes(m) && pg.info) { const gg = m === 'mat' ? gsd(num('mdist') || 0.8, c.sw, c.iw, c.fl) : g; const p = pg.info.cell / gg; s += `Cell ${fmt(pg.info.cell, 2)} mm = ${fmt(p, 1)} px/cell at ${m === 'mat' ? fmt(num('mdist') || 0.8, 2) : fmt(c.alt, 1)} m (${p >= c.ppc ? 'meets target' : p >= 3 ? 'marginal' : 'too small'}). `; }
       if (m === 'charuco') s += `Marker cell ${fmt(o.sq * o.ratio / CELLS(o.fam), 2)} mm = ${fmt(o.sq * o.ratio / CELLS(o.fam) / g, 1)} px/cell at ${fmt(c.alt, 1)} m. Use ArUco 4x4 for ChArUco in OpenCV. `;
-      if (pg.qr) s += `QR ${fmt(pg.qr.q, 0)} mm, ${pg.qr.n} modules of ${fmt(pg.qr.cell, 2)} mm. From the air it only reads below about ${fmt(maxAlt(pg.qr.cell, 3, c.sw, c.iw, c.fl), 1)} m; close photos and phones read it fine, so keep the tag IDs and layout.json as the working record. `;
+      if (pg.qr) s += `QR ${fmt(pg.qr.q, 0)} mm, ${pg.qr.n} modules, ${pg.qr.chars} characters. It carries the job, tag settings and layout for whoever reads the photo; from the air it only reads very close in. `;
+      if (m === 'grid') s += 'Cut-outs: cut anywhere outside the black square. A sloppy cut is fine as long as the black edge stays whole. ';
+      if (res.extra) s += res.extra + ' ';
       $('sst').innerHTML = s + (pg.notes.length ? `<span class="amb">${pg.notes.map(wesc).join(' ')}</span>` : '');
+      if (m === 'mat' && pg.info && pg.info.mat) $('matjson').style.display = '';
     }
     function renderLayout() {
       const o = { L: num('cl'), W: num('cw'), H: num('ch'), Hb: num('cbh'), g: num('cg'), tag: num('ctag'), ng: parseInt($('ng').value, 10), roof: $('croof').checked, bonnet: $('cbon').checked };
@@ -508,7 +612,7 @@ function carLayout(o){
       $('ltab').innerHTML = '<thead><tr><th>ID</th><th>Plane</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody>' + Object.keys(L.planes).map((pn) => Object.keys(L.planes[pn].markers).map((id) =>
         `<tr><td>${id}</td><td>${pn}</td><td>${fmt(L.planes[pn].markers[id][0], 1)}</td><td>${fmt(L.planes[pn].markers[id][1], 1)}</td><td>${L.planes[pn].z_mm}</td></tr>`).join('')).join('') + '</tbody>';
     }
-    const all = () => { save(); renderSize(); renderSheet(); renderLayout(); };
+    const all = () => { save(); renderSize(); renderLayout(); renderSheet(); };
     WT.$view.querySelectorAll('input,select').forEach((x) => x.addEventListener(x.tagName === 'SELECT' || x.type === 'checkbox' ? 'change' : 'input', all));
     $('preset').addEventListener('change', () => { const p = PRESETS[$('preset').value]; if (p) { $('sw').value = p[0]; $('iw').value = p[1]; $('ih').value = p[2]; $('fl').value = p[3]; } all(); });
     $('obj').addEventListener('change', () => {
@@ -519,18 +623,21 @@ function carLayout(o){
     });
     ['cl', 'cw', 'ch'].forEach((id) => $(id).addEventListener('input', () => { $('obj').value = 'Custom (any object)'; $('lobj').textContent = ''; save(); }));
     ['sw', 'iw', 'ih', 'fl'].forEach((id) => $(id).addEventListener('input', () => { $('preset').value = 'Custom'; save(); }));
-    $('mode').addEventListener('change', () => { if ($('mode').value === 'gauge') $('paper').value = '420x297'; all(); });
+    $('mode').addEventListener('change', () => { if ($('mode').value === 'strip') $('paper').value = 'A3'; all(); });
+    $('pgsel').addEventListener('change', renderSheet);
     $('use').addEventListener('click', () => { if (mkFl) { $('fl').value = +mkFl.toFixed(2); $('preset').value = 'Custom'; all(); } });
     $('fit').addEventListener('click', () => {
-      const c = cam(), [W, H] = $('paper').value.split('x').map(Number), n = cells(), k = 1 + 2 * c.qz / n, lab = $('lab').checked ? 6 : 0;
+      const c = cam(), [W, H] = pkFor($('paper').value, $('mode').value).split('x').map(Number), n = cells(), k = 1 + 2 * c.qz / n, lab = $('lab').checked ? 6 : 0;
       $('tsz').value = Math.floor(Math.min((W - 2 * MARGIN) / k, (H - MARGIN - 12 - MARGIN - lab) / k)); $('cnt').value = 1; all();
     });
     const base = () => `marker-${$('mode').value}-${curFam.replace(/\s+/g, '-').toLowerCase()}-${$('paper').value}`;
+    $('matjson').addEventListener('click', () => { const pg = curPages[0]; if (!pg || !pg.info || !pg.info.mat) return; const t = pg.info.mat;
+      download('layout.json', JSON.stringify({ note: 'Photo mat. Marker CENTRE coordinates in mm, x right, y down, origin = centre of the first tag. Ground plane only.', dict: curFam, tag_mm: num('tsz'), planes: { ground: { z_mm: 0, markers: Object.fromEntries(t.ids.map((id, k) => [id, [+t.pts[k][0].toFixed(1), +t.pts[k][1].toFixed(1)]])) } } }, null, 1), 'application/json'); });
     $('svg').addEventListener('click', () => curSheet && download(base() + '.svg', toSVG(curSheet, false), 'image/svg+xml'));
-    $('pdf').addEventListener('click', () => { if (!curSheet) return; const s = toPDF(curSheet), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; download(base() + '.pdf', u, 'application/pdf'); });
+    $('pdf').addEventListener('click', () => { if (!curSheet) return; const s = toPDF(curPages.length ? curPages : curSheet), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; download(base() + '.pdf', u, 'application/pdf'); });
     $('json').addEventListener('click', () => { if (!curLayout) return; const c = cam();
       download('layout.json', JSON.stringify({ note: 'Marker CENTRE coordinates in mm, x right, y down, origin = centre of marker 0. Edit to measured values. Top and mid positions only need to be roughly right: each is scaled from its own tag.', dict: famFor(num('ctag')), tag_mm: num('ctag'), planes: curLayout.planes }, null, 1), 'application/json'); });
-    $('tosh').addEventListener('click', () => { $('mode').value = 'grid'; $('tsz').value = num('ctag'); $('id0').value = 0; $('cnt').value = curLayout ? curLayout.total : 4; $('paper').value = '297x420'; all(); showTab('sheets'); });
+    $('tosh').addEventListener('click', () => { $('mode').value = 'full'; $('tsz').value = num('ctag'); $('id0').value = 0; $('cnt').value = curLayout ? curLayout.total : 4; $('auto').checked = false; all(); showTab('sheets'); });
     $('dlpy').addEventListener('click', () => { download(SCR.file, SCR.src, 'text/x-python'); $('pym').textContent = 'Saved ' + SCR.file; });
     $('cppy').addEventListener('click', async () => { $('pym').textContent = (await WT.copy(SCR.src)) ? 'Copied.' : 'Copy failed. Use Download.'; });
     showTab(st.tab); all();
