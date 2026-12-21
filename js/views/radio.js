@@ -259,10 +259,17 @@
     $el.querySelector('#phi').addEventListener('input', go); go();
   }
   function morse($el, C) {
-    const M = C.morse;
+    const view = WT.store.get('radio.mo.view', 'send') === 'chart' ? 'chart' : 'send';
+    $el.innerHTML = `${WT.chips([{ key: 'send', label: 'Send' }, { key: 'chart', label: 'Chart' }], view).replace('class="chips"', 'class="chips small" id="mov"')}<div id="mop"></div>`;
+    $el.querySelector('#mov').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; WT.morse.stop(); WT.store.set('radio.mo.view', b.dataset.k); morse($el, C); });
+    const $m = $el.querySelector('#mop');
+    if (view === 'send') WT.morse.send($m, C.morse); else morseChart($m, C.morse);
+  }
+  function morseChart($el, M) {
     const tbl = (head, rows) => `<table class="tbl wrapl"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
     const crow = ([c, p]) => `<tr><td><b>${esc(c)}</b></td><td>${pat(p)}</td><td>${sound(p)}</td></tr>`;
     $el.innerHTML = `<p class="intro">${esc(M.intro)}</p>
+      <p class="intro"><b>Tap a letter, number, mark or prosign to hear it.</b></p>
       <h2 class="group">Timing</h2>${M.timing.map(([a, b]) => row(esc(a), esc(b))).join('')}
       <h2 class="group">Letters</h2>${tbl(['Letter', 'Pattern', 'Sounds like'], M.letters.map(crow))}
       <h2 class="group">Numbers</h2>${tbl(['Digit', 'Pattern', 'Sounds like'], M.digits.map(crow))}
@@ -272,6 +279,7 @@
       <h2 class="group">Learning it</h2><ul class="list wrap" id="mol">${M.learn.map(([h, b]) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(h)}</span></button><div class="item-body" hidden><p class="intro">${esc(b)}</p></div></li>`).join('')}</ul>
       <p class="foot">${esc(M.src)} ● is a dit and ▬ is a dah.</p>`;
     expandable($el.querySelector('#mol'));
+    $el.querySelectorAll('tr').forEach((tr) => { const m = tr.querySelector('.mc'); if (m) tr.addEventListener('click', () => WT.morse.hear(m.getAttribute('aria-label'))); });
   }
 
   // ---- Repeaters (NSW/ACT, 2 m and 70 cm)
@@ -356,7 +364,7 @@
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
       ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), ph: () => phonetic($p, CD), mo: () => morse($p, CD), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ac: () => antcalc($p), ic: () => id4100($p, ID), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
     }
-    WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); render(); });
+    WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); WT.morse.stop(); render(); });
     render();
   }
   WT.section('radio', { name: 'Radio', desc: 'CB, stations, amateur bands, band plan, airband, antennas, allocations' }, radio);
