@@ -350,7 +350,7 @@
     WT.setHeader('Radio', true);
     const [R, S, AL, BP, AB, AN, ID, RP, US, HF, CD] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id4100.json'), WT.load('data/radio/repeaters.json'), WT.load('data/radio/using.json'), WT.load('data/radio/hf.json'), WT.load('data/radio/codes.json')]);
     let tab = WT.store.get('radio.tab', 'cb');
-    WT.$view.innerHTML = `${WT.chips(TABS, tab)}<div id="pane"></div>`;
+    WT.$view.innerHTML = `<p class="intro">Aaron's callsign: <b>VK2FACZ</b></p>${WT.chips(TABS, tab)}<div id="pane"></div>`;
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
