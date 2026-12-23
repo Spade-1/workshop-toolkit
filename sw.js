@@ -1,7 +1,7 @@
 // Offline cache. Bump VERSION on every release so phones pick up changes.
-const VERSION = 'wt-v65';
+const VERSION = 'wt-v66';
 const ASSETS = [
-  './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'manifest.webmanifest',
+  './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'js/calc/beam.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',
   // AUTO:ASSETS start
   'js/views/taps.js',
@@ -25,6 +25,7 @@ const ASSETS = [
   'js/views/radio_figs.js',
   'js/views/reselec.js',
   'js/views/solar.js',
+  'js/views/span.js',
   'js/views/tyres.js',
   'js/views/welding.js',
   'data/auto/cable.json',
