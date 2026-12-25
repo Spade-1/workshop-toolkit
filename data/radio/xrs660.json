@@ -1,0 +1,36 @@
+{
+ "title": "GME XRS-660",
+ "image": "img/radio/xrs660.png",
+ "alt": "XRS-660 handheld with the controls labelled",
+ "intro": "Quick guide to the GME XRS-660, an 80 channel handheld UHF CB with 5 W, 1 W and 0.1 W power, GPS and Bluetooth.",
+ "photo_note": "Tap the photo for full size.",
+ "buttons": [
+  ["On/off volume knob", "Turn clockwise past the click for on, further for louder. Anticlockwise past the click for off.", ""],
+  ["PTT", "Hold to talk, release to listen. LED lights red. Cuts out after 3 minutes.", ""],
+  ["XRS1", "Duplex on or off (default).", "Squelch open or close (default)."],
+  ["XRS2", "Step through 5 W, 1 W, 0.1 W (default).", "Assignable."],
+  ["XRS3", "Dual watch (default).", "Assignable."],
+  ["Channel up / down", "Change channel.", "Scroll fast."],
+  ["MENU", "Open the menu or select.", "The Hold: option shown on screen, such as save or call."],
+  ["BACK", "Step back, or clear a SelCall alarm.", "Exit the menu."],
+  ["SCAN", "Start or stop scanning.", "Add or remove this channel from the scan memory."],
+  ["PRI", "Jump to priority channel 1.", "Save this channel as priority 1."]
+ ],
+ "tasks": [
+  ["Make a call", ["Choose a channel with up / down.", "Check it is clear.", "Hold PTT, keep the radio 3–5 cm from your face, speak normally, release."]],
+  ["Use a repeater", ["Select the repeater channel (1–8 or 41–48).", "Press XRS1. The duplex icon shows and you transmit 30 channels up.", "Press XRS1 again to go back to simplex."]],
+  ["Save battery", ["Press XRS2 to drop to 1 W or 0.1 W.", "MENU > RADIO SETTINGS > POWER SAVING: Off, Low (default) or High."]],
+  ["Priority channel", ["Select the channel and hold PRI to save it.", "Press PRI to jump back to it.", "Priority 2: assign Pri2 Set and Pri2 Recall to XRS keys."]],
+  ["Scan", ["Hold SCAN on each channel you want added (high beep) or removed (low beep).", "Press SCAN to start. At least 2 channels are needed.", "While stopped on a busy channel, press up or down to skip it for 30 seconds.", "Press SCAN to stop."]],
+  ["Dual and triple watch", ["Dual watch: pick the channel, press XRS3.", "Triple watch watches both priority channels too. Assign it to an XRS key first.", "SCAN also exits."]],
+  ["Silent mode (CTCSS / DCS)", ["Set the tone: MENU > RADIO SETTINGS > CB SUBTONE.", "Turn it on for the channel: MENU > FUNCTIONS > TOGGLE SILENT.", "Not available on emergency channels 5 and 35."]],
+  ["Send a SelCall", ["MENU > SELCALL > MAKE SELCALL.", "Set each digit with up / down, MENU for the next digit.", "Hold MENU to send."]],
+  ["Set the XRS keys", ["MENU > PROG BUTTONS.", "Pick the key and press or hold, then the function. Key Lock is one of the choices."]],
+  ["Pair a Bluetooth headset", ["MENU > BLUETOOTH > VISIBLE DEVICES.", "Pick the accessory, MENU, then CONNECT."]],
+  ["Charge", ["Sit the radio with battery in the BCD026 cradle.", "Charger LED red: charging. Green: full."]]
+ ],
+ "links": [
+  ["GME instruction manual (PDF)", "https://www.gme.net.au/app/uploads/XRS-660_Instruction-Manual.pdf"]
+ ],
+ "foot": "Short version in our own words, from GME's XRS-660 instruction manual. Key functions shown are factory defaults and can be changed. The manual is the reference."
+}
