@@ -184,7 +184,7 @@
       <p class="foot">${esc(ID.foot)}</p>`;
   }
 
-  // ---- GME XRS quick guides (390C speaker mic, 660 handheld)
+  // ---- Radio quick guides (XRS-390C, XRS-660, IC-41PRO)
   function xrsGuide($el, X) {
     $el.innerHTML = `<p class="intro">${esc(X.intro)}</p>
       <a href="${esc(X.image)}" target="_blank" rel="noopener"><img class="radio-photo" src="${esc(X.image)}" alt="${esc(X.alt)}"></a>
@@ -366,16 +366,16 @@
     expandable($el.querySelector('#fq'));
   }
 
-  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'rp', label: 'Repeaters' }, { key: 'us', label: 'Using the bands' }, { key: 'ph', label: 'Phonetic alphabet' }, { key: 'mo', label: 'Morse code' }, { key: 'hf', label: 'HF guide' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ac', label: 'Antenna calc' }, { key: 'ic', label: 'ID-4100A' }, { key: 'xr', label: 'XRS-390C' }, { key: 'x6', label: 'XRS-660' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
+  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'rp', label: 'Repeaters' }, { key: 'us', label: 'Using the bands' }, { key: 'ph', label: 'Phonetic alphabet' }, { key: 'mo', label: 'Morse code' }, { key: 'hf', label: 'HF guide' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ac', label: 'Antenna calc' }, { key: 'ic', label: 'ID-4100A' }, { key: 'xr', label: 'XRS-390C' }, { key: 'x6', label: 'XRS-660' }, { key: 'i4', label: 'IC-41PRO' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
   async function radio() {
     WT.setHeader('Radio', true);
-    const [R, S, AL, BP, AB, AN, ID, RP, US, HF, CD, XR, X6] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id4100.json'), WT.load('data/radio/repeaters.json'), WT.load('data/radio/using.json'), WT.load('data/radio/hf.json'), WT.load('data/radio/codes.json'), WT.load('data/radio/xrs390c.json'), WT.load('data/radio/xrs660.json')]);
+    const [R, S, AL, BP, AB, AN, ID, RP, US, HF, CD, XR, X6, I4] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id4100.json'), WT.load('data/radio/repeaters.json'), WT.load('data/radio/using.json'), WT.load('data/radio/hf.json'), WT.load('data/radio/codes.json'), WT.load('data/radio/xrs390c.json'), WT.load('data/radio/xrs660.json'), WT.load('data/radio/ic41pro.json')]);
     let tab = WT.store.get('radio.tab', 'cb');
     WT.$view.innerHTML = `<p class="intro">Aaron's callsign: <b>VK2FACZ</b></p>${WT.chips(TABS, tab)}<div id="pane"></div>`;
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), ph: () => phonetic($p, CD), mo: () => morse($p, CD), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ac: () => antcalc($p), ic: () => id4100($p, ID), xr: () => xrsGuide($p, XR), x6: () => xrsGuide($p, X6), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
+      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), ph: () => phonetic($p, CD), mo: () => morse($p, CD), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ac: () => antcalc($p), ic: () => id4100($p, ID), xr: () => xrsGuide($p, XR), x6: () => xrsGuide($p, X6), i4: () => xrsGuide($p, I4), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
     }
     WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); WT.morse.stop(); render(); });
     render();

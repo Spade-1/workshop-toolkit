@@ -1,7 +1,7 @@
 // Offline cache. Bump VERSION on every release so phones pick up changes.
 const VERSION = 'wt-v68';
 const ASSETS = [
-  './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'js/calc/beam.js', 'manifest.webmanifest', 'img/radio/xrs390c.png', 'img/radio/xrs660.png',
+  './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'js/calc/beam.js', 'manifest.webmanifest', 'img/radio/xrs390c.png', 'img/radio/xrs660.png', 'img/radio/ic41pro.png',
   'icons/icon-192.png', 'icons/icon-512.png',
   // AUTO:ASSETS start
   'js/views/taps.js',
@@ -59,6 +59,7 @@ const ASSETS = [
   'data/radio/bandplan.json',
   'data/radio/codes.json',
   'data/radio/hf.json',
+  'data/radio/ic41pro.json',
   'data/radio/id4100.json',
   'data/radio/radio.json',
   'data/radio/repeaters.json',

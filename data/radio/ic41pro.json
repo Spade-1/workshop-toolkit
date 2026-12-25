@@ -1,0 +1,35 @@
+{
+ "title": "Icom IC-41PRO",
+ "image": "img/radio/ic41pro.png",
+ "alt": "IC-41PRO handheld with the controls labelled",
+ "intro": "Quick guide to the Icom IC-41PRO, an 80 channel handheld UHF CB with up to 5 W output.",
+ "photo_note": "Tap the photo for full size.",
+ "buttons": [
+  ["VOL knob", "Turn to switch on or off and set volume.", ""],
+  ["Channel selector", "Change channel.", ""],
+  ["PTT", "Hold to talk, release to listen.", ""],
+  ["TOP", "Function mode on or off.", "Set mode (settings), 2 seconds."],
+  ["Side 1", "Monitor: opens the squelch, on or off.", "Step through tone squelch, pocket beep and off."],
+  ["Side 2", "Squelch level: turn the selector, press again to save.", "ATS (auto answer-back search) on or off."],
+  ["SCAN / TAG", "Start or stop scanning.", "Add or remove this channel from the scan."],
+  ["O-G-P / RS", "Choose Open, Group or Priority scan.", "Repeater scan (from a repeater channel). This one transmits."],
+  ["PRIO / SET-P", "Jump to the priority channel.", "Save this channel as priority."],
+  ["LOW / key", "High or low power.", "Lock or unlock the keys, 2 seconds."]
+ ],
+ "tasks": [
+  ["Make a call", ["Choose a channel with the selector.", "Check it is clear.", "Hold PTT, speak, release."]],
+  ["Use a repeater", ["Select a repeater channel (1–8 or 41–48).", "DUP shows and the offset is automatic."]],
+  ["Priority channel", ["Select the channel and hold PRIO for 2 seconds. P shows.", "Press PRIO to jump to it.", "Cancel: press TOP, then hold PRIO."]],
+  ["Scan", ["Press O-G-P to pick Open, Group or Priority.", "All channels are tagged to start with. Hold SCAN for 2 seconds to untag or tag one.", "Press SCAN to start, press again to stop."]],
+  ["Squelch", ["Press Side 2, turn the selector (0 to 9, default 3), press Side 2.", "Higher suits noisy areas, lower suits quiet country."]],
+  ["Tone squelch (CTCSS / DTCS)", ["Set the tone: hold TOP, use Side 1 or Side 2 to find CTCSS, turn the selector, hold TOP.", "Hold Side 1 until TSQL shows.", "Not available on emergency channels 5 and 35."]],
+  ["Send a Selcall", ["Press TOP, then SCAN.", "Turn the selector to the code.", "Press PTT to send.", "Not available on channels 5 and 35."]],
+  ["Quiet mode", ["Press TOP, then O-G-P. Q shows.", "The radio stays muted until a Selcall arrives."]],
+  ["Change settings", ["Hold TOP for 2 seconds.", "Side 1 or Side 2 picks the item, the selector changes it.", "Hold TOP to save and exit."]]
+ ],
+ "links": [
+  ["Icom advanced manual (download page)", "https://www.icomjapan.com/support/manual/1577/"],
+  ["Icom basic manual (download page)", "https://www.icom-australia.com/support/manual/1579/"]
+ ],
+ "foot": "Short version in our own words, from Icom's IC-41PRO advanced manual, for factory settings. A dealer-programmed radio can differ."
+}
