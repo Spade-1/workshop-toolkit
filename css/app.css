@@ -365,3 +365,4 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .mcell.on { background: var(--accent); border-color: var(--accent); color: #1a1a1a; }
 .mgap { flex: none; width: 14px; }
 .calc label[hidden] { display: none; }
+.radio-photo { display: block; width: 100%; max-width: 560px; height: auto; margin: 6px auto; border-radius: 8px; background: #fff; }

@@ -1,0 +1,33 @@
+{
+ "intro": "Quick guide to the GME XRS-390C, an 80 channel 5 W UHF CB with all controls on the speaker mic (MC668B-IP).",
+ "photo_note": "Photo shows the US model, so the screen differs slightly. Tap it for full size.",
+ "buttons": [
+  ["PTT (side)", "Hold to talk, release to listen. Cuts out after 3 minutes.", ""],
+  ["Power", "Monitor while pressed, on a silent (CTCSS/DCS) channel.", "On / off."],
+  ["SCAN", "Start or stop scanning.", "Add or remove this channel from the scan memory."],
+  ["DUP", "Duplex on or off (channels 1–8 and 41–48).", ""],
+  ["PRI", "Jump to the priority channel.", "Save this channel as priority."],
+  ["SQL", "Open or close the squelch.", ""],
+  ["Channel up / down", "Change channel.", "Scroll fast."],
+  ["Vol + / −", "Volume 01 to 31.", ""],
+  ["MENU", "Open the menu or select.", "The HLD: option shown on screen, such as save or call."],
+  ["BACK", "Step back, or clear a SelCall alarm.", "Return to the main screen."],
+  ["XRS key", "The function you assign.", "A second assigned function."],
+  ["Top key", "The function you assign. Silences a SelCall alarm.", "A third assigned function."]
+ ],
+ "tasks": [
+  ["Make a call", ["Choose a channel with up / down.", "Listen to check it is clear.", "Hold PTT, keep the mic 3–5 cm from your mouth, speak normally, release."]],
+  ["Use a repeater", ["Select the repeater channel (1–8 or 41–48).", "Press DUP. The duplex icon shows and you transmit 30 channels up.", "Press DUP again to go back to simplex."]],
+  ["Priority channel", ["Select the channel and hold PRI to save it.", "Press PRI at any time to jump back to it."]],
+  ["Scan", ["Hold SCAN on each channel you want added (high beep) or removed (low beep).", "Press SCAN to start. At least 2 channels are needed.", "While it is stopped on a busy channel, press up or down to skip that channel for 30 seconds.", "Press SCAN to stop."]],
+  ["Silent mode (CTCSS / DCS)", ["Set the tone: MENU > RADIO SETTINGS > CB SUBTONE.", "Turn it on for the channel: MENU > FUNCTIONS > TOGGLE SILENT.", "Not available on emergency channels 5 and 35."]],
+  ["Send a SelCall", ["MENU > SELCALL > MAKE SELCALL.", "Set each digit with up / down, MENU for the next digit.", "Hold MENU to send."]],
+  ["Set the XRS and top keys", ["MENU > PROG BUTTONS.", "Pick the key, then the function."]],
+  ["Menu basics", ["MENU opens and selects, up / down scrolls.", "BACK steps back. Hold BACK to leave the menu."]]
+ ],
+ "links": [
+  ["GME instruction manual (PDF)", "https://www.gme.net.au/app/uploads/XRS-IM.pdf"],
+  ["GME XRS-390C product page", "https://www.gme.net.au/au/fixed-mount-radios/xrs-390c/"]
+ ],
+ "foot": "Short version in our own words, from GME's XRS Connect instruction manual (part 311147). The manual is the reference."
+}
