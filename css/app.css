@@ -1,15 +1,15 @@
 :root {
-  --bg: #16181c;
-  --panel: #20242a;
-  --panel-2: #2a2f37;
-  --line: #353b45;
-  --text: #e9ecef;
-  --muted: #9aa3ad;
+  --bg: #121316;
+  --panel: #1e2126;
+  --panel-2: #2b2f37;
+  --line: #414753;
+  --text: #eef0f3;
+  --muted: #b8c0ca;
   --accent: #f29d38;      /* hi-vis orange */
   --ok: #5cc47a;
   --warn: #e7c14a;
   --bad: #ec6a5e;
-  --radius: 12px;
+  --radius: 16px;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -382,3 +382,31 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .fa-link { text-decoration: none; }
 .fa-menu { display: inline-block; text-decoration: none; margin-bottom: 10px; }
 .fa-ref { color: var(--accent); }
+
+/* GUI polish: soft corners, bigger touch targets, no transitions on the home screen */
+.topbar h1 { font-size: 21px; }
+.iconbtn { width: 48px; height: 48px; }
+.chip { min-height: 44px; border-radius: 8px; }
+.chips.small .chip { min-height: 40px; }
+.search, .calc input, .calc select { border-radius: 8px; min-height: 48px; }
+#hs { border-radius: 999px; padding-left: 20px; min-height: 52px; }
+.btn { border-radius: 999px; min-height: 44px; padding: 8px 18px; }
+.tile { border: 1px solid var(--line); min-height: 80px; }
+.tile-name { line-height: 1.25; }
+.tile-desc { line-height: 1.35; margin-top: 2px; }
+.tile { justify-content: flex-start; }
+.tile-w .tile { padding-right: 12px; }
+.tile-w .tile-name { padding-right: 26px; }
+.fav { top: 0; right: 0; width: 44px; height: 44px; }
+.seg { display: flex; gap: 4px; padding: 4px; margin: 0 0 8px; border-radius: 999px; background: var(--panel); }
+.seg button { flex: 1; min-height: 48px; border: 0; border-radius: 999px; font: inherit; font-weight: 650; color: var(--text); background: transparent; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #1d1200; }
+.groups { display: flex; flex-direction: column; gap: 6px; }
+.grow, .ghead { display: flex; align-items: center; gap: 8px; width: 100%; font: inherit; text-align: left; text-decoration: none; color: var(--text); border: 0; cursor: pointer; scroll-margin-top: 70px; }
+.grow { min-height: 52px; padding: 8px 16px; border-radius: 16px; background: var(--panel); }
+.grow:active { background: var(--panel-2); }
+.ghead { min-height: 48px; padding: 0 16px 0 4px; background: none; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.gname { flex: 1; font-weight: 700; }
+.grow .gname { font-size: 18px; }
+.grow small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.grow svg, .ghead svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }

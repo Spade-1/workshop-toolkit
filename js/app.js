@@ -4,14 +4,24 @@
   const GROUPS = [
     { name: 'Cooking', ids: ['cooking'] },
     { name: 'Threads & fasteners', ids: ['taps', 'drillcheck', 'fasteners'] },
-    { name: 'Workshop', ids: ['welding', 'metal', 'knots', 'linux', 'llm', 'markers'] },
-    { name: 'Calculators', ids: ['elec', 'trig', 'area', 'convert'] },
+    { name: 'Workshop', ids: ['welding', 'metal'] },
+    { name: 'Measure & calculate', ids: ['elec', 'trig', 'area', 'convert', 'markers'] },
     { name: 'Automotive', ids: ['auto', 'autoelec', 'fuel', 'solar', 'tyres'] },
-    { name: 'Networking', ids: ['network', 'netrun', 'netguide', 'netsetup', 'netcalc', 'netfault', 'netref'] },
+    { name: 'Practical skills', ids: ['knots', 'firstaid'] },
+    { name: 'IT', ids: ['network', 'netrun', 'netguide', 'netsetup', 'netcalc', 'netfault', 'netref', 'linux', 'llm'] },
     { name: 'Radio', ids: ['radio'] },
     { name: 'Residential', ids: ['reselec', 'span'] },
-    { name: 'Practical skills', ids: ['firstaid'] },
   ];
+  // shorter tile text for the compact view (falls back to the full description)
+  const SHORT = {
+    taps: 'M3–M12 and all series', drillcheck: 'Material → tap drill', fasteners: 'Torque, strength, grades',
+    welding: 'MIG, stick, TIG, faults', metal: 'Metal weight, drill RPM', elec: 'Ohm’s law, voltage drop',
+    trig: 'Triangles, slope, PCD', area: 'Shapes, concrete bags', convert: 'Drill chart, units', markers: 'AprilTag and ArUco sheets',
+    auto: 'Torque specs, plugs', autoelec: 'Size, amps, fuses, lugs', fuel: 'Injector and pump size', solar: 'Panel yield and losses', tyres: 'Size, speedo, load',
+    knots: 'Everyday, lashing, rescue', network: 'T568A and T568B', netrun: 'Maximum per category', netcalc: 'Subnet, split, PoE',
+    netfault: 'Steps and symptoms', netguide: 'Basics and intermediate', netsetup: 'Home and small office', netref: 'IP, ports, PoE, Wi-Fi', cooking: 'Recipes, converters, pizza dough', radio: 'CB, amateur, airband', firstaid: 'DRAFT: quick cards', llm: 'DRAFT: language models', linux: 'Commands by task', reselec: 'TPS, circuits, conduit', span: 'DRAFT: joists, bearers',
+  };
+  let openGroup = null; // compact view: the one group that is open (kept so Back returns to it)
   // extra search words per section (tabs and common terms)
   const KW = {
     cooking: 'cook cooking tiramisu eggplant parmigiana parmigiana play dough dessert nonna italian pizza poolish honey 00 dough yeast hydration ferment kitchen recipe scale scaler cup cups tablespoon teaspoon tbsp tsp gram grams flour sugar butter oven temperature fan forced gas mark fahrenheit ml litre ounce pound serves',
@@ -49,8 +59,17 @@
   function home() {
     WT.setHeader('Workshop Toolkit', false);
     const favs = () => WT.store.get('favs', []);
-    const tile = (t) => `<div class="tile-w"><a class="tile" href="#${t.id}"><span class="tile-name">${t.name}</span><span class="tile-desc">${t.desc}</span></a>
-      <button class="fav${favs().includes(t.id) ? ' on' : ''}" data-fav="${t.id}" aria-label="${favs().includes(t.id) ? 'Remove from' : 'Add to'} favourites">${favs().includes(t.id) ? '★' : '☆'}</button></div>`;
+    const tile = (t, short) => `<div class="tile-w"><a class="tile" href="#${t.id}"><span class="tile-name">${t.name}</span><span class="tile-desc">${(short && SHORT[t.id]) || t.desc}</span></a>
+      <button class="fav${favs().includes(t.id) ? ' on' : ''}" data-fav="${t.id}" aria-pressed="${favs().includes(t.id)}" aria-label="Favourite ${t.name}">${favs().includes(t.id) ? '★' : '☆'}</button></div>`;
+    const chev = (d) => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+    const byId = (ids) => ids.map((id) => WT.tiles.find((t) => t.id === id)).filter(Boolean);
+    const compactGroup = (g) => {
+      const list = byId(g.ids);
+      if (!list.length) return '';
+      if (list.length === 1) return `<a class="grow" href="#${list[0].id}"><span class="gname">${g.name}</span>${chev('M9 6l6 6-6 6')}</a>`;
+      if (openGroup !== g.name) return `<button class="grow" data-group="${g.name}" aria-expanded="false"><span class="gname">${g.name} <small>(${list.length} tools)</small></span>${chev('M6 9l6 6 6-6')}</button>`;
+      return `<button class="ghead" data-group="${g.name}" aria-expanded="true"><span class="gname">${g.name}</span>${chev('M6 15l6-6 6 6')}</button><div class="tiles">${list.map((t) => tile(t, true)).join('')}</div>`;
+    };
     WT.$view.innerHTML = `<input id="hs" class="search" type="search" placeholder="Search tools – e.g. fuse, M8, concrete, cup" autocomplete="off"><div id="hb"></div>`;
     const $b = WT.$view.querySelector('#hb'), $s = WT.$view.querySelector('#hs');
     function render() {
@@ -58,18 +77,28 @@
       if (q) {
         const words = q.split(/\s+/);
         const hits = WT.tiles.filter((t) => { const hay = `${t.name} ${t.desc} ${KW[t.id] || ''}`.toLowerCase(); return words.every((w) => hay.includes(w)); });
-        $b.innerHTML = hits.length ? `<h2 class="group">Results</h2><div class="tiles">${hits.map(tile).join('')}</div>` : '<p class="empty">Nothing matches – try a shorter word.</p>';
+        $b.innerHTML = hits.length ? `<h2 class="group">Results</h2><div class="tiles">${hits.map((h) => tile(h)).join('')}</div>` : '<p class="empty">Nothing matches – try a shorter word.</p>';
         return;
       }
-      const fv = favs().map((id) => WT.tiles.find((t) => t.id === id)).filter(Boolean);
-      $b.innerHTML = (fv.length ? `<h2 class="group">Favourites</h2><div class="tiles">${fv.map(tile).join('')}</div>` : '') + GROUPS.map((g) => {
-        const tiles = (g.ids || []).map((id) => WT.tiles.find((t) => t.id === id)).filter(Boolean);
-        const soon = (g.soon || []).map(([n, d]) => `<div class="tile-w"><div class="tile soon" aria-disabled="true"><span class="tile-name">${n}</span><span class="tile-desc">${d} · coming</span></div></div>`);
-        return `<h2 class="group">${g.name}</h2><div class="tiles">${tiles.map(tile).join('')}${soon.join('')}</div>`;
-      }).join('') + `
-        <p class="foot">Tap ☆ to pin a tool to Favourites. Offline reference – verify critical work.</p>`;
+      const fv = byId(favs());
+      const view = WT.store.get('homeview', 'compact');
+      const seg = `<div class="seg" role="group" aria-label="Home layout">${[['compact', 'Compact'], ['expanded', 'Expanded']].map(([v, n]) => `<button data-view="${v}" aria-pressed="${view === v}">${n}</button>`).join('')}</div>`;
+      const body = view === 'compact'
+        ? `<div class="groups">${GROUPS.map(compactGroup).join('')}</div>`
+        : GROUPS.map((g) => `<h2 class="group">${g.name}</h2><div class="tiles">${byId(g.ids).map((t) => tile(t)).join('')}</div>`).join('');
+      $b.innerHTML = seg + (fv.length ? `<h2 class="group">Favourites</h2><div class="tiles">${fv.map((t) => tile(t, view === 'compact')).join('')}</div>` : '') + body + `
+        <p class="foot">${view === 'compact' ? 'Switch to Expanded to see everything.' : ''} Tap ☆ to pin a tool to Favourites. Offline reference – verify critical work.</p>`;
     }
     $b.addEventListener('click', (e) => {
+      const v = e.target.closest('[data-view]');
+      if (v) { WT.store.set('homeview', v.dataset.view); openGroup = null; render(); return; }
+      const g = e.target.closest('[data-group]');
+      if (g) {
+        openGroup = openGroup === g.dataset.group ? null : g.dataset.group; render();
+        const el = $b.querySelector(`[data-group="${openGroup || g.dataset.group}"]`);
+        if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); }
+        return;
+      }
       const f = e.target.closest('[data-fav]'); if (!f) return;
       e.preventDefault();
       const id = f.dataset.fav, L = favs(); const i = L.indexOf(id);
