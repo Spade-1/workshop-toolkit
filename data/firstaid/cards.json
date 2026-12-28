@@ -522,7 +522,7 @@
    "title": "Trauma and tourniquets",
    "sum": "Military practice, reference reading",
    "adv": true,
-   "alert": "Call 000 and follow your training. Once a tourniquet is on, leave it on for the paramedics or hospital.",
+   "alert": "Call 000. Civilian first aid (ANZCOR): leave a tourniquet on for paramedics or hospital. Conversion below is military practice for trained people.",
    "sections": [
     {
      "h": "MARCH order (military)",
@@ -556,13 +556,40 @@
      ]
     },
     {
-     "h": "Conversion (military, trained people only)",
+     "h": "Conversion: why",
      "notes": [
-      "Conversion means replacing a tourniquet with a haemostatic or pressure dressing.",
-      "US rules (TCCC, May 2026) allow it only if the casualty is not in shock, the wound can be watched closely, and it is not an amputation. Aim is under 2 hours.",
-      "Not removed after 6 hours without close monitoring and laboratory support. Below medic level, not after 2 hours without medical direction.",
-      "The method is deliberately not given here. ANZCOR: do not remove until specialist care.",
-      "Sources differ: US Army ATP 4-02.11 (March 2026) says only medical personnel at a higher level of care remove tourniquets."
+      "A tourniquet cuts off blood to the whole limb below it. Past about 2 hours tissue can start to die; past 6 hours limb loss becomes likely (US Army ATP 4-02.11, para 4-40).",
+      "Long use can also injure muscle and kidneys, and releasing a very old tourniquet can be dangerous to the whole body.",
+      "In Ukraine, evacuations of many hours and tourniquets that were not needed have caused amputations.",
+      "Conversion moves bleeding control to the wound itself and gives the limb its blood supply back."
+     ]
+    },
+    {
+     "h": "Conversion: when NOT to",
+     "notes": [
+      "Do not convert if the casualty is in shock.",
+      "Not on an amputation.",
+      "Not if you cannot keep watching the wound.",
+      "Tourniquet on more than 2 hours: not without medical direction. No medical oversight: leave it on and keep monitoring.",
+      "On more than 6 hours: do not remove without close monitoring and laboratory support."
+     ]
+    },
+    {
+     "h": "Conversion: how (trained people)",
+     "steps": [
+      "Check all the conditions above. Leave the tourniquet tight.",
+      "Expose the wound. Pack it firmly with haemostatic gauze (clean dry cloth if none), filling the whole cavity, with 3 to 5 cm standing above the skin.",
+      "Hold firm direct pressure for at least 3 minutes.",
+      "Apply a pressure bandage tightly over the packing, focused on the wound.",
+      "Release the tourniquet slowly, over 1 minute, watching the bandage for bleeding.",
+      "Leave the loose tourniquet in place with the slack taken up.",
+      "Bleeding returns: retighten it at once. Check bleeding has stopped and there is no pulse below it. Leave it on.",
+      "Write the release time on the tourniquet and casualty record. Keep checking the wound."
+     ],
+     "notes": [
+      "Something stuck in the wound: leave it and bandage around it.",
+      "The guideline gives no set observation interval: watch closely until handover.",
+      "US Army ATP 4-02.11 (March 2026) disagrees: only medical personnel at a higher level of care remove tourniquets."
      ]
     },
     {
@@ -597,6 +624,10 @@
     [
      "TCCC Guidelines, 1 May 2026",
      "https://www.naemt.org/docs/default-source/tccc/tccc-guidelines-_-updated-may-2026.pdf"
+    ],
+    [
+     "TCCC Combat Lifesaver skill card: tourniquet conversion (CLS-SC-37, 30 May 2026)",
+     "https://learning-media.allogy.com/api/v1/pdf/ac8bc886-3fdf-4664-b4d8-76d59f82a953/contents"
     ],
     [
      "AHA and American Red Cross First Aid Guidelines 2024",
