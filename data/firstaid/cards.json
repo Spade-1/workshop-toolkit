@@ -516,6 +516,109 @@
      ]
     }
    ]
+  },
+  {
+   "id": "trauma",
+   "title": "Trauma and tourniquets",
+   "sum": "Military practice, reference reading",
+   "adv": true,
+   "alert": "Call 000 and follow your training. Once a tourniquet is on, leave it on for the paramedics or hospital.",
+   "sections": [
+    {
+     "h": "MARCH order (military)",
+     "steps": [
+      "Massive bleeding.",
+      "Airway.",
+      "Respiration (breathing and chest wounds).",
+      "Circulation.",
+      "Hypothermia and head injury."
+     ],
+     "notes": [
+      "Civilian first aid here uses DRSABCD (see the CPR card). Life-threatening bleeding comes first in both."
+     ],
+     "open": true
+    },
+    {
+     "h": "What changed",
+     "notes": [
+      "US Army first aid manual, 2002: tourniquet as a last resort.",
+      "Current military practice: first choice for life-threatening limb bleeding under fire.",
+      "Ukraine: long evacuations and tourniquets that were not needed have cost limbs, so reassessment now gets much more weight."
+     ]
+    },
+    {
+     "h": "Tourniquet placement (military)",
+     "notes": [
+      "Under fire: fast, \"high and tight\", over clothing.",
+      "Once safer: 5 to 8 cm above the wound, directly on skin.",
+      "Still bleeding: a second one side by side.",
+      "Record the time on the tourniquet or casualty."
+     ]
+    },
+    {
+     "h": "Conversion (military, trained people only)",
+     "notes": [
+      "Conversion means replacing a tourniquet with a haemostatic or pressure dressing.",
+      "US rules (TCCC, May 2026) allow it only if the casualty is not in shock, the wound can be watched closely, and it is not an amputation. Aim is under 2 hours.",
+      "Not removed after 6 hours without close monitoring and laboratory support. Below medic level, not after 2 hours without medical direction.",
+      "The method is deliberately not given here. ANZCOR: do not remove until specialist care.",
+      "Sources differ: US Army ATP 4-02.11 (March 2026) says only medical personnel at a higher level of care remove tourniquets."
+     ]
+    },
+    {
+     "h": "Wound packing",
+     "notes": [
+      "For neck, armpit and groin, where a tourniquet cannot go.",
+      "Haemostatic gauze packed into the wound, then firm direct pressure for at least 3 minutes, then a pressure dressing.",
+      "A trained skill."
+     ]
+    },
+    {
+     "h": "Chest wounds",
+     "notes": [
+      "US military: vented chest seal over an open or sucking wound. Remove or lift it if breathing gets worse.",
+      "US civilian first aid (2024): leave open, or use a clean dry non-sealing dressing or a specialised one."
+     ]
+    },
+    {
+     "h": "Keeping warm",
+     "notes": [
+      "Get them off cold ground, out of the wind, out of wet clothing, and insulated. Heat packs not directly on skin."
+     ]
+    },
+    {
+     "h": "Medic-level only (not covered)",
+     "notes": [
+      "Pelvic binder, needle chest decompression, tranexamic acid (TXA), blood products, junctional tourniquets."
+     ]
+    }
+   ],
+   "refs": [
+    [
+     "TCCC Guidelines, 1 May 2026",
+     "https://www.naemt.org/docs/default-source/tccc/tccc-guidelines-_-updated-may-2026.pdf"
+    ],
+    [
+     "AHA and American Red Cross First Aid Guidelines 2024",
+     "https://professional.heart.org/en/science-news/2024-aha-and-american-red-cross-guidelines-for-first-aid"
+    ],
+    [
+     "Butler and others, tourniquet use in Ukraine, 2024",
+     "https://www.naemt.org/docs/default-source/education-documents/tccc/tourniquet-conversion-resources/tccc-butler-who-needs-a-tourniquet-j-trauma-2024.pdf"
+    ],
+    [
+     "ANZCOR Guideline 9.1.1, Bleeding",
+     "https://www.anzcor.org/"
+    ],
+    [
+     "US Army ATP 4-02.11 (March 2026)",
+     null
+    ],
+    [
+     "US Army FM 4-25.11, First Aid (2002)",
+     null
+    ]
+   ]
   }
  ]
 }

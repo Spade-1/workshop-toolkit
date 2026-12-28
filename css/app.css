@@ -381,3 +381,4 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .fa-tbl th { position: static; background: none; }
 .fa-link { text-decoration: none; }
 .fa-menu { display: inline-block; text-decoration: none; margin-bottom: 10px; }
+.fa-ref { color: var(--accent); }
