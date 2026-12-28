@@ -10,6 +10,7 @@
     { name: 'Networking', ids: ['network', 'netrun', 'netguide', 'netsetup', 'netcalc', 'netfault', 'netref'] },
     { name: 'Radio', ids: ['radio'] },
     { name: 'Residential', ids: ['reselec', 'span'] },
+    { name: 'Practical skills', ids: ['firstaid'] },
   ];
   // extra search words per section (tabs and common terms)
   const KW = {
@@ -40,6 +41,7 @@
     netref: 'network reference ip cidr private range mask ports port number ssh rdp rtsp https poe 802.3af 802.3at 802.3bt wifi channels 2.4 5 6 ghz dfs',
     markers: 'fiducial marker aruco apriltag april tag charuco checkerboard scale bar photogrammetry drone photo neo 2 s25 ultra gsd ground sample distance altitude size print a3 qr code perspective homography rectify top down car diagram trace stick gauge metashape realitycapture opencv',
     span: 'span table timber joist bearer beam deck balcony floor pine mgp10 mgp12 lvl 90x45 140x45 190x45 240x45 residential construction handyman',
+    firstaid: 'first aid emergency 000 cpr resuscitation defibrillator aed choking bleeding tourniquet burn snake spider bite anaphylaxis epipen allergy asthma heart attack chest pain stroke fast seizure fit drsabcd',
     reselec: 'house mains 230 tps twin earth cable rating breaker circuit conduit fill',
   };
 

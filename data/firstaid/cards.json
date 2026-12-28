@@ -1,0 +1,521 @@
+{
+ "_meta": {
+  "status": "draft",
+  "written": "2026-12-28",
+  "source": "ANZCOR guidelines (library copies accessed 29 Sep 2026; Guideline 6 infant compression change of Nov 2026 applied). EpiPen steps from the ASCIA action plan."
+ },
+ "cards": [
+  {
+   "id": "cpr",
+   "title": "CPR and defibrillator",
+   "sum": "Not breathing normally",
+   "g": "2, 3, 4, 6, 7, 8",
+   "alert": "Unresponsive and not breathing normally? Start CPR.",
+   "sections": [
+    {
+     "h": "Danger",
+     "steps": [
+      "Check it is safe for you, them and bystanders.",
+      "Electricity: switch off or unplug before touching them. Fallen power lines: stay at least 10 m away."
+     ],
+     "l": "D"
+    },
+    {
+     "h": "Response",
+     "steps": [
+      "Talk and touch: \"Open your eyes, squeeze my hand.\"",
+      "Squeeze both shoulders firmly.",
+      "No response, or only a groan: treat as unconscious."
+     ],
+     "l": "R"
+    },
+    {
+     "h": "Send for help",
+     "steps": [
+      "Call 000 (112 also works from a mobile).",
+      "Send someone for a defibrillator (AED)."
+     ],
+     "l": "S"
+    },
+    {
+     "h": "Airway",
+     "steps": [
+      "Leave them as found unless vomit, water, blood or debris blocks the airway. If it does, roll onto the side and clear it.",
+      "Adult or child: tilt the head back and lift the chin.",
+      "Infant (under 1): keep the head level (neutral)."
+     ],
+     "l": "A"
+    },
+    {
+     "h": "Breathing",
+     "steps": [
+      "Look, listen and feel for normal breathing.",
+      "Occasional gasps are not normal breathing: start CPR.",
+      "Breathing normally but unresponsive: roll onto the side, call 000, keep checking."
+     ],
+     "l": "B"
+    },
+    {
+     "h": "CPR",
+     "steps": [
+      "On their back on a firm surface. Lower half of the breastbone.",
+      "30 compressions, then 2 breaths. Rate 100 to 120 a minute.",
+      "Let the chest come fully back up each time.",
+      "Can't or won't give breaths: do compressions only, without stopping.",
+      "Swap rescuers about every 2 minutes."
+     ],
+     "notes": [
+      "Infant: if two thumbs can't get deep enough, use the heel of one hand.",
+      "Keep going until they breathe normally, help takes over, or you physically can't continue."
+     ],
+     "table": [
+      [
+       "Who",
+       "Depth",
+       "Hands"
+      ],
+      [
+       "Adult",
+       "More than 5 cm",
+       "Two hands"
+      ],
+      [
+       "Child",
+       "About 5 cm",
+       "One or two hands"
+      ],
+      [
+       "Infant",
+       "About 4 cm",
+       "Two thumbs, hands around chest"
+      ]
+     ],
+     "open": true,
+     "l": "C"
+    },
+    {
+     "h": "Defibrillator",
+     "steps": [
+      "Turn it on and do what it says. Keep doing CPR until the pads are on.",
+      "Adult pads: one below the right collarbone, one on the left side below the armpit.",
+      "Under 8: use child pads or child mode if fitted. If not, use adult pads; if they would touch, put one on the front and one on the back.",
+      "Nobody touches them during a shock."
+     ],
+     "notes": [
+      "Keep pads at least 8 cm from an implanted device. Peel off medication patches and wipe the skin first.",
+      "A very hairy or wet chest: dry or clear quickly, without delaying."
+     ],
+     "open": true,
+     "l": "D"
+    }
+   ]
+  },
+  {
+   "id": "choking",
+   "title": "Choking",
+   "sum": "Back blows, chest thrusts",
+   "g": "4",
+   "alert": "Can't cough, speak or breathe? Call 000 and give back blows.",
+   "sections": [
+    {
+     "h": "Can they cough?",
+     "steps": [
+      "Coughing effectively: reassure them and keep them coughing. Call 000 if it does not clear.",
+      "Weak or silent cough: act now."
+     ],
+     "open": true
+    },
+    {
+     "h": "Conscious and can't clear it",
+     "steps": [
+      "Call 000.",
+      "Up to 5 sharp back blows between the shoulder blades. Check after each one.",
+      "Still blocked: up to 5 chest thrusts at the CPR spot, sharper and slower than compressions. Check after each.",
+      "Keep swapping 5 and 5 while they are responsive."
+     ],
+     "open": true
+    },
+    {
+     "h": "Infant (under 1)",
+     "steps": [
+      "Back blows with the infant head-down, for example across your lap.",
+      "Chest thrusts with the infant on their back across your thigh, head down."
+     ]
+    },
+    {
+     "h": "If they become unresponsive",
+     "steps": [
+      "Remove anything you can see in the mouth. No blind finger sweeps.",
+      "Not breathing normally: start CPR."
+     ]
+    },
+    {
+     "h": "Do not",
+     "notes": [
+      "No abdominal thrusts (Heimlich). ANZCOR advises against them because of injuries."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bleeding",
+   "title": "Severe bleeding",
+   "sum": "Pressure, tourniquet",
+   "g": "9.1.1",
+   "alert": "Press hard on the wound and call 000. Life-threatening bleeding comes before airway and breathing.",
+   "sections": [
+    {
+     "h": "Do this",
+     "steps": [
+      "Lie them down and keep them still.",
+      "Firm, direct pressure with a pad or hands, hard enough to stop the bleeding.",
+      "Still bleeding: add a second pad and a tighter bandage. If it still bleeds, check the pressure is right on the bleeding point.",
+      "Keep them warm. Nothing to eat or drink."
+     ],
+     "open": true
+    },
+    {
+     "h": "Tourniquet (limb, pressure has failed)",
+     "steps": [
+      "Only if trained and one is available.",
+      "Follow its instructions, or place it 5 cm above the bleeding point, not over a joint.",
+      "Tighten until the bleeding stops. Note the time. Leave it on and uncovered.",
+      "Still bleeding: a second tourniquet, preferably above the first."
+     ],
+     "notes": [
+      "An improvised wide band twisted tight with a stick is likely better than none.",
+      "Haemostatic dressing: for wounds a tourniquet can't be used on, if trained."
+     ]
+    },
+    {
+     "h": "Object stuck in the wound",
+     "steps": [
+      "Leave it in. Pad around it and press around it."
+     ]
+    },
+    {
+     "h": "Internal bleeding",
+     "steps": [
+      "Suspect it with pale, sweaty, faint or a fast pulse, or blood coughed, vomited or passed.",
+      "Call 000, lie them down, keep them warm."
+     ]
+    },
+    {
+     "h": "Nose bleed",
+     "steps": [
+      "Sit, lean forward, pinch the soft part of the nose for at least 10 minutes (20 if hot or after exercise).",
+      "Still bleeding after 20 minutes: get medical help."
+     ]
+    },
+    {
+     "h": "Do not",
+     "notes": [
+      "Raising the limb is not shown to help and can cause pain or injury."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "burns",
+   "title": "Burns",
+   "sum": "Cool running water, 20 min",
+   "g": "9.1.3",
+   "alert": "Cool under running water for at least 20 minutes. Call 000 for a significant burn or if unsure.",
+   "sections": [
+    {
+     "h": "Do this",
+     "steps": [
+      "Make it safe and stop the burning (stop, drop, cover and roll; smother flames).",
+      "Cool running water for at least 20 minutes. Still worth doing up to 3 hours after.",
+      "Take off rings, watches and clothing that is not stuck.",
+      "Cover loosely with cling film or a non-stick dressing. Lay it on; don't wrap around a limb. Not on the face.",
+      "Keep the rest of them warm, especially children."
+     ],
+     "open": true
+    },
+    {
+     "h": "Significant burn: call 000",
+     "notes": [
+      "Bigger than 10% of the body (about a whole arm, or half a leg, on an adult).",
+      "Face, hands, feet, genitals or a major joint.",
+      "Deep (full thickness) over 5%. All the way around a limb.",
+      "Electrical, chemical, or with smoke or hot gas breathed in."
+     ]
+    },
+    {
+     "h": "Chemical",
+     "steps": [
+      "Protect yourself. Brush off powder; remove contaminated clothing.",
+      "Flush with running water for at least 20 minutes, up to an hour, until stinging stops.",
+      "Call 000 and Poisons 13 11 26. Check the safety data sheet.",
+      "In an eye: hold it open and flush, affected side down."
+     ],
+     "notes": [
+      "No cling film or gel on a chemical burn. Don't try to neutralise it."
+     ]
+    },
+    {
+     "h": "Electrical",
+     "steps": [
+      "Turn off the power without touching them. High voltage: stay 10 m clear.",
+      "Start CPR if needed, then cool the burn. Call 000."
+     ]
+    },
+    {
+     "h": "Welding flash and radiation",
+     "notes": [
+      "ANZCOR treats these like heat burns, though there may be little to see."
+     ]
+    },
+    {
+     "h": "Do not",
+     "notes": [
+      "No ice or iced water. No creams or ointments. Don't break blisters or pull off stuck material."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bites",
+   "title": "Snake and spider bite",
+   "sum": "Bandage, keep still",
+   "g": "9.4.1, 9.4.2, 9.4.8",
+   "alert": "Snake or big black spider: call 000, bandage firmly, keep them completely still.",
+   "sections": [
+    {
+     "h": "Pressure immobilisation",
+     "steps": [
+      "Broad bandage firmly over the bite, ideally elastic, 10 to 15 cm wide.",
+      "Second bandage from fingers or toes up as much of the limb as possible, over clothing.",
+      "Firm: you can't easily slide a finger under it.",
+      "Splint the limb, including the joints each side. Sling for an arm.",
+      "Nothing comes off until hospital. Bring transport to them."
+     ],
+     "open": true
+    },
+    {
+     "h": "When to use it",
+     "notes": [
+      "Yes: any Australian snake (including sea snakes), funnel-web, blue-ringed octopus, cone shell.",
+      "No: redback and other spiders, jellyfish, fish stings, scorpions, centipedes.",
+      "Bite not on a limb: firm direct pressure, but not on the neck or head, and don't restrict breathing."
+     ]
+    },
+    {
+     "h": "Snake",
+     "notes": [
+      "A bite may be painless with no clear marks. Feeling better after collapsing is not safe.",
+      "Don't cut, suck or wash the bite. No tourniquet. Don't try to catch or kill the snake.",
+      "Collapse with no normal breathing: CPR."
+     ]
+    },
+    {
+     "h": "Funnel-web",
+     "notes": [
+      "Treat any large dark spider bite as funnel-web, especially around Sydney, NSW ranges and south coast, and SE Queensland.",
+      "Signs: tingling around the mouth, sweating, drooling, muscle twitching, trouble breathing. Can be serious within 10 minutes."
+     ]
+    },
+    {
+     "h": "Redback and other spiders",
+     "steps": [
+      "Cold pack for pain, no more than 20 minutes at a time. No pressure bandage.",
+      "Hospital if a young child, collapse, severe pain or serious symptoms."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anaphylaxis",
+   "title": "Anaphylaxis",
+   "sum": "Adrenaline autoinjector",
+   "g": "9.2.7",
+   "alert": "Trouble breathing, swollen tongue or throat, or collapse after a likely allergen? Give the adrenaline autoinjector and call 000.",
+   "sections": [
+    {
+     "h": "Do this",
+     "steps": [
+      "Lay them flat. No standing or walking. If breathing is hard, let them sit.",
+      "Give adrenaline into the outer mid-thigh.",
+      "Call 000.",
+      "No better after 5 minutes: second dose.",
+      "Then asthma reliever for breathing symptoms.",
+      "Unresponsive and not breathing normally: CPR."
+     ],
+     "open": true
+    },
+    {
+     "h": "Using an EpiPen",
+     "steps": [
+      "Remove the blue cap.",
+      "Place the orange end on the outer mid-thigh.",
+      "Push down hard until it clicks, hold 3 seconds, remove."
+     ],
+     "notes": [
+      "Steps from the ASCIA action plan. Other brands differ: read the device label."
+     ]
+    },
+    {
+     "h": "Dose (ANZCOR)",
+     "notes": [
+      "Under 5 years: 0.15 mg.",
+      "Over 5 years: 0.3 mg.",
+      "Follow their ASCIA action plan if they have one. Don't delay to find it."
+     ]
+    },
+    {
+     "h": "Signs",
+     "notes": [
+      "Noisy or hard breathing, wheeze or cough, swollen face or tongue, tight throat, hoarse voice, dizziness or collapse, pale and floppy child, tummy pain or vomiting, hives.",
+      "Known asthma and anaphylaxis risk, and unsure which: adrenaline first, then reliever."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "asthma",
+   "title": "Asthma",
+   "sum": "4 puffs, 4 breaths, 4 minutes",
+   "g": "9.2.5",
+   "alert": "Severe attack, or no better after the second round? Call 000.",
+   "sections": [
+    {
+     "h": "Asthma first aid (4 x 4 x 4)",
+     "steps": [
+      "Sit them upright, stay calm, don't leave them.",
+      "4 puffs of blue/grey reliever, one at a time, 4 breaths after each puff. Use a spacer if there is one.",
+      "Wait 4 minutes. Little or no better: 4 more puffs.",
+      "Still no better: call 000. Keep giving 4 puffs every 4 minutes."
+     ],
+     "notes": [
+      "If they have their own asthma action plan, follow that."
+     ],
+     "open": true
+    },
+    {
+     "h": "Severe: call 000 straight away",
+     "notes": [
+      "Gasping, only one or two words per breath, neck or rib muscles sucking in, blue lips, pale and sweaty, very distressed, drowsy, or getting worse quickly.",
+      "Young children may be restless, unable to settle, drowsy, or not eating or drinking."
+     ]
+    },
+    {
+     "h": "Good to know",
+     "notes": [
+      "A reliever given to someone without asthma is unlikely to do harm.",
+      "Could be anaphylaxis: use the autoinjector first."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heart",
+   "title": "Heart attack",
+   "sum": "Rest, call 000, aspirin",
+   "g": "9.2.1",
+   "alert": "Chest pain that is severe, getting worse, or over 10 minutes? Call 000.",
+   "sections": [
+    {
+     "h": "Do this",
+     "steps": [
+      "Stop and rest in a comfortable position.",
+      "Help them take their prescribed angina tablet or spray.",
+      "Call 000 and follow the call taker.",
+      "Aspirin 300 mg for an adult, unless they have had anaphylaxis to aspirin.",
+      "Stay with them. Get a defibrillator nearby if you can.",
+      "Unresponsive and not breathing normally: CPR."
+     ],
+     "open": true
+    },
+    {
+     "h": "Signs",
+     "notes": [
+      "Pain, tightness or heaviness in the chest, neck, jaw, back, shoulders or arms.",
+      "Short of breath, nausea, sweating, pale, dizzy.",
+      "There may be no chest pain at all, or it may feel like indigestion.",
+      "Women, older people, people with diabetes, and Aboriginal and Torres Strait Islander, Maori and Pasifika people can have milder or unusual signs: get checked, however mild."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stroke",
+   "title": "Stroke",
+   "sum": "FAST, call 000",
+   "g": "9.2.2",
+   "alert": "Any FAST sign, even if it goes away? Call 000 now.",
+   "sections": [
+    {
+     "h": "FAST check",
+     "steps": [
+      "Face: ask them to smile. Is one side drooping?",
+      "Arms: ask them to raise both. Is one weak?",
+      "Speech: slurred, or can't understand?",
+      "Time: call 000 and note when it started."
+     ],
+     "open": true
+    },
+    {
+     "h": "While you wait",
+     "steps": [
+      "Nothing to eat or drink; swallowing may be impaired.",
+      "Unconscious but breathing: on their side.",
+      "Unresponsive and not breathing normally: CPR."
+     ],
+     "notes": [
+      "If you can measure blood sugar and it is low, and they are fully awake and can swallow, treat the low sugar."
+     ],
+     "open": true
+    },
+    {
+     "h": "Other signs",
+     "notes": [
+      "Numbness, trouble swallowing, dizziness or a fall, vision loss or blurring, sudden bad headache, drowsiness, confusion."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seizure",
+   "title": "Seizure",
+   "sum": "Protect, time it, side",
+   "g": "9.2.4",
+   "alert": "Protect them and time it. Don't hold them down. Nothing in the mouth.",
+   "sections": [
+    {
+     "h": "During",
+     "steps": [
+      "Follow their seizure management plan if there is one.",
+      "Move hazards away. Something soft under the head.",
+      "Turn onto the side when practical. Time the seizure.",
+      "In water: hold the face clear and get them out as soon as it is safe."
+     ],
+     "open": true
+    },
+    {
+     "h": "After",
+     "steps": [
+      "Breathing normally but unresponsive: on their side. Keep checking breathing.",
+      "Not breathing normally: CPR.",
+      "Reassure them. No food or drink until fully alert."
+     ],
+     "open": true
+    },
+    {
+     "h": "Call 000 if",
+     "notes": [
+      "It lasts over 5 minutes, another starts, or they don't wake within 5 minutes.",
+      "First seizure, unknown history, unusual for them, or no plan.",
+      "You don't know them, it happened in water, they may be pregnant, or they are injured."
+     ]
+    },
+    {
+     "h": "Children",
+     "notes": [
+      "Don't put a child in a bath to cool them during a seizure."
+     ]
+    }
+   ]
+  }
+ ]
+}

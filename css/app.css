@@ -366,3 +366,18 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .mgap { flex: none; width: 14px; }
 .calc label[hidden] { display: none; }
 .radio-photo { display: block; width: 100%; max-width: 560px; height: auto; margin: 6px auto; border-radius: 8px; background: #fff; }
+
+/* first aid cards */
+.fa-call { display: block; text-align: center; background: var(--bad); color: #1a1a1a; font-weight: 700; font-size: 18px; padding: 12px; border-radius: 10px; text-decoration: none; margin: 8px 0; }
+.fa-alert { border: 2px solid var(--bad); background: rgba(236,106,94,.14); border-radius: var(--radius); padding: 10px 12px 4px; margin-bottom: 12px; }
+.fa-alert p { margin: 0; font-weight: 700; font-size: 18px; }
+.fa-sec { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 8px; padding: 0 12px; }
+.fa-sec summary { padding: 13px 0; font-weight: 650; cursor: pointer; }
+.fa-sec[open] { padding-bottom: 8px; }
+.fa-sec ol, .fa-sec ul { margin: 0 0 8px; padding-left: 22px; }
+.fa-sec li { margin: 5px 0; }
+.fa-l { display: inline-block; width: 26px; color: var(--accent); }
+.fa-tbl td:first-child, .fa-tbl td:last-child { white-space: normal; }
+.fa-tbl th { position: static; background: none; }
+.fa-link { text-decoration: none; }
+.fa-menu { display: inline-block; text-decoration: none; margin-bottom: 10px; }
