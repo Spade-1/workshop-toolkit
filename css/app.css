@@ -417,3 +417,15 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .fold.region > summary { font-weight: 600; color: var(--muted); }
 .tbl.abf td:nth-child(2) { white-space: nowrap; }
 .tbl.abf td:first-child { white-space: normal; }
+
+/* My Radios list */
+.radio-list { display: grid; gap: 10px; }
+.radio-card { display: flex; gap: 14px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; text-decoration: none; color: inherit; }
+.radio-card img, .radio-noimg { width: 84px; height: 84px; flex: none; object-fit: contain; background: #fff; border-radius: 8px; }
+.radio-noimg { display: flex; align-items: center; justify-content: center; text-align: center; color: #222; font-weight: 700; }
+.radio-card b { display: block; font-size: 18px; }
+.radio-card small { color: var(--muted); }
+h2.group[id^="g-"] { scroll-margin-top: 64px; }
+.card.stuck { border-color: var(--accent); }
+.drill { margin: 0; padding-left: 26px; }
+.drill li { margin: 0 0 12px; }

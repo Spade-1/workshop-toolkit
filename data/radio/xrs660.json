@@ -5,32 +5,490 @@
  "intro": "Quick guide to the GME XRS-660, an 80 channel handheld UHF CB with 5 W, 1 W and 0.1 W power, GPS and Bluetooth.",
  "photo_note": "Tap the photo for full size.",
  "buttons": [
-  ["On/off volume knob", "Turn clockwise past the click for on, further for louder. Anticlockwise past the click for off.", ""],
-  ["PTT", "Hold to talk, release to listen. LED lights red. Cuts out after 3 minutes.", ""],
-  ["XRS1", "Duplex on or off (default).", "Squelch open or close (default)."],
-  ["XRS2", "Step through 5 W, 1 W, 0.1 W (default).", "Assignable."],
-  ["XRS3", "Dual watch (default).", "Assignable."],
-  ["Channel up / down", "Change channel.", "Scroll fast."],
-  ["MENU", "Open the menu or select.", "The Hold: option shown on screen, such as save or call."],
-  ["BACK", "Step back, or clear a SelCall alarm.", "Exit the menu."],
-  ["SCAN", "Start or stop scanning.", "Add or remove this channel from the scan memory."],
-  ["PRI", "Jump to priority channel 1.", "Save this channel as priority 1."]
+  [
+   "On/off volume knob",
+   "Turn clockwise past the click for on, further for louder. Anticlockwise past the click for off.",
+   ""
+  ],
+  [
+   "PTT",
+   "Hold to talk, release to listen. LED lights red. Cuts out after 3 minutes.",
+   ""
+  ],
+  [
+   "XRS1",
+   "Duplex on or off (default).",
+   "Squelch open or close (default)."
+  ],
+  [
+   "XRS2",
+   "Step through 5 W, 1 W, 0.1 W (default).",
+   "Assignable."
+  ],
+  [
+   "XRS3",
+   "Dual watch (default).",
+   "Assignable."
+  ],
+  [
+   "Channel up / down",
+   "Change channel.",
+   "Scroll fast."
+  ],
+  [
+   "MENU",
+   "Open the menu or select.",
+   "The Hold: option shown on screen, such as save or call."
+  ],
+  [
+   "BACK",
+   "Step back, or clear a SelCall alarm.",
+   "Exit the menu."
+  ],
+  [
+   "SCAN",
+   "Start or stop scanning.",
+   "Add or remove this channel from the scan memory."
+  ],
+  [
+   "PRI",
+   "Jump to priority channel 1.",
+   "Save this channel as priority 1."
+  ]
  ],
  "tasks": [
-  ["Make a call", ["Choose a channel with up / down.", "Check it is clear.", "Hold PTT, keep the radio 3–5 cm from your face, speak normally, release."]],
-  ["Use a repeater", ["Select the repeater channel (1–8 or 41–48).", "Press XRS1. The duplex icon shows and you transmit 30 channels up.", "Press XRS1 again to go back to simplex."]],
-  ["Save battery", ["Press XRS2 to drop to 1 W or 0.1 W.", "MENU > RADIO SETTINGS > POWER SAVING: Off, Low (default) or High."]],
-  ["Priority channel", ["Select the channel and hold PRI to save it.", "Press PRI to jump back to it.", "Priority 2: assign Pri2 Set and Pri2 Recall to XRS keys."]],
-  ["Scan", ["Hold SCAN on each channel you want added (high beep) or removed (low beep).", "Press SCAN to start. At least 2 channels are needed.", "While stopped on a busy channel, press up or down to skip it for 30 seconds.", "Press SCAN to stop."]],
-  ["Dual and triple watch", ["Dual watch: pick the channel, press XRS3.", "Triple watch watches both priority channels too. Assign it to an XRS key first.", "SCAN also exits."]],
-  ["Silent mode (CTCSS / DCS)", ["Set the tone: MENU > RADIO SETTINGS > CB SUBTONE.", "Turn it on for the channel: MENU > FUNCTIONS > TOGGLE SILENT.", "Not available on emergency channels 5 and 35."]],
-  ["Send a SelCall", ["MENU > SELCALL > MAKE SELCALL.", "Set each digit with up / down, MENU for the next digit.", "Hold MENU to send."]],
-  ["Set the XRS keys", ["MENU > PROG BUTTONS.", "Pick the key and press or hold, then the function. Key Lock is one of the choices."]],
-  ["Pair a Bluetooth headset", ["MENU > BLUETOOTH > VISIBLE DEVICES.", "Pick the accessory, MENU, then CONNECT."]],
-  ["Charge", ["Sit the radio with battery in the BCD026 cradle.", "Charger LED red: charging. Green: full."]]
+  [
+   "Everyday",
+   [
+    [
+     "Charge and swap the battery",
+     [
+      "Use the BCD026 cradle with its PS005 supply. Red is charging, green is full.",
+      "The pack (BP030, 7.4 V, 2550 mAh) releases from the latch at the top of the back."
+     ]
+    ],
+    [
+     "Save battery or get more reach",
+     [
+      "MENU, Radio Settings, TX Power, or press XRS2: 5 W for range, 1 W or 0.1 W close in.",
+      "About 20 hours at 5 W on Low power save with GPS and Bluetooth on; about 48 hours at 0.1 W."
+     ]
+    ],
+    [
+     "Tune the sound",
+     [
+      "MENU, Radio Settings, RX Noise Red and TX Noise Red: Off or 1 to 3 (2 from factory).",
+      "Equaliser gives four bands for receive audio.",
+      "Mic Gain and BT Mic Gain are separate, so set the headset on its own."
+     ]
+    ],
+    [
+     "Priority channels",
+     [
+      "Go to the channel and hold PRI to save it as priority 1; press PRI to jump there.",
+      "For a second one assign Pri2 Set and Pri2 Recall: MENU, Prog Buttons."
+     ]
+    ],
+    [
+     "Use a repeater",
+     [
+      "Channel 1 to 8 (or 41 to 48), then press XRS1 for duplex.",
+      "Don't talk on 31 to 38 or 71 to 78: they are repeater inputs."
+     ]
+    ],
+    [
+     "Lock the keys",
+     [
+      "There is no lock key from the factory. Assign Key Lock to a side button under MENU, Prog Buttons.",
+      "That same button unlocks it, so remember which one you chose."
+     ]
+    ]
+   ]
+  ],
+  [
+   "Scanning",
+   [
+    [
+     "Scan your own channels",
+     [
+      "Hold SCAN on each channel you want (hold again to remove).",
+      "Press SCAN to start and again to stop.",
+      "Fewer channels in the list means fewer missed calls."
+     ]
+    ],
+    [
+     "Open, Priority or Net scan",
+     [
+      "MENU, Scan Settings, CB Scan Mem: A Open, B Priority, C Net.",
+      "Net-Scan also needs Netscan Subt set to a tone."
+     ]
+    ],
+    [
+     "Dual and triple watch",
+     [
+      "XRS3 toggles dual watch: your channel plus the last priority channel.",
+      "Triple watch (your channel plus both priorities) must be assigned to a button first."
+     ]
+    ],
+    [
+     "CrewTalk",
+     [
+      "MENU, XRS Features, CrewTalk, Enable, then a Group Number 1 to 60 shared by the group.",
+      "Press SCAN. It takes over from normal scan while enabled."
+     ]
+    ]
+   ]
+  ],
+  [
+   "SelCall",
+   [
+    [
+     "Call, save and group call",
+     [
+      "MENU, SelCall, Make SelCall; enter 5 digits and hold MENU to send.",
+      "To save the last number: select Last, press MENU, pick an empty slot (20 available) and name it.",
+      "An A in the last digit calls a block of ten sequential IDs. No acknowledge is sent for group calls."
+     ]
+    ],
+    [
+     "Answering",
+     [
+      "BACK clears the alarm. A group call sounds as a low beep, a direct call as a high one.",
+      "Selcall Ack (off from factory) makes your radio beep back automatically."
+     ]
+    ]
+   ]
+  ],
+  [
+   "XRS, Bluetooth and zones",
+   [
+    [
+     "Pair a headset",
+     [
+      "MENU, Bluetooth, turn it on, then Visible Devices and pick the headset, Connect.",
+      "Paired Devices lets you disconnect, unpair, rename or view info.",
+      "Disconnect it if you don't want it grabbing the link again."
+     ]
+    ],
+    [
+     "GPS and location sharing",
+     [
+      "MENU, XRS Features, Location Services: GPS Power on, Location TX on to broadcast.",
+      "Loc Source App+ prefers the phone's position when the app is connected.",
+      "GPS Assist (on) speeds the next fix if you restart within about 3 hours in the same place.",
+      "A first fix takes 1 to 5 minutes outdoors. Show Own Loc gives latitude, longitude and elevation."
+     ]
+    ],
+    [
+     "Replay what you missed",
+     [
+      "MENU, XRS Features, Voice Playback, Enable, then Playback.",
+      "First 30 seconds of each call, 12 minutes total. A priority key or PTT exits."
+     ]
+    ],
+    [
+     "Zones",
+     [
+      "8 zones of up to 50 receive-only channels, 403 to 520 MHz. MENU, Zones to pick; they appear above channel 80.",
+      "The XRS Connect app has ready-made lists by location."
+     ]
+    ]
+   ]
+  ]
  ],
  "links": [
-  ["GME instruction manual (PDF)", "https://www.gme.net.au/app/uploads/XRS-660_Instruction-Manual.pdf"]
+  [
+   "GME instruction manual (PDF)",
+   "https://www.gme.net.au/app/uploads/XRS-660_Instruction-Manual.pdf"
+  ]
  ],
- "foot": "Short version in our own words, from GME's XRS-660 instruction manual. Key functions shown are factory defaults and can be changed. The manual is the reference."
+ "foot": "Short version in our own words, from GME's XRS-660 instruction manual. Key functions shown are factory defaults and can be changed. The manual is the reference.",
+ "name": "GME XRS-660",
+ "kind": "Handheld UHF CB · GPS, Bluetooth, IP67",
+ "quirks": [
+  [
+   "The side keys are not all what you expect",
+   "From the factory XRS1 is duplex (hold: squelch), XRS2 steps transmit power and XRS3 is dual watch. All can be reassigned, so a borrowed or app-configured radio may differ."
+  ],
+  [
+   "Easy to drop to 0.1 W by accident",
+   "One press of XRS2 cycles 5 W, 1 W and 0.1 W. If nobody can hear you, check the power shown on screen first."
+  ],
+  [
+   "Power saving sleeps after about 5 seconds",
+   "It is set to Low from the factory. Turn it off if you are missing the first word of calls."
+  ],
+  [
+   "Two priority channels, one set up for you",
+   "PRI works priority 1. Priority 2 does nothing from a key until you assign Pri2 Set and Pri2 Recall to side buttons. Triple watch also has to be assigned."
+  ],
+  [
+   "PTT during a scan depends on the scan type",
+   "Open scan: talks on a busy channel it has stopped on, otherwise on your starting channel. Priority scan: always on the last priority channel you used."
+  ],
+  [
+   "Phone audio and Shared Audio",
+   "Shared Audio connects the headset only while you are talking or receiving, so the first word can be clipped: wait a beat after PTT. ON favours the radio; DUAL favours a phone call."
+  ]
+ ],
+ "screen": [
+  [
+   "Scan arrows",
+   "This channel is in the scan memory. Moving: scanning."
+  ],
+  [
+   "PRI1 / PRI2",
+   "You are on that priority channel."
+  ],
+  [
+   "DW / TW",
+   "Dual or triple watch running."
+  ],
+  [
+   "ROG",
+   "Roger beep on."
+  ],
+  [
+   "Bluetooth (flashing)",
+   "Headset link is poor."
+  ],
+  [
+   "Location pin",
+   "GPS ready."
+  ],
+  [
+   "Battery (flashing)",
+   "Critically low."
+  ],
+  [
+   "Yellow channel number",
+   "Emergency channel (5 and 35)."
+  ],
+  [
+   "Q",
+   "Quiet memory or quiet mode."
+  ],
+  [
+   "Red LED",
+   "Transmitting, or on the charger: charging."
+  ],
+  [
+   "Green LED on charger",
+   "Charged."
+  ]
+ ],
+ "settings": [
+  [
+   "Squelch level",
+   "2",
+   "1 to 9"
+  ],
+  [
+   "TX power",
+   "5 W",
+   "5 W, 1 W, 0.1 W"
+  ],
+  [
+   "Power saving",
+   "Low",
+   "Off, Low, High"
+  ],
+  [
+   "Noise reduction",
+   "2 (RX and TX)",
+   "Off, 1 to 3"
+  ],
+  [
+   "Priority 1 / 2",
+   "CB01 / CB02",
+   "any"
+  ],
+  [
+   "Beep volume",
+   "4",
+   "0 to 10, under User Interface"
+  ],
+  [
+   "Brightness",
+   "5",
+   "0 to 10"
+  ],
+  [
+   "Display dims",
+   "10 s",
+   "5 to 120 s"
+  ],
+  [
+   "Roger beep",
+   "Off",
+   ""
+  ],
+  [
+   "VOX",
+   "Off",
+   ""
+  ],
+  [
+   "Speaker",
+   "Both",
+   "Radio, Ext, Both"
+  ],
+  [
+   "Country",
+   "AU",
+   "highlights emergency channels"
+  ]
+ ],
+ "specs": [
+  [
+   "Power",
+   "5 W / 1 W / 0.1 W"
+  ],
+  [
+   "Battery",
+   "Li-ion 7.4 V, 2550 mAh"
+  ],
+  [
+   "Antenna",
+   "SMA (AE4028 supplied)"
+  ],
+  [
+   "Rating",
+   "IP67, MIL-STD-810G"
+  ],
+  [
+   "Size and weight",
+   "59 x 42 x 137 mm, 337 g with battery and antenna"
+  ],
+  [
+   "Temperature",
+   "-20 to +60 °C"
+  ],
+  [
+   "Warranty",
+   "5 years radio, 1 year battery and accessories"
+  ]
+ ],
+ "drill": [
+  [
+   "In a menu",
+   "Hold BACK until the main screen returns."
+  ],
+  [
+   "SCANNING, DW or TW showing, or channel keeps moving",
+   "Press SCAN."
+  ],
+  [
+   "Alarm beeping with a number on screen",
+   "Someone SelCalled you. Press PTT to answer, or BACK to clear."
+  ],
+  [
+   "On channel 22, 23, 61, 62 or 63, or a zone channel above 80",
+   "The radio won't transmit there. Change channel."
+  ],
+  [
+   "Duplex icon showing and no repeater near",
+   "You transmit 30 channels up, so your mate won't hear you. Press XRS1 for the low beep, or move to 9 to 30."
+  ],
+  [
+   "Busy icon but no sound",
+   "Silent mode or Quiet mode. MENU, Functions: turn Toggle Silent off, then Toggle Q Mode off. Silent is set per channel, so another channel may just work."
+  ],
+  [
+   "Shows 1 W or 0.1 W",
+   "Press XRS2 until it shows 5 W."
+  ],
+  [
+   "Up and down keys dead",
+   "Key Lock was assigned to a side button. Press, then hold, each of XRS1, XRS2 and XRS3 until it unlocks."
+  ],
+  [
+   "PTT gives a beep and won't transmit",
+   "Busy Lockout: someone is on the channel. Wait, change channel, or MENU, Radio Settings, Busy Lock, off."
+  ],
+  [
+   "Still stuck",
+   "MENU, Radio Settings, Reset Settings, Reset Radio. It restores the defaults but keeps your SelCall contacts and zones. Don't pick Factory Set: that wipes them."
+  ]
+ ],
+ "stuck": [
+  [
+   "PTT won't transmit",
+   [
+    "Warning beep and a busy icon: Busy Lockout. Turn it off under MENU, Radio Settings, Busy Lock.",
+    "Channels 22, 23, 61, 62 and 63 are blocked by law, and zone channels are listen only.",
+    "Low tone after a long talk: you hit the 3 minute limit. Let go of PTT and press again.",
+    "A jammed PTT does the same. Check nothing is pressing on it."
+   ]
+  ],
+  [
+   "It transmits on the wrong channel",
+   [
+    "Open scan: PTT talks on a channel it has stopped on, but if nothing is being received it goes to the channel you started from.",
+    "Priority scan: PTT always goes to the priority channel, whatever you were hearing.",
+    "To hold a busy channel, press SCAN first, then talk."
+   ]
+  ],
+  [
+   "I can hear them but they can't hear me",
+   [
+    "Duplex on with no repeater: turn it off.",
+    "Low power: check for 5 W on screen.",
+    "They may be on a tone (Silent mode) you aren't sending. Match it under MENU, Radio Settings, CB Subtone, or have them turn theirs off.",
+    "You sound garbled to them: the scrambler is on. MENU, Radio Settings, Scrambler, off."
+   ]
+  ],
+  [
+   "They can hear me but I hear nothing",
+   [
+    "Busy icon with no sound: Silent mode or Quiet mode, see above.",
+    "Volume knob, then squelch: hold XRS1. Hiss means the speaker is fine.",
+    "Sound going to a Bluetooth headset: MENU, Bluetooth, off.",
+    "MENU, Radio Settings, Speaker, Both.",
+    "After a phone call: Active Mute may still be holding the volume down. Change the volume to cancel it. It ends by itself after 30 minutes."
+   ]
+  ],
+  [
+   "Everyone sounds like Donald Duck",
+   [
+    "Scrambled speech. Either yours is on or theirs is. MENU, Radio Settings, Scrambler."
+   ]
+  ],
+  [
+   "Constant hiss",
+   [
+    "Squelch is open: hold XRS1 to close it.",
+    "If it opens by itself, raise MENU, Radio Settings, Squelch Level."
+   ]
+  ],
+  [
+   "SCAN gives a low beep and won't start",
+   [
+    "Fewer than two channels in that scan memory: hold SCAN on each channel you want.",
+    "Net-Scan chosen with no tone set: MENU, Scan Settings, CB Scan Mem, A (Open).",
+    "SCAN acts strangely: CrewTalk takes over the key. Turn it off under MENU, XRS Features, CrewTalk."
+   ]
+  ],
+  [
+   "It transmits by itself",
+   [
+    "VOX is on and hearing noise. MENU, Radio Settings, VOX, off."
+   ]
+  ],
+  [
+   "First word gets cut off",
+   [
+    "Bluetooth with Shared Audio: the headset link opens on PTT. Wait a beat before talking.",
+    "Missing the start of calls: MENU, Radio Settings, Power Saving, Off."
+   ]
+  ],
+  [
+   "A side button does something else",
+   [
+    "They can all be reassigned. Check or reset them under MENU, Prog Buttons.",
+    "Factory: XRS1 press duplex, hold squelch. XRS2 press power. XRS3 press dual watch."
+   ]
+  ]
+ ],
+ "drill_note": "Work down the list and stop when it is fixed. The names match what the radio shows in its menu."
 }

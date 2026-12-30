@@ -5,31 +5,497 @@
  "intro": "Quick guide to the Icom IC-41PRO, an 80 channel handheld UHF CB with up to 5 W output.",
  "photo_note": "Tap the photo for full size.",
  "buttons": [
-  ["VOL knob", "Turn to switch on or off and set volume.", ""],
-  ["Channel selector", "Change channel.", ""],
-  ["PTT", "Hold to talk, release to listen.", ""],
-  ["TOP", "Function mode on or off.", "Set mode (settings), 2 seconds."],
-  ["Side 1", "Monitor: opens the squelch, on or off.", "Step through tone squelch, pocket beep and off."],
-  ["Side 2", "Squelch level: turn the selector, press again to save.", "ATS (auto answer-back search) on or off."],
-  ["SCAN / TAG", "Start or stop scanning.", "Add or remove this channel from the scan."],
-  ["O-G-P / RS", "Choose Open, Group or Priority scan.", "Repeater scan (from a repeater channel). This one transmits."],
-  ["PRIO / SET-P", "Jump to the priority channel.", "Save this channel as priority."],
-  ["LOW / key", "High or low power.", "Lock or unlock the keys, 2 seconds."]
+  [
+   "VOL knob",
+   "Turn to switch on or off and set volume.",
+   ""
+  ],
+  [
+   "Channel selector",
+   "Change channel.",
+   ""
+  ],
+  [
+   "PTT",
+   "Hold to talk, release to listen.",
+   ""
+  ],
+  [
+   "TOP",
+   "Function mode on or off (F icon). Times out after 30 seconds.",
+   "Set mode (settings), 2 seconds."
+  ],
+  [
+   "Side 1",
+   "Monitor: opens the squelch, on or off.",
+   "Step through tone squelch, pocket beep and off."
+  ],
+  [
+   "Side 2",
+   "Squelch level: turn the selector, press again to save.",
+   "ATS (auto answer-back search) on or off."
+  ],
+  [
+   "SCAN / TAG",
+   "Start or stop scanning.",
+   "Add or remove this channel from the scan."
+  ],
+  [
+   "O-G-P / RS",
+   "Choose Open, Group or Priority scan.",
+   "Repeater scan on or off. This one transmits."
+  ],
+  [
+   "PRIO / SET-P",
+   "Jump to the priority channel.",
+   "Save this channel as priority."
+  ],
+  [
+   "LOW / key",
+   "High (5 W) or low (1 W, shows LO).",
+   "Lock or unlock the keys, 2 seconds."
+  ]
  ],
  "tasks": [
-  ["Make a call", ["Choose a channel with the selector.", "Check it is clear.", "Hold PTT, speak, release."]],
-  ["Use a repeater", ["Select a repeater channel (1–8 or 41–48).", "DUP shows and the offset is automatic."]],
-  ["Priority channel", ["Select the channel and hold PRIO for 2 seconds. P shows.", "Press PRIO to jump to it.", "Cancel: press TOP, then hold PRIO."]],
-  ["Scan", ["Press O-G-P to pick Open, Group or Priority.", "All channels are tagged to start with. Hold SCAN for 2 seconds to untag or tag one.", "Press SCAN to start, press again to stop."]],
-  ["Squelch", ["Press Side 2, turn the selector (0 to 9, default 3), press Side 2.", "Higher suits noisy areas, lower suits quiet country."]],
-  ["Tone squelch (CTCSS / DTCS)", ["Set the tone: hold TOP, use Side 1 or Side 2 to find CTCSS, turn the selector, hold TOP.", "Hold Side 1 until TSQL shows.", "Not available on emergency channels 5 and 35."]],
-  ["Send a Selcall", ["Press TOP, then SCAN.", "Turn the selector to the code.", "Press PTT to send.", "Not available on channels 5 and 35."]],
-  ["Quiet mode", ["Press TOP, then O-G-P. Q shows.", "The radio stays muted until a Selcall arrives."]],
-  ["Change settings", ["Hold TOP for 2 seconds.", "Side 1 or Side 2 picks the item, the selector changes it.", "Hold TOP to save and exit."]]
+  [
+   "Everyday",
+   [
+    [
+     "Change a setting",
+     [
+      "Hold TOP for 2 seconds.",
+      "Side 1 or Side 2 (or TOP) moves through items; turn the channel knob to change the value.",
+      "Hold TOP again to save and leave."
+     ]
+    ],
+    [
+     "Set squelch",
+     [
+      "Press Side 2, turn the knob (0 open to 9 tight, 3 from factory), press Side 2 again."
+     ]
+    ],
+    [
+     "Priority channel",
+     [
+      "Turn to the channel and hold PRIO 2 seconds; P appears.",
+      "Press PRIO to jump to it.",
+      "To cancel: press TOP, then hold PRIO."
+     ]
+    ],
+    [
+     "Lock the keys",
+     [
+      "Hold LOW for 2 seconds; same again to unlock."
+     ]
+    ],
+    [
+     "Use a repeater",
+     [
+      "Turn to channel 1 to 8 or 41 to 48. DUP shows and you transmit 30 channels up.",
+      "To turn duplex off or back on: press TOP, then LOW."
+     ]
+    ]
+   ]
+  ],
+  [
+   "Scanning",
+   [
+    [
+     "Choose scan type and start",
+     [
+      "Press O-G-P to choose Open, Group or Priority.",
+      "Press SCAN to start and again to stop.",
+      "Group and Priority scans look at the priority channel after every 5 tagged channels."
+     ]
+    ],
+    [
+     "Tidy the scan list",
+     [
+      "Turn to a channel and hold SCAN to untag or re-tag it.",
+      "Scan Stop Timer in Set mode decides how long it waits on a signal (P5, meaning 5 s pause, from factory)."
+     ]
+    ],
+    [
+     "Find a repeater",
+     [
+      "Turn to a repeater channel, hold O-G-P for 2 seconds.",
+      "It transmits, so only do it where calling is appropriate. Listen for the beeps."
+     ]
+    ]
+   ]
+  ],
+  [
+   "Tones, SelCall and finding people",
+   [
+    [
+     "Tone squelch and pocket beep",
+     [
+      "Set the tone in Set mode (51 CTCSS, 104 DTCS; SCAN swaps between them).",
+      "Hold Side 1 to step: tone squelch, tone squelch with bell (pocket beep every 10 s when called), off."
+     ]
+    ],
+    [
+     "Send a SelCall",
+     [
+      "Press TOP, then SCAN. Turn the knob to pick a code.",
+      "Press PTT to send it, or SCAN to go back without sending.",
+      "Limit is 3 seconds of SelCall per minute; not on channels 5 or 35."
+     ]
+    ],
+    [
+     "Smart Ring (is my mate in range?)",
+     [
+      "Both radios need the same CTCSS tone.",
+      "Press TOP then PRIO. FOUND or FAILD is shown."
+     ]
+    ],
+    [
+     "ATS auto check-in",
+     [
+      "Hold Side 2 to toggle. It sends a search signal every 60 seconds and the antenna icon blinks."
+     ]
+    ],
+    [
+     "Quiet mode",
+     [
+      "Press TOP then O-G-P. Q shows while it is on, and you hear nothing until someone SelCalls you.",
+      "Press Side 1 to listen in without turning it off."
+     ]
+    ]
+   ]
+  ]
  ],
  "links": [
-  ["Icom advanced manual (download page)", "https://www.icomjapan.com/support/manual/1577/"],
-  ["Icom basic manual (download page)", "https://www.icom-australia.com/support/manual/1579/"]
+  [
+   "Icom advanced manual (download page)",
+   "https://www.icomjapan.com/support/manual/1577/"
+  ],
+  [
+   "Icom basic manual (download page)",
+   "https://www.icom-australia.com/support/manual/1579/"
+  ]
  ],
- "foot": "Short version in our own words, from Icom's IC-41PRO advanced manual, for factory settings. A dealer-programmed radio can differ."
+ "foot": "Short version in our own words, from Icom's IC-41PRO basic and advanced manuals, for factory settings. A dealer-programmed radio can differ.",
+ "name": "Icom IC-41PRO",
+ "kind": "Handheld UHF CB · rotary channel knob",
+ "quirks": [
+  [
+   "The front keys have four jobs each",
+   "Press, hold, press after TOP, and hold after TOP. Most accidental modes come from holding a key too long or bumping TOP first."
+  ],
+  [
+   "Channels 1 to 8 and 41 to 48 start in duplex",
+   "The radio picks duplex for you there. Two of these radios side by side on channel 8 may not hear each other. Camp on 9 to 30 for radio to radio."
+  ],
+  [
+   "Repeater scan transmits",
+   "Holding O-G-P on a repeater channel keys the radio to find a repeater. Three high beeps means one answered, three low means none. Channel 05 is left out."
+  ],
+  [
+   "Everything scans until you untag it",
+   "All channels are tagged from the factory. Hold SCAN on a channel to untag it, or it will sit in the scan."
+  ],
+  [
+   "Set mode gives up after 30 seconds",
+   "If you pause too long it drops back to the channel."
+  ],
+  [
+   "VOX settings do nothing on the bare radio",
+   "VOX only works with an external mic."
+  ],
+  [
+   "PTT Hold makes PTT a switch",
+   "One press transmits, the next stops, with a 3 minute cut-off. It does not apply to an external mic."
+  ],
+  [
+   "Keylock only half locks it",
+   "PTT, Side 1 press (monitor) and TOP still work, so it can look unlocked. Changing channel, squelch and modes won't."
+  ],
+  [
+   "Dealer programming changes things",
+   "A power-on password, zones, up to 35 extra receive-only channels and a remote stun/kill function are all set with dealer software (CS-41PRO). A second-hand unit may behave differently from this page."
+  ]
+ ],
+ "screen": [
+  [
+   "Key",
+   "Keys locked."
+  ],
+  [
+   "F",
+   "Function mode."
+  ],
+  [
+   "Q",
+   "Quiet mode: muted until a SelCall."
+  ],
+  [
+   "TSQL",
+   "Tone squelch: same tone only."
+  ],
+  [
+   "Bell",
+   "Pocket beep on. Blinking: someone called."
+  ],
+  [
+   "DUP",
+   "Transmitting 30 channels up, for a repeater."
+  ],
+  [
+   "LO",
+   "Low power, 1 W."
+  ],
+  [
+   "P",
+   "A priority channel is set."
+  ],
+  [
+   "N/A",
+   "You pressed PRIO with none set."
+  ],
+  [
+   "S",
+   "This channel is in the scan list."
+  ],
+  [
+   "Antenna icon blinking",
+   "ATS is on."
+  ],
+  [
+   "MONI ON / MONI OF",
+   "Monitor open or closed."
+  ],
+  [
+   "FOUND / FAILD",
+   "Smart Ring got a reply, or didn't."
+  ],
+  [
+   "Top light",
+   "Red: transmitting. Slow green blink: charge soon. Fast green blink: charge now."
+  ]
+ ],
+ "settings": [
+  [
+   "Squelch",
+   "3",
+   "0 to 9"
+  ],
+  [
+   "Mic gain",
+   "2",
+   "1 to 4"
+  ],
+  [
+   "Beep level",
+   "3",
+   "1 to 5 or linked to volume"
+  ],
+  [
+   "Backlight",
+   "AT (auto)",
+   "On, A2, AT, Off"
+  ],
+  [
+   "Power save",
+   "On",
+   ""
+  ],
+  [
+   "Auto power off",
+   "Off",
+   "0.5 to 8 hours"
+  ],
+  [
+   "Lockout",
+   "OF",
+   "RP (repeater), BU (busy channel)"
+  ],
+  [
+   "Scan stop timer",
+   "P5",
+   "5, 10, 15 s"
+  ],
+  [
+   "Roger beep",
+   "Off",
+   ""
+  ],
+  [
+   "Channel announce",
+   "Off",
+   ""
+  ],
+  [
+   "PTT hold",
+   "Off",
+   "3 min auto stop"
+  ]
+ ],
+ "specs": [
+  [
+   "Power",
+   "5 W high, 1 W low"
+  ],
+  [
+   "Channels",
+   "80 CB, plus up to 35 receive-only by dealer programming"
+  ],
+  [
+   "Weight",
+   "about 270 g with BP-280 battery"
+  ],
+  [
+   "Cloning",
+   "CS-41PRO software with OPC-478UC cable"
+  ]
+ ],
+ "drill_note": "Work down the list and stop when it is fixed. Look at the screen first: every one of these modes shows an icon. Switching off and on closes the settings menu but does not promise to clear the rest, and neither Icom manual gives a reset.",
+ "drill": [
+  [
+   "Key icon showing",
+   "Hold LOW for 2 seconds. Do this first: the other fixes don't work while the keys are locked."
+  ],
+  [
+   "Knob changes a 0 to 9 number, not the channel",
+   "You are in squelch setting. Set 3, then press Side 2 to get out."
+  ],
+  [
+   "Odd words on screen, or the knob changes a setting",
+   "You are in the settings menu. Hold TOP for 2 seconds, wait 30 seconds, or switch off and on."
+  ],
+  [
+   "F icon showing",
+   "Function mode. Press TOP once."
+  ],
+  [
+   "Channel keeps moving",
+   "Scanning. Press SCAN."
+  ],
+  [
+   "TSQL showing",
+   "Tone squelch: you only hear radios on the same tone. Hold Side 1 for 2 seconds, and repeat until TSQL is gone (TSQL, then TSQL with a bell, then off)."
+  ],
+  [
+   "Q showing",
+   "Quiet mode: silent until someone SelCalls you. Press TOP, then O-G-P."
+  ],
+  [
+   "DUP showing and no repeater near",
+   "You are transmitting 30 channels up, so your mate won't hear you. Press TOP, then LOW, or just move to a channel from 9 to 30."
+  ],
+  [
+   "LO showing",
+   "Low power, 1 W. Press LOW. It also drops to low by itself on a flat battery."
+  ],
+  [
+   "Antenna icon blinking, radio keys itself every minute",
+   "ATS is on. Hold Side 2 for 2 seconds."
+  ],
+  [
+   "Test it",
+   "Pick an ordinary channel (not 5, 22, 23 or 35). Press PTT: the top light should go red."
+  ]
+ ],
+ "stuck": [
+  [
+   "PTT does nothing, light doesn't go red",
+   [
+    "Channel 22 or 23, or an RX channel: these are receive only. Change channel.",
+    "Channel busy: the radio can refuse to transmit over someone. Wait, or change channel.",
+    "Lockout is on: hold TOP 2 seconds, press Side 1 until you reach Lockout, turn the knob to OF, hold TOP 2 seconds. RP blocks repeaters, BU blocks busy channels.",
+    "Battery low: the battery icon blinks."
+   ]
+  ],
+  [
+   "I can hear them but they can't hear me",
+   [
+    "LO showing: press LOW for full power.",
+    "DUP showing: press TOP then LOW for simplex, or leave channels 1 to 8 and 41 to 48.",
+    "Their radio may be on tone squelch: turn theirs off, or set the same tone on yours.",
+    "Charge the battery."
+   ]
+  ],
+  [
+   "They can hear me but I hear nothing",
+   [
+    "TSQL showing: hold Side 1 for 2 seconds until it is gone.",
+    "Q showing: press TOP then O-G-P.",
+    "Squelch too high: press Side 2, turn the knob down to about 3, press Side 2.",
+    "Quick test: press Side 1. If you now hear hiss or voices, the radio is fine and one of these is blocking it. Press Side 1 again after."
+   ]
+  ],
+  [
+   "Constant hiss",
+   [
+    "Monitor is open: press Side 1 (it shows MONI OF).",
+    "Still hissing: press Side 2, turn the squelch up, press Side 2."
+   ]
+  ],
+  [
+   "It keeps transmitting after I let go",
+   [
+    "PTT Hold is on. Press PTT again to stop.",
+    "Then turn it off: hold TOP 2 seconds, press Side 1 until P-HOLD shows, turn to OF, hold TOP 2 seconds."
+   ]
+  ],
+  [
+   "It beeps and transmits by itself",
+   [
+    "Every 60 seconds: ATS. Hold Side 2 for 2 seconds.",
+    "Stepping through 1 to 8 and 41 to 48: repeater scan. Press O-G-P. It won't stop mid-transmission, so try again.",
+    "With an external mic: VOX may be on. Unplug the mic."
+   ]
+  ],
+  [
+   "A bell icon blinks or it beeps every 10 seconds",
+   [
+    "Someone called you. Press PTT to answer and stop it.",
+    "A beep every 10 seconds is pocket beep. After you answer, the radio stays on TSQL, so hold Side 1 until TSQL is gone or you will miss everyone else."
+   ]
+  ],
+  [
+   "PTT sends beeps instead of my voice",
+   [
+    "You are on the SelCall code screen (a row of digits or a name). Press SCAN to leave it.",
+    "In that screen PTT sends the code, not your voice."
+   ]
+  ],
+  [
+   "Some channels are missing",
+   [
+    "A dealer-programmed zone is selected, and it stays selected after switching off.",
+    "Press TOP, hold LOW 2 seconds, turn the knob to another zone, press LOW."
+   ]
+  ],
+  [
+   "Screen says PASSWD",
+   [
+    "Four-digit code. SCAN is 0 or 5, O-G-P is 1 or 6, PRIO is 2 or 7, LOW is 3 or 8, Side 2 is 4 or 9.",
+    "Without the code, only the dealer who programmed it can help."
+   ]
+  ]
+ ],
+ "buttons2_title": "After pressing TOP (function mode)",
+ "buttons2": [
+  [
+   "SCAN",
+   "Pick a SelCall code. PTT then sends it.",
+   "Send the selected SelCall."
+  ],
+  [
+   "O-G-P",
+   "Quiet mode on or off.",
+   "Show received codes."
+  ],
+  [
+   "PRIO",
+   "Send a Smart Ring.",
+   "Clear the priority channel."
+  ],
+  [
+   "LOW",
+   "Duplex or simplex.",
+   "Choose a zone, if any are programmed."
+  ]
+ ]
 }

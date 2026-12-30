@@ -236,19 +236,6 @@
     expandable($el.querySelector('#idt'));
   }
 
-  // ---- Radio quick guides (XRS-390C, XRS-660, IC-41PRO)
-  function xrsGuide($el, X) {
-    $el.innerHTML = `<p class="intro">${esc(X.intro)}</p>
-      <a href="${esc(X.image)}" target="_blank" rel="noopener"><img class="radio-photo" src="${esc(X.image)}" alt="${esc(X.alt)}"></a>
-      <p class="intro">${esc(X.photo_note)}</p>
-      <h2 class="group">Buttons</h2><table class="tbl wrapl wrapf"><thead><tr><th>Button</th><th>Press</th><th>Hold</th></tr></thead><tbody>
-      ${X.buttons.map(([b, p, h]) => `<tr><td><b>${esc(b)}</b></td><td>${esc(p)}</td><td>${esc(h) || '–'}</td></tr>`).join('')}</tbody></table>
-      <h2 class="group">How to</h2><ul class="list wrap" id="xrt">${X.tasks.map(([t, steps]) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(t)}</span></button><div class="item-body" hidden><ol class="fixes">${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div></li>`).join('')}</ul>
-      <h2 class="group">Links</h2><ul class="fixes">${X.links.map((l) => `<li>${link(l[1], l[0])}</li>`).join('')}</ul>
-      <p class="foot">${esc(X.foot)}</p>`;
-    expandable($el.querySelector('#xrt'));
-  }
-
   // ---- Antenna length calculator (free-space wavelength, end-effect factor, coax velocity factor)
   const lenFmt = (m) => (m >= 1 ? `${+m.toFixed(3)} m` : `${+(m * 100).toFixed(1)} cm`);
   function antcalc($el) {
@@ -418,19 +405,76 @@
     expandable($el.querySelector('#fq'));
   }
 
-  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'rp', label: 'Repeaters' }, { key: 'us', label: 'Using the bands' }, { key: 'ph', label: 'Phonetic alphabet' }, { key: 'mo', label: 'Morse code' }, { key: 'hf', label: 'HF guide' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ac', label: 'Antenna calc' }, { key: 'ic', label: 'ID-5100A' }, { key: 'xr', label: 'XRS-390C' }, { key: 'x6', label: 'XRS-660' }, { key: 'i4', label: 'IC-41PRO' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
-  async function radio() {
-    WT.setHeader('Radio', true);
-    const [R, S, AL, BP, AB, AN, ID, RP, US, HF, CD, XR, X6, I4] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id5100.json'), WT.load('data/radio/repeaters.json'), WT.load('data/radio/using.json'), WT.load('data/radio/hf.json'), WT.load('data/radio/codes.json'), WT.load('data/radio/xrs390c.json'), WT.load('data/radio/xrs660.json'), WT.load('data/radio/ic41pro.json')]);
-    let tab = WT.store.get('radio.tab', 'cb');
-    WT.$view.innerHTML = `<p class="intro">Aaron's callsign: <b>VK2FACZ</b></p>${WT.chips(TABS, tab)}<div id="pane"></div>`;
+  // ---- My Radios: one guide per radio he owns, built from that radio's own manual ----
+  const MY = ['id5100', 'xrs390c', 'xrs660', 'ic41pro'];
+  const table = (head, rows) => `<table class="tbl wrapl wrapf"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const fold = (items) => `<ul class="list wrap">${items.map(([t, steps]) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(t)}</span></button><div class="item-body" hidden><ol class="fixes">${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div></li>`).join('')}</ul>`;
+  function guideFor($el, X) {
+    const kv = (rows) => rows.map((r) => row(esc(r[0]), esc(r[1]) + badge(r[2]))).join('');
+    const rows = (a) => a.map((r) => r.map((c) => esc(c) || '–'));
+    const parts = [];
+    const add = (key, label, title, html) => parts.push({ key, label, html: `<h2 class="group" id="g-${key}">${title}</h2>${html}` });
+    parts.push({ key: 'stuck', label: 'Stuck?', html: `<div class="card stuck" id="g-stuck"><h2>Stuck? Get back to talking</h2><p class="intro">${esc(X.drill_note)}</p><ol class="drill">${X.drill.map(([a, b]) => `<li><b>${esc(a)}</b><br>${esc(b)}</li>`).join('')}</ol></div><h2 class="group">What is it doing?</h2>${fold(X.stuck)}` });
+    add('keys', 'Controls', 'Controls', table(['Control', 'Press', 'Hold'], rows(X.buttons)) + (X.buttons2 ? `<h3>${esc(X.buttons2_title)}</h3>${table(['Then', 'Press', 'Hold'], rows(X.buttons2))}` : ''));
+    add('quirks', 'Quirks', 'What catches you out', X.quirks.map(([t, d]) => `<div class="card"><p><b>${esc(t)}.</b> ${esc(d)}</p></div>`).join(''));
+    if (X.first) add('au', 'Australia', 'First set-up in Australia', kv(X.first));
+    add('howto', 'How to', 'How to', X.tasks.map(([g, items]) => `<h3>${esc(g)}</h3>${fold(items)}`).join(''));
+    if (X.screen) add('screen', 'Screen', 'Screen and beeps', table(['You see or hear', 'It means'], rows(X.screen)));
+    if (X.dstar) add('dstar', 'D-STAR', `D-STAR in short ${badge(X.dstar_badge)}`, `<ol class="fixes">${X.dstar.map((d) => `<li>${esc(d)}</li>`).join('')}</ol><p class="intro">${esc(X.dstar_note)}</p><p class="intro">${esc(X.menus)}</p>`);
+    add('set', 'Settings', X.first ? 'Settings worth knowing' : 'Factory settings', table(X.first ? ['Setting', 'Menu', 'What it does'] : ['Setting', 'From factory', 'Range or note'], rows(X.settings)));
+    if (X.trouble) add('fix', 'Fixes', 'If it misbehaves', table(['Problem', 'Check'], rows(X.trouble)));
+    add('specs', 'Specs', 'Specs', kv(X.specs));
+    $el.innerHTML = `<p class="intro">${esc(X.intro)}</p>
+      <div class="chips small" id="jump">${parts.map((p) => `<button class="chip" data-k="${p.key}">${p.label}</button>`).join('')}</div>
+      ${X.image ? `<a href="${esc(X.image)}" target="_blank" rel="noopener"><img class="radio-photo" src="${esc(X.image)}" alt="${esc(X.alt)}"></a><p class="intro">${esc(X.photo_note)}</p>` : ''}
+      ${parts.map((p) => p.html).join('')}
+      <h2 class="group">Links</h2><ul class="fixes">${X.links.map((l) => `<li>${link(l[1], l[0])}</li>`).join('')}</ul>
+      <p class="foot">${esc(X.foot)}</p>`;
+    $el.querySelector('#jump').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) $el.querySelector(`#g-${b.dataset.k}`).scrollIntoView(); });
+    $el.querySelectorAll('ul.list').forEach(expandable);
+  }
+  async function myRadios() {
+    const key = location.hash.split('/')[1];
+    const L = await Promise.all(MY.map((n) => WT.load(`data/radio/${n}.json`)));
+    const i = MY.indexOf(key);
+    if (i >= 0) {
+      WT.setHeader(L[i].name, true);
+      WT.$view.innerHTML = '<p><a href="#myradios">‹ All my radios</a></p><div id="pane"></div>';
+      (MY[i] === 'id5100' ? id5100 : guideFor)(WT.$view.querySelector('#pane'), L[i]);
+      return;
+    }
+    WT.setHeader('My Radios', true);
+    WT.$view.innerHTML = `<div class="radio-list">${L.map((x, n) => `<a class="radio-card" href="#myradios/${MY[n]}">${x.image ? `<img src="${esc(x.image)}" alt="">` : '<span class="radio-noimg">2 m<br>70 cm</span>'}<span><b>${esc(x.name)}</b><small>${esc(x.kind)}</small></span></a>`).join('')}</div>`;
+  }
+
+  // ---- tabbed sections ----
+  async function tabbed(title, tabs, storeKey, intro, files, views) {
+    WT.setHeader(title, true);
+    const data = await Promise.all(files.map((f) => WT.load(`data/radio/${f}.json`)));
+    const D = Object.fromEntries(files.map((f, i) => [f, data[i]]));
+    let tab = WT.store.get(storeKey, tabs[0].key);
+    if (!tabs.some((t) => t.key === tab)) tab = tabs[0].key;
+    WT.$view.innerHTML = `${intro}${WT.chips(tabs, tab)}<div id="pane"></div>`;
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), ph: () => phonetic($p, CD), mo: () => morse($p, CD), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ac: () => antcalc($p), ic: () => id5100($p, ID), xr: () => xrsGuide($p, XR), x6: () => xrsGuide($p, X6), i4: () => xrsGuide($p, I4), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
+      views[tab]($p, D);
     }
-    WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); WT.morse.stop(); render(); });
+    WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set(storeKey, tab); WT.morse.stop(); render(); });
     render();
   }
-  WT.section('radio', { name: 'Radio', desc: 'CB, stations, amateur bands, band plan, airband, antennas, allocations' }, radio);
+  const tabs = (o) => Object.entries(o).map(([key, label]) => ({ key, label }));
+
+  WT.section('radio', { name: 'Radio', desc: 'Frequencies: CB, stations, amateur, repeaters, airband' }, () => tabbed('Radio',
+    tabs({ cb: 'CB', st: 'FM/AM stations', am: 'Amateur', bp: 'Band plan', rp: 'Repeaters', us: 'Using the bands', hf: 'HF guide', ab: 'Airband', al: 'Frequency allocations', faq: 'FAQ' }),
+    'radio.tab', '<p class="intro">Aaron\'s callsign: <b>VK2FACZ</b></p>',
+    ['radio', 'stations', 'alloc', 'bandplan', 'airband', 'repeaters', 'using', 'hf'],
+    { cb: ($p, D) => cb($p, D.radio), st: ($p, D) => stations($p, D.stations), am: ($p, D) => amateur($p, D.radio), bp: ($p, D) => bandplan($p, D.radio, D.bandplan), rp: ($p, D) => repeaters($p, D.repeaters), us: ($p, D) => guide($p, D.using), hf: ($p, D) => guide($p, D.hf), ab: ($p, D) => airband($p, D.airband), al: ($p, D) => alloc($p, D.alloc), faq: ($p, D) => faq($p, D.radio) }));
+  WT.section('morse', { name: 'Morse & Phonetics', desc: 'Morse code sender and chart, phonetic alphabet' }, () => tabbed('Morse & Phonetics',
+    tabs({ mo: 'Morse code', ph: 'Phonetic alphabet' }), 'radio.morsetab', '', ['codes'],
+    { mo: ($p, D) => morse($p, D.codes), ph: ($p, D) => phonetic($p, D.codes) }));
+  WT.section('antennas', { name: 'Antennas', desc: 'Antenna types and length calculator' }, () => tabbed('Antennas',
+    tabs({ an: 'Antennas', ac: 'Antenna calc' }), 'radio.anttab', '', ['antennas'],
+    { an: ($p, D) => antennas($p, D.antennas), ac: ($p) => antcalc($p) }));
+  WT.section('myradios', { name: 'My Radios', desc: 'Guides for ID-5100A, XRS-390C, XRS-660, IC-41PRO' }, myRadios);
 })();
