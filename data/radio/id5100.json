@@ -1,4 +1,6 @@
 {
+ "name": "Icom ID-5100A",
+ "kind": "Dual band 2 m / 70 cm D-STAR mobile (USA version)",
  "intro": "Basics for the Icom ID-5100A (USA version) in Australia, in our own words. The manuals are the reference: this page is the short version and the things that differ here.",
  "checks": [
   "Frequency right, on the MAIN band? You can only transmit on MAIN.",

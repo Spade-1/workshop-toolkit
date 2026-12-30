@@ -9,7 +9,7 @@
     { name: 'Automotive', ids: ['auto', 'autoelec', 'fuel', 'solar', 'tyres'] },
     { name: 'Practical skills', ids: ['knots', 'firstaid'] },
     { name: 'IT', ids: ['network', 'netrun', 'netguide', 'netsetup', 'netcalc', 'netfault', 'netref', 'linux', 'llm'] },
-    { name: 'Radio', ids: ['radio'] },
+    { name: 'Radio', ids: ['radio', 'morse', 'antennas', 'myradios'] },
     { name: 'Residential', ids: ['reselec', 'span'] },
   ];
   // shorter tile text for the compact view (falls back to the full description)
@@ -19,7 +19,7 @@
     trig: 'Triangles, slope, PCD', area: 'Shapes, concrete bags', convert: 'Drill chart, units', markers: 'AprilTag and ArUco sheets',
     auto: 'Torque specs, plugs', autoelec: 'Size, amps, fuses, lugs', fuel: 'Injector and pump size', solar: 'Panel yield and losses', tyres: 'Size, speedo, load',
     knots: 'Everyday, lashing, rescue', network: 'T568A and T568B', netrun: 'Maximum per category', netcalc: 'Subnet, split, PoE',
-    netfault: 'Steps and symptoms', netguide: 'Basics and intermediate', netsetup: 'Home and small office', netref: 'IP, ports, PoE, Wi-Fi', cooking: 'Recipes, converters, pizza dough', radio: 'CB, amateur, airband', firstaid: 'DRAFT: quick cards', llm: 'DRAFT: language models', linux: 'Commands by task', reselec: 'TPS, circuits, conduit', span: 'DRAFT: lintels, beams',
+    netfault: 'Steps and symptoms', netguide: 'Basics and intermediate', netsetup: 'Home and small office', netref: 'IP, ports, PoE, Wi-Fi', cooking: 'Recipes, converters, pizza dough', radio: 'CB, amateur, airband', morse: 'Send, chart, phonetics', antennas: 'Types and lengths', myradios: 'Guides for your radios', firstaid: 'DRAFT: quick cards', llm: 'DRAFT: language models', linux: 'Commands by task', reselec: 'TPS, circuits, conduit', span: 'DRAFT: lintels, beams',
   };
   let openGroup = null; // compact view: the one group that is open (kept so Back returns to it)
   // extra search words per section (tabs and common terms)
@@ -39,7 +39,10 @@
     fuel: 'preset celica mr2 rav4 86 supra wrx evo skyline commodore falcon fuel injector pump size cc min lb hr lph bsfc e85 e98 methanol petrol turbo supercharger duty cycle boost pressure horsepower kw',
     solar: 'solar panel mppt sun hours yield caravan 12v',
     tyres: 'tyre tire size speedo load index speed rating fitment stud pattern pcd centre bore offset',
-    radio: 'radio uhf cb channel 40 18 10 29 emergency 5 35 repeater duplex 27mhz hf fm am station frequency callsign abc triple j amateur ham callsign foundation band 2m 70cm 40m repeater allocation spectrum wifi gps marine airband dab faq band plan calling frequency 146.500 439.000 wicen emergency avoid beacon satellite 123.45 126.7 121.5 sydney tower atis air traffic control licence level grey repeater list vk2 tone offset ctcss dmr hf guide propagation ft8 sota wicen using the bands morse code cw text to morse farnsworth wordsworth wpm wav antenna dipole yagi vertical collinear j-pole discone swr coax icom id-5100a d-star gme xrs-390c xrs-660 ic-41pro icom handheld xrs connect handpiece speaker mic buttons ptt squelch priority selcall',
+    radio: 'radio uhf cb channel 40 18 10 29 emergency 5 35 repeater duplex 27mhz hf fm am station frequency callsign abc triple j amateur ham foundation band 2m 70cm 40m repeater allocation spectrum wifi gps marine airband dab faq band plan calling frequency 146.500 439.000 wicen emergency avoid beacon satellite 123.45 126.7 121.5 sydney tower atis air traffic control licence level grey repeater list vk2 tone offset ctcss dmr hf guide propagation ft8 sota using the bands',
+    morse: 'morse code cw text to morse phonetic alphabet nato alpha bravo farnsworth wordsworth wpm wav chart',
+    antennas: 'antenna antennas dipole yagi vertical collinear j-pole discone swr coax length calculator velocity factor',
+    myradios: 'stuck locked cant transmit no sound silent quiet keylock my radios radio guide manual icom id-5100a d-star gme xrs-390c xrs-660 ic-41pro handheld xrs connect handpiece speaker mic buttons ptt squelch priority selcall scan bluetooth reset',
     linux: 'linux terminal command line bash shell cd ls pwd rm kill vim nano less man ssh ctrl stuck frozen exit quit stop back up folder directory sudo pid',
     llm: 'ai artificial intelligence language model llm chatbot chatgpt claude gemini gpt token tokens context window memory training weights attention temperature prompt lesson learn how it works',
     knots: 'knot knots bowline hitch lashing rope climbing rescue prusik munter figure eight clove sheet bend whipping',

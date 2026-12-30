@@ -68,65 +68,140 @@
  ],
  "tasks": [
   [
-   "Make a call",
+   "Everyday",
    [
-    "Choose a channel with up / down.",
-    "Listen to check it is clear.",
-    "Hold PTT, keep the mic 3–5 cm from your mouth, speak normally, release."
+    [
+     "Set volume and squelch",
+     [
+      "Open the squelch with SQL so you can hear hiss, set volume (01 to 31), then close it.",
+      "To change the squelch point: MENU, Radio Settings, Squelch Level, 1 (most open) to 9.",
+      "If distant stations drop out, lower the number. If it chatters open on noise, raise it."
+     ]
+    ],
+    [
+     "Priority channel",
+     [
+      "Go to the channel and hold PRI until the high beep.",
+      "Press PRI to jump to it. This also cancels a scan."
+     ]
+    ],
+    [
+     "Use a repeater",
+     [
+      "Select channel 1 to 8 (or 41 to 48).",
+      "Press DUP until you hear the high beep. You now transmit 30 channels up.",
+      "Channels 31 to 38 and 71 to 78 are the repeater inputs: don't talk on them near a repeater."
+     ]
+    ],
+    [
+     "Silence a tone-coded channel",
+     [
+      "MENU, Radio Settings, CB Subtone to pick the CTCSS or DCS tone for that channel.",
+      "MENU, Functions, Toggle Silent to turn it on and off (not available on 5 or 35).",
+      "Only the first 38 CTCSS tones match other brands of radio."
+     ]
+    ]
    ]
   ],
   [
-   "Use a repeater",
+   "Scanning",
    [
-    "Select the repeater channel (1–8 or 41–48).",
-    "Press DUP. The duplex icon shows and you transmit 30 channels up.",
-    "Press DUP again to go back to simplex."
+    [
+     "Build the scan list",
+     [
+      "Go to a channel and hold SCAN to add it (high beep).",
+      "Repeat for each channel, then press SCAN to start.",
+      "The radio runs about 50 channels a second."
+     ]
+    ],
+    [
+     "Pick Open, Priority or Net scan",
+     [
+      "MENU, Scan Settings, CB Scan Mem, then A, B or C.",
+      "A is Open, B is Priority (checks the priority channel every few channels), C is Net-Scan.",
+      "For Net-Scan also set Netscan Subt to the group's tone."
+     ]
+    ],
+    [
+     "Dual Watch",
+     [
+      "It has no key of its own. Assign it: MENU, Prog Buttons, pick a button, choose Dual Watch.",
+      "It watches your current channel and the priority channel."
+     ]
+    ],
+    [
+     "CrewTalk for a convoy",
+     [
+      "MENU, XRS Features, CrewTalk, Enable on, then choose a Group Number 1 to 60.",
+      "Everyone uses the same group number and presses SCAN.",
+      "While on, it replaces normal scanning."
+     ]
+    ]
    ]
   ],
   [
-   "Priority channel",
+   "SelCall",
    [
-    "Select the channel and hold PRI to save it.",
-    "Press PRI at any time to jump back to it."
+    [
+     "Call another radio",
+     [
+      "MENU, SelCall, Make SelCall.",
+      "Set each of the 5 digits; MENU moves right, BACK moves left.",
+      "Hold MENU to send. Put A in the last digit to call ten radios whose IDs differ only there (no acknowledge).",
+      "Not available on channels 5 or 35."
+     ]
+    ],
+    [
+     "When someone calls you",
+     [
+      "Top key stops the alarm but leaves the caller on screen.",
+      "PTT cancels it and lets you talk. BACK clears it.",
+      "The alarm slows after 30 seconds."
+     ]
+    ],
+    [
+     "Quiet mode (only hear chosen callers)",
+     [
+      "Store the channel in quiet memory: MENU, Functions, Toggle Q Mem.",
+      "Turn quiet mode on: Functions, Toggle Q Mode, or assign it to a button."
+     ]
+    ]
    ]
   ],
   [
-   "Scan",
+   "XRS, Bluetooth and zones",
    [
-    "Hold SCAN on each channel you want added (high beep) or removed (low beep).",
-    "Press SCAN to start. At least 2 channels are needed.",
-    "While it is stopped on a busy channel, press up or down to skip that channel for 30 seconds.",
-    "Press SCAN to stop."
-   ]
-  ],
-  [
-   "Silent mode (CTCSS / DCS)",
-   [
-    "Set the tone: MENU > RADIO SETTINGS > CB SUBTONE.",
-    "Turn it on for the channel: MENU > FUNCTIONS > TOGGLE SILENT.",
-    "Not available on emergency channels 5 and 35."
-   ]
-  ],
-  [
-   "Send a SelCall",
-   [
-    "MENU > SELCALL > MAKE SELCALL.",
-    "Set each digit with up / down, MENU for the next digit.",
-    "Hold MENU to send."
-   ]
-  ],
-  [
-   "Set the XRS and top keys",
-   [
-    "MENU > PROG BUTTONS.",
-    "Pick the key, then the function."
-   ]
-  ],
-  [
-   "Menu basics",
-   [
-    "MENU opens and selects, up / down scrolls.",
-    "BACK steps back. Hold BACK to leave the menu."
+    [
+     "Connect the phone app",
+     [
+      "Pair from inside the XRS Connect app, not the phone's Bluetooth settings.",
+      "If Secure Pairing is on, choose Pair in the radio's Bluetooth menu first. It waits 90 seconds."
+     ]
+    ],
+    [
+     "Share your location",
+     [
+      "MENU, XRS Features, Location Services, Location TX on.",
+      "Loc Source: GPS uses the mic's receiver; App+ prefers the phone when connected.",
+      "Give the mic a view of the sky; a first fix takes 1 to 5 minutes.",
+      "Location goes out at the end of a normal transmission."
+     ]
+    ],
+    [
+     "Replay what you missed",
+     [
+      "MENU, XRS Features, Voice Playback, Enable.",
+      "Then Playback. It keeps the first 30 seconds of each transmission, 12 minutes in total.",
+      "PRI or PTT drops you straight out."
+     ]
+    ],
+    [
+     "Zones (listen-only channels)",
+     [
+      "Up to 8 zones of 50 receive-only channels, 403 to 520 MHz, set up in the menu or app.",
+      "Choose with MENU, Zones. Zone channels appear above channel 80 and you cannot transmit on them."
+     ]
+    ]
    ]
   ]
  ],
@@ -140,5 +215,277 @@
    "https://www.gme.net.au/au/fixed-mount-radios/xrs-390c/"
   ]
  ],
- "foot": "Short version in our own words, from GME's XRS Connect instruction manual (part 311147). The manual is the reference."
+ "foot": "Short version in our own words, from GME's XRS Connect instruction manual (part 311147). The manual is the reference.",
+ "name": "GME XRS-390C",
+ "kind": "Vehicle UHF CB · all controls on the speaker mic",
+ "quirks": [
+  [
+   "Wired to the battery, it won't switch itself off",
+   "Auto power-down is off from the factory. Turn it on and it shuts down at the set time even mid-conversation, unless you also turn on Recv Resets. It won't shut down while Bluetooth is connected unless you turn off B'tooth Halts."
+  ],
+  [
+   "Power key is also the monitor key",
+   "A brief press on a CTCSS or DCS channel opens monitor. Hold it and the radio turns off."
+  ],
+  [
+   "Every control is on the mic",
+   "Unplug the mic and there is no screen, keys or volume. The box itself has none."
+  ],
+  [
+   "PTT during a scan depends on the scan type",
+   "Open scan: talks on a busy channel it has stopped on, otherwise on your starting channel. Priority scan: always on the priority channel."
+  ],
+  [
+   "Two ways to silence a noisy channel in a scan",
+   "While it is stopped there, up or down skips it for 30 seconds. Hold SCAN to drop it until you next start scanning."
+  ],
+  [
+   "Net-Scan needs two things first",
+   "A CTCSS or DCS tone and channels in the Net-Scan memory. Without the tone, SCAN just gives a low error beep."
+  ],
+  [
+   "High DC warning sticks",
+   "Over 18 V the screen flashes High DC and transmit power drops to 1 W. The warning stays until you switch off and on again. Never exceed 30 V."
+  ],
+  [
+   "Squelch default is stated two ways",
+   "One page of the manual says 3, the settings table says 2. If it has been reset, check the number rather than assuming."
+  ]
+ ],
+ "screen": [
+  [
+   "DW",
+   "Dual watch running."
+  ],
+  [
+   "Q",
+   "Channel is in the quiet memory."
+  ],
+  [
+   "PRI",
+   "You are on the priority channel. The number flashes while it is being saved."
+  ],
+  [
+   "Duplex beeps",
+   "High beep: duplex on. Low beep: duplex off."
+  ],
+  [
+   "Scan memory beeps",
+   "High beep: channel added. Low beep: removed."
+  ],
+  [
+   "Low beep on SCAN",
+   "Net-Scan has no tone selected."
+  ],
+  [
+   "High DC",
+   "Supply over 18 V. Disconnect and find the cause."
+  ],
+  [
+   "GPS number 0 to 9",
+   "Satellites held. 3 are needed to send location."
+  ],
+  [
+   "Location TX Limit",
+   "You have hit the legal data limit for location bursts."
+  ],
+  [
+   "ROG",
+   "Roger beep on."
+  ]
+ ],
+ "settings": [
+  [
+   "Squelch level",
+   "2 or 3 (manual gives both)",
+   "1 to 9"
+  ],
+  [
+   "Beep volume",
+   "4",
+   "0 to 10"
+  ],
+  [
+   "Brightness",
+   "5",
+   "0 to 10"
+  ],
+  [
+   "Mic gain",
+   "+0 dB",
+   "to +9 dB"
+  ],
+  [
+   "Speaker",
+   "Both",
+   "Radio, Mic, Both"
+  ],
+  [
+   "Busy lockout",
+   "Off",
+   "stops you keying over others"
+  ],
+  [
+   "Squelch tail",
+   "On",
+   "off silences the tail"
+  ],
+  [
+   "Dynamic volume",
+   "On",
+   "evens out loud and quiet callers"
+  ],
+  [
+   "Priority channel",
+   "CB01",
+   "any"
+  ],
+  [
+   "Auto power-down",
+   "Off",
+   "30 to 180 min; shuts off mid-call unless Recv Resets is on"
+  ],
+  [
+   "Location timeout",
+   "30 min",
+   "none to 180 min"
+  ]
+ ],
+ "specs": [
+  [
+   "Power",
+   "5 W"
+  ],
+  [
+   "Supply",
+   "12 V nominal (10 to 14 V), 2 A fuse, about 1.7 A on transmit"
+  ],
+  [
+   "Antenna",
+   "FME socket, 50 ohm"
+  ],
+  [
+   "Ext. speaker",
+   "3.5 mm mono"
+  ],
+  [
+   "Size and weight",
+   "29 x 128 x 92 mm, 310 g"
+  ],
+  [
+   "Temperature",
+   "-10 to +60 °C"
+  ]
+ ],
+ "drill": [
+  [
+   "In a menu",
+   "Hold BACK until the main screen returns."
+  ],
+  [
+   "SCANNING or DW showing, or channel keeps moving",
+   "Press SCAN."
+  ],
+  [
+   "Alarm beeping with a number on screen",
+   "Someone SelCalled you. Press PTT to answer, or BACK to clear."
+  ],
+  [
+   "On channel 22, 23, 61, 62 or 63, or a zone channel above 80",
+   "The radio won't transmit there. Change channel."
+  ],
+  [
+   "Duplex icon showing and no repeater near",
+   "You transmit 30 channels up, so your mate won't hear you. Press DUP for the low beep, or move to 9 to 30."
+  ],
+  [
+   "Busy icon but no sound",
+   "Silent mode or Quiet mode. MENU, Functions: turn Toggle Silent off, then Toggle Q Mode off. Silent is set per channel, so another channel may just work."
+  ],
+  [
+   "PTT gives a beep and won't transmit",
+   "Busy Lockout: someone is on the channel. Wait, change channel, or MENU, Radio Settings, Busy Lock, off."
+  ],
+  [
+   "Still stuck",
+   "MENU, Radio Settings, Reset Settings, Reset Radio. It restores the defaults but keeps your SelCall contacts and zones. Don't pick Factory Reset: that wipes them."
+  ]
+ ],
+ "stuck": [
+  [
+   "PTT won't transmit",
+   [
+    "Warning beep and a busy icon: Busy Lockout. Turn it off under MENU, Radio Settings, Busy Lock.",
+    "Channels 22, 23, 61, 62 and 63 are blocked by law, and zone channels are listen only.",
+    "Low tone after a long talk: you hit the 3 minute limit. Let go of PTT and press again.",
+    "A jammed PTT does the same. Check nothing is pressing on it."
+   ]
+  ],
+  [
+   "It transmits on the wrong channel",
+   [
+    "Open scan: PTT talks on a channel it has stopped on, but if nothing is being received it goes to the channel you started from.",
+    "Priority scan: PTT always goes to the priority channel, whatever you were hearing.",
+    "To hold a busy channel, press SCAN first, then talk."
+   ]
+  ],
+  [
+   "I can hear them but they can't hear me",
+   [
+    "Duplex on with no repeater: turn it off.",
+    "They may be on a tone (Silent mode) you aren't sending. Match it under MENU, Radio Settings, CB Subtone, or have them turn theirs off.",
+    "You sound garbled to them: the scrambler is on. MENU, Radio Settings, Scrambler, off."
+   ]
+  ],
+  [
+   "They can hear me but I hear nothing",
+   [
+    "Busy icon with no sound: Silent mode or Quiet mode, see above.",
+    "Press SQL. Hiss means the speaker is fine. No hiss: check volume, then MENU, Radio Settings, Speaker, Both.",
+    "After a phone call: Active Mute may still be holding the volume down. Change the volume to cancel it. It ends by itself after 30 minutes."
+   ]
+  ],
+  [
+   "Everyone sounds like Donald Duck",
+   [
+    "Scrambled speech. Either yours is on or theirs is. MENU, Radio Settings, Scrambler."
+   ]
+  ],
+  [
+   "Constant hiss",
+   [
+    "Squelch is open: press SQL to close it.",
+    "If it opens by itself, raise MENU, Radio Settings, Squelch Level."
+   ]
+  ],
+  [
+   "SCAN gives a low beep and won't start",
+   [
+    "Fewer than two channels in that scan memory: hold SCAN on each channel you want.",
+    "Net-Scan chosen with no tone set: MENU, Scan Settings, CB Scan Mem, A (Open).",
+    "SCAN acts strangely: CrewTalk takes over the key. Turn it off under MENU, XRS Features, CrewTalk."
+   ]
+  ],
+  [
+   "Screen flashes High DC",
+   [
+    "Supply went over 18 V. Transmit drops to 1 W and the warning stays on.",
+    "Switch the radio off and disconnect it from power, then find the cause. The warning clears when it is switched off and on again."
+   ]
+  ],
+  [
+   "It turns off when I try to listen in",
+   [
+    "The power key is also monitor. A brief press opens a silent channel; hold it more than a few seconds and the radio shuts down.",
+    "Turn Silent mode off instead: MENU, Functions, Toggle Silent."
+   ]
+  ],
+  [
+   "It switches itself off",
+   [
+    "Auto power-down is on. MENU, Radio Settings, Auto Power, Timeout, None."
+   ]
+  ]
+ ],
+ "drill_note": "Work down the list and stop when it is fixed. The names match what the radio shows in its menu."
 }
