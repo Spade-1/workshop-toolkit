@@ -278,13 +278,14 @@
     calc();
   }
 
-  // ---- CHIRP CSV export (generic CHIRP format; the ID-5100A imports it through CHIRP)
+  // ---- CHIRP CSV export (generic CHIRP format; imported into a download from the ID-5100A).
+  // Power must not be blank: CHIRP 20240224 rejects every row if it is. The radio's memories do not store it.
   function chirpCsv(list) {
     const q = (x) => { const t = String(x == null ? '' : x); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
     const head = 'Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE';
     const lines = list.map((r, i) => {
       const note = [r[4] ? '' : 'TONE NOT LISTED - check before use', r[9] === 'low' ? 'to check' : '', r[6]].filter(Boolean).join('; ');
-      return [i, r[0], r[2].toFixed(6), r[3] < 0 ? '-' : '+', Math.abs(r[3]).toFixed(6), r[4] ? 'Tone' : '', r[4] || '88.5', '88.5', '023', 'NN', '023', 'Tone->Tone', 'FM', '5.00', '', '', note, '', '', '', ''].map(q).join(',');
+      return [i, r[0], r[2].toFixed(6), r[3] < 0 ? '-' : '+', Math.abs(r[3]).toFixed(6), r[4] ? 'Tone' : '', r[4] || '88.5', '88.5', '023', 'NN', '023', 'Tone->Tone', 'FM', '5.00', '', '5.0W', note, '', '', '', ''].map(q).join(',');
     });
     return [head, ...lines].join('\r\n') + '\r\n';
   }
@@ -293,9 +294,10 @@
     const usable = rows.filter((r) => r[3] !== null && !dig(r));
     const skipped = rows.length - usable.length;
     const noTone = usable.filter((r) => !r[4]).length;
-    const over = [2, 70].filter((b) => usable.filter((r) => r[1] === b).length > 100);
-    return { usable, html: `<h2 class="group">Export to your radio</h2><div class="card"><p class="intro">Download these ${usable.length} analogue repeaters as a CHIRP CSV, then open it in CHIRP and upload to the ID-4100A. It follows the filters above, so pick an area and band first.</p>
-      ${row('To export', String(usable.length))}${skipped ? row('Left out', `${skipped} (D-STAR/DMR, or offset not listed)`) : ''}${noTone ? row('No tone listed', `${noTone} – marked in the comment column; check before use`) : ''}${over.length ? row('Over the limit', 'the radio holds 100 per band – trim the list') : ''}
+    return { usable, html: `<h2 class="group">Export to your radio</h2><div class="card"><p class="intro">Download these ${usable.length} analogue repeaters as a CHIRP CSV. It follows the filters above, so pick an area and band first. To load them into the ID-5100A you need a computer with CHIRP and a programming cable:</p>
+      <ol class="fixes"><li>In CHIRP: Radio > Download from radio (Icom, ID-5100). Save that file as a backup.</li><li>With it still open: File > Import from file, and pick the CSV.</li><li>Radio > Upload to radio.</li></ol>
+      <p class="intro">They go into memory channels from 0 up and replace what is there. CHIRP's ID-5100 support was tested on the radio's version 3 firmware and is marked experimental, so keep the backup. Not yet tried on this radio.</p>
+      ${row('To export', String(usable.length))}${skipped ? row('Left out', `${skipped} (D-STAR/DMR, or offset not listed)`) : ''}${noTone ? row('No tone listed', `${noTone} – noted in the CSV only; check before use`) : ''}
       <button class="btn" id="chirp"${usable.length ? '' : ' disabled'}>Download CHIRP CSV</button></div>` };
   }
 
