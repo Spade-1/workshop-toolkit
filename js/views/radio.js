@@ -398,6 +398,21 @@
   // The maker's manual is copyright, so it is never part of the app. The owner can add their own PDF; it stays on this device.
   const filesDb = () => new Promise((ok, no) => { const q = indexedDB.open('wt-files', 1); q.onupgradeneeded = () => q.result.createObjectStore('f'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
   const filesDo = async (mode, fn) => { const db = await filesDb(); return new Promise((ok, no) => { const tx = db.transaction('f', mode); const q = fn(tx.objectStore('f')); tx.oncomplete = () => { db.close(); ok(q.result); }; tx.onerror = tx.onabort = () => { db.close(); no(tx.error); }; }); };
+  // A copy on the owner's own server can be linked too. The address is typed in the app and kept on this device, never in the code.
+  function serverManual($el, key) {
+    const show = (note) => {
+      const u = WT.store.get(key, '');
+      $el.innerHTML = (u ? `<p><a class="chip" href="${esc(u)}" target="_blank" rel="noopener">Open from my server</a></p><p class="intro">Works when this device can reach the server, for example with Tailscale on.</p>` : '<p class="intro">Or link a copy on your own server. The address stays on this device.</p>')
+        + `<form class="srv"><input type="url" inputmode="url" aria-label="Address of the manual on my server" placeholder="https://…/manual.pdf" value="${esc(u)}"><button class="chip">Save address</button></form>${note ? `<p class="intro">${esc(note)}</p>` : ''}`;
+    };
+    $el.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = $el.querySelector('input').value.trim();
+      if (v && !/^https?:\/\/[^\s]+$/i.test(v)) return show('The address needs to start with http:// or https://');
+      WT.store.set(key, v); show();
+    });
+    show();
+  }
   async function ownManual($el, key) {
     let url = null;
     const show = async (note) => {
@@ -438,7 +453,7 @@
     if (X.trouble) add('fix', 'Fixes', 'If it misbehaves', table(['Problem', 'Check'], rows(X.trouble)));
     add('specs', 'Specs', 'Specs', kv(X.specs));
     if (X.dstar_note && !X.dstar) add('dsreg', 'D-STAR', 'D-STAR registration', `<p class="intro">${esc(X.dstar_note)}</p>`);
-    if (X.manual) add('manual', 'Manual', 'Original manual', '<div id="own"></div>');
+    if (X.manual) add('manual', 'Manual', 'Original manual', '<div id="srv"></div><div id="own"></div>');
     $el.innerHTML = `<p class="intro">${esc(X.intro)}</p>
       <div class="chips small" id="jump">${parts.map((p) => `<button class="chip" data-k="${p.key}">${p.label}</button>`).join('')}</div>
       ${X.image ? `<a href="${esc(X.image)}" target="_blank" rel="noopener"><img class="radio-photo" src="${esc(X.image)}" alt="${esc(X.alt)}"></a><p class="intro">${esc(X.photo_note)}</p>` : ''}
@@ -447,7 +462,7 @@
       <p class="foot">${esc(X.foot)}</p>`;
     $el.querySelector('#jump').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) $el.querySelector(`#g-${b.dataset.k}`).scrollIntoView(); });
     $el.querySelectorAll('ul.list').forEach(expandable);
-    if (X.manual) ownManual($el.querySelector('#own'), 'manual-id5100');
+    if (X.manual) { serverManual($el.querySelector('#srv'), 'manual-url-id5100'); ownManual($el.querySelector('#own'), 'manual-id5100'); }
   }
   async function myRadios() {
     const key = location.hash.split('/')[1];

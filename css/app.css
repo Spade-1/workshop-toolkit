@@ -435,3 +435,5 @@ h2.group[id^="g-"] { scroll-margin-top: 64px; }
 label.chip { display: inline-flex; align-items: center; cursor: pointer; }
 a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 .fixes .fig { margin-top: 8px; }
+.srv { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+.srv input { flex: 1 1 200px; min-width: 0; min-height: 40px; padding: 0 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: inherit; font: inherit; }

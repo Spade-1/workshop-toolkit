@@ -12,48 +12,63 @@
   const svg = (h, label, body) => `<svg viewBox="0 0 360 ${h}" role="img" aria-label="${label}">${body}</svg>`;
 
   // ---- hardware
-  const knob = (x, y) => c(x, y, 19, KEY, INK) + c(x, y, 10, BODY, INK) + line(x, y - 10, x, y - 4, INK);
-  const dial = (x, y) => c(x, y, 19, KEY, INK) + c(x, y, 13, KEY, MUTE);
+  const path = (d, fill, stroke, w) => `<path d="${d}" fill="${fill || 'none'}" stroke="${stroke || INK}" stroke-width="${w || 1.5}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const ticks = (x, y, rad) => `<circle cx="${x}" cy="${y}" r="${rad}" fill="none" stroke="${MUTE}" stroke-width="3" stroke-dasharray="1 2"/>`;
+  const FACE = '#15171b', SHELL = '#3a404a';
+  // concentric knob: squelch ring outside, volume in the middle
+  const knob = (x, y) => c(x, y, 23, KEY, INK) + ticks(x, y, 20.5) + c(x, y, 14, BODY, INK) + c(x, y, 8, KEY, INK) + path(`M${x - 6} ${y + 10}L${x - 11} ${y + 19}`, null, INK, 3);
+  const dial = (x, y) => c(x, y, 22, KEY, INK) + ticks(x, y, 19.5) + c(x, y, 15, BODY, INK);
+  const power = (x, y) => c(x, y, 14, KEY, INK) + c(x, y, 10, BODY, MUTE) + path(`M${x - 3.5} ${y - 3.5}a5 5 0 1 0 7 0M${x} ${y - 6}v6`, null, INK, 1.6);
 
-  const front = () => svg(232, 'Controller front panel',
-    r(18, 40, 324, 152, BODY, INK, 18) + r(86, 66, 188, 86, LCD, MUTE, 3) +
-    t(180, 104, 'TOUCH SCREEN', 12, NAVY, 'middle', true) + t(180, 120, '(see Main screen below)', 9.5, NAVY) +
-    t(100, 57, 'ICOM', 10, INK, 'start', true) + t(262, 57, 'ID-5100', 10, INK, 'end', true) +
-    knob(52, 74) + knob(308, 74) + t(52, 103, 'VOL/SQL', 8, MUTE) + t(308, 103, 'VOL/SQL', 8, MUTE) +
-    dial(52, 158) + dial(308, 158) + t(52, 134, 'DIAL', 8, MUTE) + t(308, 134, 'DIAL', 8, MUTE) +
-    c(308, 118, 8, KEY, INK) + line(308, 113, 308, 118, INK) +
-    [['MENU', 110], ['HOME', 157], ['DR', 204], ['QUICK', 250]].map(([s, x]) => t(x, 172, s, 10, INK, 'middle', true)).join('') +
-    n(1, 24, 26, 46, 62) + n(1, 336, 26, 314, 62) + n(2, 180, 22, 180, 68) +
-    n(3, 24, 214, 46, 170) + n(3, 336, 214, 314, 170) + n(4, 348, 118, 317, 118) +
-    n(5, 110, 214, 110, 176) + n(6, 157, 214, 157, 176) + n(7, 204, 214, 204, 176) + n(8, 250, 214, 250, 176));
+  const front = () => svg(236, 'Controller front panel',
+    path('M42 40H318Q340 40 344 62L348 168Q348 190 326 192H34Q12 190 12 168L16 62Q20 40 42 40Z', SHELL) +
+    r(79, 46, 202, 140, FACE, MUTE, 4) + r(89, 64, 182, 94, LCD, MUTE, 2) +
+    t(180, 108, 'TOUCH SCREEN', 12, NAVY, 'middle', true) + t(180, 124, '(see Main screen below)', 9.5, NAVY) +
+    t(94, 58, 'ICOM', 10, INK, 'start', true) + t(180, 58, 'GPS', 9, INK, 'middle', true) + t(266, 58, 'ID-5100', 10, INK, 'end', true) +
+    [['MENU', 108], ['HOME', 156], ['DR', 204], ['QUICK', 252]].map(([k, x]) => t(x, 172, k, 9.5, INK, 'middle', true) + r(x - 11, 187, 22, 4, KEY, MUTE, 1)).join('') +
+    knob(48, 75) + knob(312, 75) + t(48, 109, 'VOL ◉ SQL', 7.5, INK) + t(312, 109, 'VOL ◉ SQL', 7.5, INK) +
+    t(312, 119, 'SPEECH', 7, INK) + power(312, 134) +
+    t(48, 140, 'DIAL', 7.5, INK) + dial(48, 167) + t(312, 158, 'DIAL', 7.5, INK) + dial(312, 175) +
+    n(1, 14, 22, 36, 57) + n(1, 346, 22, 324, 57) + n(2, 74, 22, 48, 75) + n(2, 286, 22, 312, 75) +
+    n(3, 22, 224, 40, 180) + n(3, 346, 224, 320, 188) + n(4, 348, 134, 326, 134) +
+    n(5, 108, 222, 108, 176) + n(6, 156, 222, 156, 176) + n(7, 204, 222, 204, 176) + n(8, 252, 222, 252, 176));
 
-  const rear = () => svg(268, 'Main unit front and rear sockets',
-    t(10, 14, 'Main unit, front', 11, MUTE, 'start') + r(20, 44, 320, 62, BODY, INK, 8) +
-    r(48, 76, 52, 7, '#111', MUTE, 2) + t(74, 68, 'SD CARD', 9) +
-    r(138, 62, 30, 26, '#111', MUTE, 2) + t(153, 99, 'CONTROLLER', 8) + r(196, 62, 30, 26, '#111', MUTE, 2) + t(211, 99, 'MIC', 8) +
-    t(300, 80, 'ICOM', 13, INK, 'middle', true) +
-    n(1, 74, 30, 74, 56) + n(2, 153, 30, 153, 62) + n(3, 211, 30, 211, 62) +
-    t(10, 138, 'Main unit, rear', 11, MUTE, 'start') + r(20, 168, 320, 68, BODY, INK, 8) +
-    c(62, 202, 17, '#111', INK) + c(62, 202, 4, ACC) + t(62, 231, 'ANT', 9) +
-    c(150, 202, 27, '#111', MUTE) + c(150, 202, 9, KEY, MUTE) + [0, 60, 120].map((a) => `<path d="M126 202H174" transform="rotate(${a} 150 202)" stroke="${MUTE}" fill="none"/>`).join('') +
-    c(222, 208, 8, '#111', INK) + t(222, 231, 'DATA', 9) + c(254, 208, 8, '#111', INK) + t(254, 231, 'SP1', 9) + c(286, 208, 8, '#111', INK) + t(286, 231, 'SP2', 9) +
-    `<path d="M322 180q28 -8 30 -34" stroke="${INK}" stroke-width="4" fill="none"/>` + t(312, 184, '13.8V', 9) +
-    n(4, 62, 154, 62, 185) + n(5, 150, 154, 150, 175) + n(6, 222, 154, 222, 200) + n(7, 254, 154, 254, 200) + n(8, 286, 154, 286, 200) + n(9, 346, 132));
+  const rear = () => {
+    const screw = (x, y) => c(x, y, 3.5, '#111', MUTE);
+    const jack = (x, label) => c(x, 208, 10, KEY, INK) + c(x, 208, 5, '#111', MUTE) + t(x, 231, label, 8.5);
+    const slot = (x) => r(x, 173, 7, 14, '#111', MUTE, 2);
+    return svg(268, 'Main unit front and rear sockets',
+      t(10, 14, 'Main unit, front', 11, MUTE, 'start') + r(20, 44, 320, 66, SHELL, INK, 10) + r(28, 51, 200, 52, BODY, MUTE, 6) +
+      r(40, 76, 60, 11, '#111', INK, 3) + r(46, 80, 48, 3, MUTE, null, 1) + t(70, 100, 'SD CARD', 8) +
+      path('M141 64h24v22h-6v5h-12v-5h-6Z', '#111', INK) + t(153, 100, 'CONTROLLER', 8) + path('M196 64h30v22h-7v5h-16v-5h-7Z', '#111', INK) + t(211, 100, 'MIC', 8) +
+      t(290, 82, 'ICOM', 15, INK, 'middle', true) + n(1, 70, 30, 70, 76) + n(2, 153, 30, 153, 64) + n(3, 211, 30, 211, 64) +
+      t(10, 138, 'Main unit, rear', 11, MUTE, 'start') + r(20, 168, 320, 70, SHELL, INK, 6) +
+      [32, 45, 58, 71].map(slot).join('') + [204, 217, 230, 243, 256, 269, 282].map(slot).join('') +
+      t(24, 200, 'ANT', 8.5, INK, 'start') + path('M36 217L50 202H76L90 217L76 232H50Z', BODY) + screw(43, 217) + screw(83, 217) + c(63, 217, 14, '#111', INK) + ticks(63, 217, 11) + c(63, 217, 3, ACC) +
+      r(112, 168, 76, 68, BODY, INK, 5) + screw(120, 176) + screw(180, 176) + screw(120, 228) + screw(180, 228) + c(150, 202, 29, '#111', INK) +
+      [0, 45, 90, 135].map((a) => `<path d="M121 202H179" transform="rotate(${a} 150 202)" stroke="${MUTE}" stroke-width="3" fill="none"/>`).join('') + c(150, 202, 9, KEY, INK) +
+      r(196, 196, 110, 39, 'none', MUTE, 3) + jack(215, 'DATA') + jack(252, 'SP1') + jack(286, 'SP2') +
+      r(308, 172, 24, 24, '#111', INK, 3) + path('M320 184q34 0 30 -44', null, '#e0524d', 3) + path('M320 190q40 2 35 -52', null, MUTE, 3) + t(321, 208, '13.8V', 8.5) +
+      n(4, 63, 154, 63, 204) + n(5, 150, 154, 150, 175) + n(6, 215, 154, 215, 198) + n(7, 252, 154, 252, 198) + n(8, 286, 154, 286, 198) + n(9, 324, 130, 346, 152));
+  };
 
   const mic = () => {
-    const k = (x, y, w, label, size) => r(x, y, w, 24, KEY, MUTE, 4) + t(x + w / 2, y + 16, label, size || 9, INK, 'middle', true);
+    const k = (x, y, w, label, sub) => r(x, y, w, 24, FACE, INK, 6) + t(x + w / 2, y + (sub ? 11 : 16), label, sub ? 8.5 : 10, INK, 'middle', true) + (sub ? t(x + w / 2, y + 20.5, sub, 8, INK, 'middle', true) : '');
     let pad = '';
-    [['1', '2', '3', 'A▲'], ['4', '5', '6', 'B▼'], ['7', '8', '9', 'C▲'], ['M .', '0', '# CE', 'D▼']].forEach((row, j) => row.forEach((s, i) => { pad += k(116 + i * 33, 178 + j * 30, 29, s, 10); }));
-    return svg(350, 'HM-207 hand microphone',
-      r(100, 26, 162, 300, BODY, INK, 30) + r(88, 58, 12, 74, KEY, INK, 3) +
-      k(114, 46, 42, 'VFO/MR', 8) + k(160, 46, 42, 'HOME', 8) + k(206, 46, 42, 'MAIN', 8) +
-      k(114, 76, 42, '▲') + k(160, 76, 42, 'F-1') + k(206, 76, 42, 'CLR') +
-      k(114, 106, 42, '▼') + k(160, 106, 42, 'F-2') + k(206, 106, 42, 'ENT') +
-      c(130, 152, 5, '#e0524d') + c(232, 152, 5, '#4cb96a') + c(181, 152, 11, '#111', MUTE) + pad +
-      t(181, 312, 'HM-207', 10, MUTE) +
-      n(1, 40, 94, 88, 94) + n(2, 40, 58, 116, 56) + n(3, 181, 12, 181, 46) + n(4, 320, 58, 248, 56) +
-      n(5, 320, 118, 248, 118) + n(6, 40, 126, 114, 118) + n(7, 320, 88, 248, 88) + n(8, 40, 224, 116, 224) +
-      n(9, 320, 224, 248, 224));
+    [['1', '2', '3', ['VOL▲', 'A']], ['4', '5', '6', ['VOL▼', 'B']], ['7', '8', '9', ['SQL▲', 'C']], ['✱ .', '0', '#CE', ['SQL▼', 'D']]].forEach((row, j) => row.forEach((v, i) => {
+      pad += Array.isArray(v) ? k(115 + i * 34, 184 + j * 30, 30, v[0], v[1]) : k(115 + i * 34, 184 + j * 30, 30, v);
+    }));
+    return svg(372, 'HM-207 hand microphone',
+      path('M100 60Q104 30 140 26H222Q258 30 262 60Q272 200 252 290Q244 320 214 326H148Q118 320 110 290Q90 200 100 60Z', SHELL) +
+      path('M100 62q-14 2 -13 24l3 58q1 10 10 8', KEY) + path('M148 326l8 26h50l8 -26M164 352v14h34v-14', KEY) +
+      k(114, 46, 42, 'VFO/MR', 'LOCK') + k(160, 46, 42, 'HOME', 'CALL') + k(206, 46, 42, 'MAIN', 'DUAL') +
+      r(112, 76, 50, 62, BODY, MUTE, 12) + k(116, 80, 42, '▲') + k(116, 110, 42, '▼') +
+      k(170, 84, 36, 'F-1') + k(212, 79, 36, 'F-2') + k(170, 118, 36, 'CLR') + k(212, 113, 36, 'ENT') +
+      r(114, 156, 26, 9, '#e0524d', INK, 4) + r(224, 156, 26, 9, '#4cb96a', INK, 4) + path('M142 160H197', null, MUTE) + c(208, 160, 9, '#111', INK) + pad +
+      t(181, 318, 'ICOM  HM-207', 10, INK, 'middle', true) +
+      n(1, 40, 92, 90, 96) + n(2, 40, 58, 116, 55) + n(3, 181, 12, 181, 46) + n(4, 322, 55, 246, 55) +
+      n(5, 322, 125, 246, 125) + n(6, 40, 124, 118, 108) + n(7, 322, 90, 246, 90) + n(8, 40, 230, 116, 230) +
+      n(9, 322, 230, 248, 230));
   };
 
   // ---- screens. A screen is 320 x 150 drawn at (20, top)
