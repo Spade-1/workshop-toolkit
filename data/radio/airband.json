@@ -1,33 +1,928 @@
 {
   "intro": "Civil aircraft talk on AM in the VHF airband, 118–137 MHz. Listening is simple; the frequencies change, so check the current ERSA before relying on one.",
+  "draft": "DRAFT. Sydney, NSW and ACT: towered aerodromes and gliding fields. From ERSA 26 NOV 2026. Times are local and NOTAMs can change them. Not for flight use.",
   "universal": [
-    ["121.500", "International emergency (guard) frequency. Australia does not guard it continuously by law, but does in practice.", "high"],
-    ["126.700", "Default CTAF at non-controlled aerodromes that have no discrete frequency.", "high"],
-    ["123.450", "Air-to-air between pilots (designated in the AIP and ERSA).", "high"],
-    ["243.000", "Military UHF emergency. Outside the civil airband, but inside the ID-4100A's 230–550 MHz receive range.", "medium"]
+    [
+      "121.500",
+      "International emergency (guard) frequency. Australia does not guard it continuously by law, but does in practice.",
+      "high"
+    ],
+    [
+      "126.700",
+      "Default CTAF at non-controlled aerodromes that have no discrete frequency.",
+      "high"
+    ],
+    [
+      "123.450",
+      "Air-to-air between pilots (designated in the AIP and ERSA).",
+      "high"
+    ],
+    [
+      "243.000",
+      "Military UHF emergency. Outside the civil airband, but inside the ID-4100A's 230–550 MHz receive range.",
+      "medium"
+    ],
+    [
+      "122.5 / 122.7 / 122.9",
+      "Designated glider frequencies.",
+      "high"
+    ]
   ],
-  "sydney_asof": "ERSA Sydney (YSSY) facilities, footed 09 JUL 2026",
-  "sydney_src": "https://www.airservicesaustralia.com/aip/pending/ersa/FAC_YSSY_09JUL2026.pdf",
-  "sydney": [
-    ["ATIS", "118.55", "Also by phone: 02 9556 6566 or 02 9556 6567"],
-    ["Clearance Delivery", "133.8", ""],
-    ["Tower", "120.5", "Runways 16R/34L and 07/25"],
-    ["Tower", "124.7", "Runways 16L/34R"],
-    ["Ground", "121.7", "East of 16R/34L"],
-    ["Ground", "126.5", "West of 16R/34L"],
-    ["Coordinator", "127.6", ""],
-    ["Departures North", "123.0", ""],
-    ["Departures South", "129.7", ""],
-    ["Departures Walton", "118.4", ""],
-    ["Approach North", "124.4", ""],
-    ["Approach South", "128.3", ""],
-    ["Director East", "125.3", ""],
-    ["Director West", "126.1", ""],
-    ["Approach Bankstown", "125.8", ""],
-    ["Approach Richmond", "135.9", ""],
-    ["Approach Walton", "119.35", ""],
-    ["Sydney Terminal (TMA)", "135.1", "Alternate as advised by ATC"],
-    ["Flight information, Sydney basin", "124.55", "Class G airspace"]
+  "regions": [
+    {
+      "n": "Sydney Basin",
+      "cards": [
+        {
+          "n": "Sydney Kingsford Smith",
+          "sub": "YSSY",
+          "rows": [
+            [
+              "ATIS",
+              "118.55",
+              "Phone 02 9556 6566 or 6567"
+            ],
+            [
+              "Delivery",
+              "133.8",
+              ""
+            ],
+            [
+              "Coordinator",
+              "127.6",
+              ""
+            ],
+            [
+              "Ground",
+              "121.7",
+              "East of 16R/34L"
+            ],
+            [
+              "Ground",
+              "126.5",
+              "West of 16R/34L"
+            ],
+            [
+              "Tower",
+              "120.5",
+              "16R/34L and 07/25"
+            ],
+            [
+              "Tower",
+              "124.7",
+              "16L/34R"
+            ],
+            [
+              "Departures North",
+              "123.0",
+              ""
+            ],
+            [
+              "Departures South",
+              "129.7",
+              ""
+            ],
+            [
+              "Approach North",
+              "124.4",
+              ""
+            ],
+            [
+              "Approach South",
+              "128.3",
+              ""
+            ],
+            [
+              "Director East",
+              "125.3",
+              ""
+            ],
+            [
+              "Director West",
+              "126.1",
+              ""
+            ],
+            [
+              "Terminal",
+              "135.1",
+              "Alternate as advised"
+            ],
+            [
+              "PRM East",
+              "133.95",
+              "16L/34R, PRM operations only"
+            ],
+            [
+              "PRM West",
+              "119.45",
+              "16R/34L, PRM operations only"
+            ],
+            [
+              "Helicopter / coastal",
+              "120.8",
+              "",
+              "low"
+            ],
+            [
+              "Fire",
+              "131.0",
+              ""
+            ],
+            [
+              "Area",
+              "124.55",
+              "Sydney Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YSSY_26NOV2026.pdf"
+        },
+        {
+          "n": "Western Sydney (Nancy-Bird Walton)",
+          "sub": "YSWS",
+          "rows": [
+            [
+              "ATIS",
+              "127.0",
+              ""
+            ],
+            [
+              "Delivery",
+              "118.65",
+              ""
+            ],
+            [
+              "Ground",
+              "124.05",
+              ""
+            ],
+            [
+              "Tower",
+              "128.1",
+              ""
+            ],
+            [
+              "Approach",
+              "119.35",
+              ""
+            ],
+            [
+              "Departures",
+              "118.4",
+              ""
+            ],
+            [
+              "Apron",
+              "126.575",
+              "Cargo only"
+            ],
+            [
+              "Emergency",
+              "131.0",
+              "24 hours"
+            ],
+            [
+              "Area",
+              "124.55",
+              "Sydney Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YSWS_26NOV2026.pdf"
+        },
+        {
+          "n": "Bankstown",
+          "sub": "YSBK · tower Mon–Fri 0600–2130, weekends 0700–1900",
+          "rows": [
+            [
+              "ATIS",
+              "120.9",
+              "Phone 02 9738 3190"
+            ],
+            [
+              "Ground",
+              "119.9",
+              ""
+            ],
+            [
+              "Tower",
+              "123.6",
+              ""
+            ],
+            [
+              "Tower",
+              "132.8",
+              "CTAF after hours"
+            ],
+            [
+              "Approach",
+              "125.8",
+              ""
+            ],
+            [
+              "AWIS",
+              "122.925",
+              ""
+            ],
+            [
+              "Area",
+              "124.55",
+              "Sydney Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YSBK_26NOV2026.pdf"
+        },
+        {
+          "n": "Camden",
+          "sub": "YSCN · tower 0800–1800 daily · gliding",
+          "rows": [
+            [
+              "ATIS / AWIS",
+              "125.1",
+              ""
+            ],
+            [
+              "Ground",
+              "121.9",
+              ""
+            ],
+            [
+              "Tower",
+              "120.1",
+              "CTAF after hours"
+            ],
+            [
+              "Gliders",
+              "120.1",
+              "In the control zone during tower hours; otherwise 120.1, area or 122.7"
+            ],
+            [
+              "Area",
+              "124.55",
+              "Sydney Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YSCN_26NOV2026.pdf"
+        },
+        {
+          "n": "Richmond RAAF",
+          "sub": "YSRI · tower Mon–Thu 0800–2300, Fri–Sun and public holidays 0800–1830",
+          "rows": [
+            [
+              "ATIS",
+              "126.3",
+              ""
+            ],
+            [
+              "ATIS",
+              "274.55",
+              "UHF"
+            ],
+            [
+              "Ground",
+              "128.25",
+              ""
+            ],
+            [
+              "Vehicles",
+              "121.65",
+              ""
+            ],
+            [
+              "Tower",
+              "135.5",
+              "CTAF after hours"
+            ],
+            [
+              "Tower",
+              "257.3",
+              "UHF"
+            ],
+            [
+              "Tower",
+              "243.0",
+              "UHF"
+            ],
+            [
+              "Approach",
+              "135.9",
+              ""
+            ],
+            [
+              "Approach",
+              "363.8",
+              "UHF"
+            ],
+            [
+              "RICCOM",
+              "261.7",
+              "UHF"
+            ],
+            [
+              "Area",
+              "124.55",
+              "Sydney Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YSRI_26NOV2026.pdf"
+        }
+      ]
+    },
+    {
+      "n": "Hunter and Central Coast",
+      "cards": [
+        {
+          "n": "Williamtown / Newcastle",
+          "sub": "YWLM · tower 0600–2200",
+          "rows": [
+            [
+              "ATIS",
+              "134.45",
+              ""
+            ],
+            [
+              "ATIS",
+              "316.1",
+              "UHF"
+            ],
+            [
+              "Delivery",
+              "130.35",
+              ""
+            ],
+            [
+              "Ground",
+              "121.8",
+              ""
+            ],
+            [
+              "Vehicles",
+              "127.25",
+              ""
+            ],
+            [
+              "Tower",
+              "118.3",
+              "CTAF after hours"
+            ],
+            [
+              "Tower",
+              "280.9",
+              "UHF"
+            ],
+            [
+              "Tower",
+              "243.0",
+              "UHF"
+            ],
+            [
+              "Approach High",
+              "133.3",
+              "Primary"
+            ],
+            [
+              "Approach High",
+              "261.4",
+              "UHF"
+            ],
+            [
+              "Approach Low",
+              "135.7",
+              ""
+            ],
+            [
+              "Approach Low",
+              "293.4",
+              "UHF"
+            ],
+            [
+              "Fire",
+              "131.0",
+              ""
+            ],
+            [
+              "Area",
+              "125.7",
+              "Brisbane Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YWLM_26NOV2026.pdf"
+        },
+        {
+          "n": "Warkworth",
+          "sub": "YWKW · Hunter Valley Gliding Club",
+          "rows": [
+            [
+              "CTAF",
+              "126.7",
+              ""
+            ],
+            [
+              "Gliders",
+              "122.7",
+              "Outside the CTAF area"
+            ],
+            [
+              "Area",
+              "125.7",
+              "Brisbane Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YWKW_26NOV2026.pdf"
+        },
+        {
+          "n": "Mangrove Mountain",
+          "sub": "YMVM · Central Coast Soaring Club",
+          "rows": [
+            [
+              "CTAF",
+              "132.1",
+              ""
+            ],
+            [
+              "Area",
+              "124.55",
+              "Sydney Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YMVM_26NOV2026.pdf"
+        }
+      ]
+    },
+    {
+      "n": "North Coast",
+      "cards": [
+        {
+          "n": "Coffs Harbour",
+          "sub": "YCFS · tower Mon–Sat 0645–1730, Sun 0935–1700",
+          "rows": [
+            [
+              "ATIS",
+              "117.0",
+              ""
+            ],
+            [
+              "ATIS",
+              "130.3",
+              ""
+            ],
+            [
+              "AWIS",
+              "122.475",
+              ""
+            ],
+            [
+              "Tower",
+              "118.2",
+              "CTAF after hours"
+            ],
+            [
+              "Fire",
+              "131.0",
+              ""
+            ],
+            [
+              "Area",
+              "122.6",
+              "Brisbane Centre, on the ground"
+            ],
+            [
+              "Area",
+              "134.2",
+              "Brisbane Centre, Coffs Class C"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YCFS_26NOV2026.pdf"
+        },
+        {
+          "n": "Ballina Byron",
+          "sub": "YBNA · tower 0700–2000",
+          "rows": [
+            [
+              "ATIS",
+              "128.65",
+              ""
+            ],
+            [
+              "AWIS",
+              "134.8",
+              ""
+            ],
+            [
+              "Tower",
+              "124.2",
+              "CTAF after hours"
+            ],
+            [
+              "Approach",
+              "118.35",
+              ""
+            ],
+            [
+              "Area",
+              "120.3",
+              "Brisbane Centre"
+            ],
+            [
+              "Area",
+              "126.05",
+              "On the ground outside tower hours"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YBNA_26NOV2026.pdf"
+        },
+        {
+          "n": "South Grafton",
+          "sub": "YSGR · gliding Tue and Sat",
+          "rows": [
+            [
+              "CTAF",
+              "126.7",
+              "Gliders use CTAF"
+            ],
+            [
+              "Area",
+              "122.6",
+              "Brisbane Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YSGR_26NOV2026.pdf"
+        }
+      ]
+    },
+    {
+      "n": "New England and North West",
+      "cards": [
+        {
+          "n": "Tamworth",
+          "sub": "YSTW · tower Mon–Fri 0700–2015, weekends 0800–1530",
+          "rows": [
+            [
+              "ATIS",
+              "116.0",
+              ""
+            ],
+            [
+              "ATIS",
+              "123.8",
+              ""
+            ],
+            [
+              "Ground / Delivery",
+              "121.9",
+              ""
+            ],
+            [
+              "Tower",
+              "119.4",
+              "CTAF after hours"
+            ],
+            [
+              "Tower",
+              "118.25",
+              "Daylight only, 12R/30L circuits"
+            ],
+            [
+              "Area",
+              "127.1",
+              "Brisbane Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YSTW_26NOV2026.pdf"
+        },
+        {
+          "n": "Lake Keepit",
+          "sub": "YKEP · Lake Keepit Soaring Club",
+          "rows": [
+            [
+              "CTAF",
+              "132.25",
+              "Callsign Keepit Base"
+            ],
+            [
+              "Gliders",
+              "122.5",
+              "Club source, not in ERSA",
+              "medium"
+            ],
+            [
+              "Gliders",
+              "122.9",
+              "Club source, not in ERSA",
+              "medium"
+            ],
+            [
+              "Area",
+              "127.1",
+              "Brisbane Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YKEP_26NOV2026.pdf"
+        }
+      ]
+    },
+    {
+      "n": "Central West",
+      "cards": [
+        {
+          "n": "Bathurst",
+          "sub": "YBTH · air cadet gliding",
+          "rows": [
+            [
+              "CTAF",
+              "127.35",
+              ""
+            ],
+            [
+              "Gliders",
+              "122.7",
+              "Beyond 10 NM, or the area frequency"
+            ],
+            [
+              "Area",
+              "135.25",
+              "Melbourne Centre, on the ground"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YBTH_26NOV2026.pdf"
+        },
+        {
+          "n": "Pipers Field",
+          "sub": "Bathurst Soaring Club · 7 NM west of Bathurst",
+          "rows": [
+            [
+              "Gliders",
+              "122.7",
+              "Within 3 NM"
+            ],
+            [
+              "Gliders",
+              "127.35",
+              "Beyond 3 NM (Bathurst CTAF)"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YBTH_26NOV2026.pdf"
+        },
+        {
+          "n": "Narromine",
+          "sub": "YNRM · gliding",
+          "rows": [
+            [
+              "CTAF",
+              "126.7",
+              ""
+            ],
+            [
+              "Area",
+              "123.9",
+              "Melbourne Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YNRM_26NOV2026.pdf"
+        }
+      ]
+    },
+    {
+      "n": "ACT, South Coast and Tablelands",
+      "cards": [
+        {
+          "n": "Canberra",
+          "sub": "YSCB · tower 0545–2300",
+          "rows": [
+            [
+              "ATIS",
+              "127.45",
+              ""
+            ],
+            [
+              "ATIS",
+              "116.7",
+              ""
+            ],
+            [
+              "Ground / Delivery",
+              "121.7",
+              ""
+            ],
+            [
+              "Tower",
+              "118.7",
+              "CTAF after hours"
+            ],
+            [
+              "Approach East",
+              "124.5",
+              "East of 17/35"
+            ],
+            [
+              "Approach West",
+              "125.9",
+              "West of 17/35"
+            ],
+            [
+              "Fire",
+              "131.0",
+              ""
+            ],
+            [
+              "Area",
+              "125.9",
+              "Melbourne Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YSCB_26NOV2026.pdf"
+        },
+        {
+          "n": "Nowra (HMAS Albatross)",
+          "sub": "YSNW · hours by NOTAM",
+          "rows": [
+            [
+              "ATIS",
+              "125.65",
+              ""
+            ],
+            [
+              "ATIS",
+              "280.4",
+              "UHF"
+            ],
+            [
+              "Delivery",
+              "128.35",
+              ""
+            ],
+            [
+              "Ground",
+              "135.85",
+              ""
+            ],
+            [
+              "Vehicles",
+              "122.05",
+              ""
+            ],
+            [
+              "Tower",
+              "118.85",
+              "CTAF after hours"
+            ],
+            [
+              "Tower",
+              "267.2",
+              "UHF"
+            ],
+            [
+              "Tower",
+              "243.0",
+              "UHF"
+            ],
+            [
+              "Approach",
+              "123.5",
+              ""
+            ],
+            [
+              "Approach",
+              "118.35",
+              "Jervis Bay repeater, as directed"
+            ],
+            [
+              "Approach",
+              "352.15",
+              "UHF"
+            ],
+            [
+              "Nowra Centre",
+              "132.3",
+              ""
+            ],
+            [
+              "Nowra Centre",
+              "325.8",
+              "UHF"
+            ],
+            [
+              "Area",
+              "121.2",
+              "Melbourne Centre, circuit area outside hours"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YSNW_26NOV2026.pdf"
+        },
+        {
+          "n": "Towrang (Goulburn)",
+          "sub": "YTWG · Southern Tablelands Gliding Club",
+          "rows": [
+            [
+              "CTAF",
+              "127.15",
+              ""
+            ],
+            [
+              "Area",
+              "121.2",
+              "Melbourne Centre, to the east"
+            ],
+            [
+              "Area",
+              "124.1",
+              "Melbourne Centre, to the west"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YTWG_26NOV2026.pdf"
+        },
+        {
+          "n": "Bunyan",
+          "sub": "Canberra Gliding Club · unconfirmed",
+          "rows": [
+            [
+              "Gliders",
+              "122.7",
+              "Unofficial source; CTAF and area not confirmed",
+              "low"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Riverina and Murray",
+      "cards": [
+        {
+          "n": "Albury",
+          "sub": "YMAY · tower Mon–Fri 0615–2030, Sat 0900–1700, Sun 0900–2030",
+          "rows": [
+            [
+              "ATIS",
+              "115.6",
+              ""
+            ],
+            [
+              "ATIS",
+              "133.85",
+              ""
+            ],
+            [
+              "AWIS",
+              "134.525",
+              ""
+            ],
+            [
+              "Ground",
+              "121.8",
+              ""
+            ],
+            [
+              "Tower",
+              "123.25",
+              "CTAF after hours"
+            ],
+            [
+              "Area",
+              "125.2",
+              "Melbourne Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YMAY_26NOV2026.pdf"
+        },
+        {
+          "n": "Temora",
+          "sub": "YTEM · gliding",
+          "rows": [
+            [
+              "CTAF",
+              "126.15",
+              "Gliders within 10 NM"
+            ],
+            [
+              "Gliders",
+              "122.5 / 122.7 / 122.9",
+              "Beyond 10 NM"
+            ],
+            [
+              "Area",
+              "134.65",
+              "Melbourne Centre"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YTEM_26NOV2026.pdf"
+        },
+        {
+          "n": "Tocumwal",
+          "sub": "YTOC · gliding",
+          "rows": [
+            [
+              "CTAF",
+              "125.5",
+              ""
+            ],
+            [
+              "Area",
+              "118.6",
+              "Melbourne Centre, at 4500 ft"
+            ]
+          ],
+          "src": "https://www.airservicesaustralia.com/aip/current/ersa/FAC_YTOC_26NOV2026.pdf"
+        }
+      ]
+    }
   ],
   "radio_notes": [
     "ID-4100A: use the BAND key to pick AIR, and the MODE key to pick AM. It receives only on airband: it cannot and must not transmit there.",

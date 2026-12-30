@@ -151,12 +151,15 @@
   // ---- Airband (listen only)
   function airband($el, AB) {
     const rowsT = (rows) => `<table class="tbl wrapl"><tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}${badge(r[2])}</td></tr>`).join('')}</tbody></table>`;
-    $el.innerHTML = `<p class="intro">${esc(AB.intro)}</p>
+    const freqT = (rows) => `<table class="tbl wrapl"><thead><tr><th>Service</th><th>MHz</th><th>Notes</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b>${badge(r[3])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;
+    const card = (c) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(c.n)}</span><span class="item-sum">${esc(c.sub.split(' · ')[0])}</span></button>
+      <div class="item-body" hidden>${c.sub.includes(' · ') ? `<p class="intro">${esc(c.sub.split(' · ').slice(1).join(' · ').replace(/^./, (x) => x.toUpperCase()))}</p>` : ''}${freqT(c.rows)}${c.src ? `<p class="foot">${link(c.src, 'ERSA entry (PDF)')}</p>` : ''}</div></li>`;
+    $el.innerHTML = `<p class="intro">${esc(AB.intro)}</p><p class="intro amb">${esc(AB.draft)}</p>
       <h2 class="group">Frequencies that matter everywhere (MHz)</h2>${rowsT(AB.universal)}
-      <h2 class="group">Sydney Airport (YSSY) <span class="conf conf-medium">${esc(AB.sydney_asof)}</span></h2>
-      <table class="tbl wrapl"><thead><tr><th>Service</th><th>MHz</th><th>Notes</th></tr></thead><tbody>${AB.sydney.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+      <div id="abr">${AB.regions.map((g) => `<h2 class="group">${esc(g.n)}</h2><ul class="list wrap">${g.cards.map(card).join('')}</ul>`).join('')}</div>
       <h2 class="group">Listening with the ID-4100A</h2><ul class="fixes">${AB.radio_notes.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
-      <p class="foot">Source for Sydney: ${link(AB.sydney_src, 'Airservices ERSA, YSSY')} (listed under "pending"; confirm the effective date). Other airports and current changes: ${link(AB.more_src, AB.more_name)}.</p>`;
+      <p class="foot">ERSA entry links are for the 26 NOV 2026 edition and will go stale. Current edition: ${link(AB.more_src, AB.more_name)}.</p>`;
+    expandable($el.querySelector('#abr'));
   }
 
   // ---- Antennas (beginner basics, own words)
