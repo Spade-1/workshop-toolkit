@@ -103,7 +103,7 @@
     kpttune: () => scr('New frequency shown', standby({ f: '146.500' })),
     pwr: () => scr('Touch the power letter', standby({}) + ring(2, 107, 16, 14)),
     power: () => scr('Power window', popup(standby({}), 80, 34, 160, 86, choice(100, 44, 120, 'HIGH  50 W') + choice(100, 68, 120, 'MID  15 W') + choice(100, 92, 120, 'LOW  5 W', true))),
-    fgroup: () => scr('Touch the F icon to change the key row', standby({}) + ring(2, 128, 52, 20)),
+    fgroup: () => scr('Touch the F icon to change the key row', standby({ f: '146.875' }) + ring(2, 128, 52, 20)),
     dupbtn: () => scr('F-3 row, DUP', standby({ f: '146.875', bar: ['F-3', 'DUP', 'TONE', 'REC', 'SCOPE', '▶'] }) + ring(58, 128, 50, 20)),
     dupsel: () => scr('Duplex direction', popup(standby({ f: '146.875' }), 80, 34, 160, 86, choice(110, 44, 100, 'OFF') + choice(110, 68, 100, 'DUP−', true) + choice(110, 92, 100, 'DUP+'))),
     tonebtn: () => scr('F-3 row, TONE', standby({ f: '146.875', flags: 'DUP−', bar: ['F-3', 'DUP', 'TONE', 'REC', 'SCOPE', '▶'] }) + ring(110.5, 128, 50, 20)),
