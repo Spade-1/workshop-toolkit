@@ -4,9 +4,8 @@
   const PHI = 0.9;
   const USES = {
     floor: { name: 'Indoor floor', q: 1.5 },
-    balcony: { name: 'Balcony', q: 2.0 },
-    deck: { name: 'Deck 1 m or higher', q: 2.0 },
-    lowdeck: { name: 'Deck under 1 m', q: 1.5 },
+    lowdeck: { name: 'Low deck (under 1 m high)', q: 1.5 },
+    deck: { name: 'High deck or balcony (1 m or more)', q: 2.0 },
   };
   // MGP: depth bands [max depth, f'b, f's]; E and G per grade (MPa)
   const MAT = {
@@ -20,7 +19,38 @@
     return { fb: M.fb * Math.min(1, Math.pow(95 / d, 0.14)), fs: M.fs };
   }
   // s = { mat, b, d, n, span (m), width (m), use, dead (kPa), role: 'joist' | 'bearer' }
+  // Roof-only lintel or roof beam. width = roof load width (m); roof = kg/m2 incl. framing and ceiling. Gravity only, no wind.
+  const ROOF_Q = 0.25, ROOF_P = 1.4;
+  function roofCheck(s) {
+    const M = MAT[s.mat], p = props(s.mat, s.d), L = s.span * 1000, b = s.b * s.n, d = s.d;
+    const Z = (b * d * d) / 6, I = (b * d * d * d) / 12, A = b * d;
+    const G = (s.roof * 9.81 * s.width) / 1000 + (M.rho * b * d * 9.81e-6) / 1000, Q = ROOF_Q * s.width;
+    let bend = 0, shear = 0;
+    for (const [w, pt, k1] of [[1.35 * G, 0, 0.57], [1.2 * G + 1.5 * Q, 0, 0.8], [1.2 * G, 1.5 * ROOF_P, 0.8]]) {
+      bend = Math.max(bend, ((w * L * L) / 8 + (pt * 1000 * L) / 4) / (PHI * k1 * p.fb * Z));
+      shear = Math.max(shear, ((w * L) / 2 + pt * 1000) / (PHI * k1 * p.fs * (2 / 3) * A));
+    }
+    const udl = (w) => (5 * w * Math.pow(L, 4)) / (384 * M.E * I) + (w * L * L * 1.2) / (8 * M.G * A);
+    const sag = Math.max((2 * udl(G)) / Math.min(L / 300, 12), udl(0.7 * Q) / Math.min(L / 360, 9));
+    // Margin tuned so results never exceed the maker lintel tables compared against.
+    const lim = s.mat === 'lvl' ? 0.9 : 0.8;
+    const r = { bend: bend / lim, shear: shear / lim, sag: sag / lim };
+    r.max = Math.max(r.bend, r.shear, r.sag);
+    r.ok = r.max <= 1;
+    return r;
+  }
+  // Smallest passing depth for each timber and lay-up that fits in the wall (wall = mm, 0 for no limit).
+  function options(s, wall) {
+    const out = [];
+    for (const mat in MAT) for (const b of MAT[mat].t) for (const n of [1, 2, 3]) {
+      if (wall && b * n > wall) continue;
+      const d = MAT[mat].d.find((x) => x <= 7 * b * n && check(Object.assign({}, s, { mat, b, n, d: x })).ok);
+      if (d) out.push({ mat, b, n, d, max: maxSpan(Object.assign({}, s, { mat, b, n, d })) });
+    }
+    return out.sort((x, y) => x.d - y.d || x.b * x.n - y.b * y.n);
+  }
   function check(s) {
+    if (s.roof) return roofCheck(s);
     const M = MAT[s.mat], p = props(s.mat, s.d), L = s.span * 1000, b = s.b * s.n, d = s.d;
     const Z = (b * d * d) / 6, I = (b * d * d * d) / 12, A = b * d;
     const G = s.dead * s.width + (M.rho * b * d * 9.81e-6) / 1000; // kN/m, equals N/mm
@@ -51,6 +81,6 @@
     for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (check(Object.assign({}, s, { span: mid })).ok) lo = mid; else hi = mid; }
     return Math.floor(lo * 10 + 1e-6) / 10;
   }
-  const api = { USES, MAT, check, maxSpan };
+  const api = { USES, MAT, check, maxSpan, options };
   if (typeof module !== 'undefined') module.exports = api; else root.WT.beam = api;
 })(typeof window !== 'undefined' ? window : this);

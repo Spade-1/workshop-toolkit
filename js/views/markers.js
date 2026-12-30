@@ -100,15 +100,22 @@ function tagSheet(o){
   if (o.id0 + o.count > max) pg.notes.push('Family has IDs 0 to ' + (max - 1) + '. Count was cut.');
   const want = Math.max(0, Math.min(o.count, max - o.id0));
   if (bw > availW || bh > availH){ pg.notes.push('Tag plus white margin is ' + bw.toFixed(1) + ' mm and does not fit on this paper. Reduce the size.'); return pg; }
-  const cols = Math.max(1, Math.min(Math.floor(availW / bw), want)), rowsFit = Math.floor(availH / bh);
-  const fitN = Math.min(want, Math.floor(availW / bw) * rowsFit), rows = Math.ceil(fitN / cols);
+  const G = o.guides ? 10 : 0;   // cut lane between tags: two lines G mm apart, cut anywhere between them
+  const cols = Math.max(1, Math.min(Math.floor((availW + G) / (bw + G)), want)), rowsFit = Math.max(1, Math.floor((availH + G) / (bh + G)));
+  const fitN = Math.min(want, Math.floor((availW + G) / (bw + G)) * rowsFit), rows = Math.ceil(fitN / cols);
   if (fitN < want) pg.notes.push('Only ' + fitN + ' of ' + want + ' tags fit. Next sheet starts at ID ' + (o.id0 + fitN) + '.');
-  const gx = MARGIN + (availW - cols * bw) / 2, gy = MARGIN + (availH - rows * bh) / 2;
+  const gw = cols * bw + (cols - 1) * G, gh = rows * bh + (rows - 1) * G;
+  const gx = MARGIN + (availW - gw) / 2, gy = MARGIN + (availH - gh) / 2;
   for (let i = 0; i < fitN; i++){
-    const cx = i % cols, cy = Math.floor(i / cols), x0 = gx + cx * bw, y0 = gy + cy * bh;
+    const cx = i % cols, cy = Math.floor(i / cols), x0 = gx + cx * (bw + G), y0 = gy + cy * (bh + G);
     addTag(pg, o.fam, o.id0 + i, x0 + qz, y0 + qz, o.size);
     if (o.labels) Tx(pg, x0 + bw / 2, y0 + bw + lab * 0.72, 'ID ' + (o.id0 + i), Math.min(3.2, lab * 0.7), 'middle');
-    if (o.guides){ const g = 0.12; Ln(pg, x0, y0, x0 + bw, y0, g, 1); Ln(pg, x0, y0 + bh, x0 + bw, y0 + bh, g, 1); Ln(pg, x0, y0, x0, y0 + bh, g, 1); Ln(pg, x0 + bw, y0, x0 + bw, y0 + bh, g, 1); }
+  }
+  if (G){   // each lane is a pair of lines G mm apart, running the full width or height of the grid
+    const e = 3, g = 0.2, rowsUsed = Math.ceil(fitN / cols);
+    for (let k = 1; k < cols; k++){ const xa = gx + k * bw + (k - 1) * G; Ln(pg, xa, gy - e, xa, gy + gh + e, g, 1); Ln(pg, xa + G, gy - e, xa + G, gy + gh + e, g, 1); }
+    for (let k = 1; k < rowsUsed; k++){ const ya = gy + k * bh + (k - 1) * G; Ln(pg, gx - e, ya, gx + gw + e, ya, g, 1); Ln(pg, gx - e, ya + G, gx + gw + e, ya + G, g, 1); }
+    if (cols > 1 || rowsUsed > 1) Tx(pg, pg.w / 2, gy + gh + e + 4.5, 'Cut anywhere between each pair of lines (' + G + ' mm lane)', 2.6, 'middle');
   }
   foot(pg, STAMP ? (fitN === 1 ? 'Tag ID ' + o.id0 : 'IDs ' + o.id0 + ' to ' + (o.id0 + fitN - 1) + ' (' + fitN + ' tags)') : o.fam + ' | tag ' + o.size + ' mm | cell ' + c.toFixed(2) + ' mm | margin ' + o.qz + ' cell');
   pg.info = { cell: c, block: bw, n: fitN };
@@ -306,10 +313,10 @@ function carLayout(o){
   const AUTOFAM = 'Auto (recommended)';
   const DEF = { preset: Object.keys(PRESETS)[0], sw: '6.4', iw: '4000', ih: '3000', fl: '3.05', alt: '10', fam: AUTOFAM, auto: true, stamp: true, mkmax: '', qrs: '60', ppc: '4', qz: '1',
     subh: '1450', mkmm: '200', mkpx: '', mode: 'full', gsz: '40', gcnt: '10', stk: false, mdist: '0.8', paper: 'A3', job: '', objn: '', purp: '', note: '', qlay: true, tsz: '200', id0: '0', cnt: '1', sp: '260', sl: '1000', sd: '170', sww: '42',
-    csx: '5', csy: '7', csq: '40', cr: '0.75', kc: '9', kr: '5', bl: '250', bs: '10', lab: true, gd: false,
+    csx: '5', csy: '7', csq: '40', cr: '0.75', kc: '9', kr: '5', bl: '250', bs: '10', lab: true, cut: true,
     cl: '4400', cw: '1800', ch: '1450', cbh: '900', cg: '700', ctag: '150', ng: '2', obj: 'Custom (any object)', croof: true, cbon: true, tab: 'size' };
   const TABS = [{ key: 'size', label: 'Size' }, { key: 'sheets', label: 'Sheets' }, { key: 'layout', label: 'Layout' }, { key: 'script', label: 'Script' }, { key: 'which', label: 'Which marker' }];
-  const CHECKS = ['lab', 'gd', 'croof', 'cbon', 'auto', 'stamp', 'qlay', 'stk'];
+  const CHECKS = ['lab', 'cut', 'croof', 'cbon', 'auto', 'stamp', 'qlay', 'stk'];
   const SHEET_IDS = ['mode', 'gsz', 'gcnt', 'stk', 'mdist', 'paper', 'tsz', 'id0', 'cnt', 'sp', 'sl', 'sd', 'sww', 'csx', 'csy', 'csq', 'cr', 'kc', 'kr', 'bl', 'bs'];
 
   function download(name, data, type) {
@@ -361,6 +368,7 @@ function carLayout(o){
           <div class="row2"><label>Sheet type<select id="mk-mode">${[['full', 'Large tag, one per sheet'], ['mat', 'Photo mat (tags in the corners)'], ['grid', 'Cut-out tags (several per sheet)']].map((o) => `<option value="${o[0]}"${o[0] === st.mode ? ' selected' : ''}>${o[1]}</option>`).join('')}<optgroup label="Other sheets">${[['strip', 'Fixed-spacing strip'], ['charuco', 'ChArUco board'], ['checker', 'Checkerboard'], ['bar', 'Scale bar']].map((o) => `<option value="${o[0]}"${o[0] === st.mode ? ' selected' : ''}>${o[1]}</option>`).join('')}</optgroup></select></label>
             <label>Paper<select id="mk-paper"><option value="A5">A5</option><option value="A4">A4</option><option value="A3">A3</option><option value="A2">A2</option></select></label></div>
           <div class="row2" data-m="grid">${field('gsz', 'Tag size (mm)')}${field('gcnt', 'Tags on the sheet')}</div>
+          <label class="inline" data-m="grid"><input id="mk-cut" type="checkbox"> Cut lines: 10 mm lane between tags</label>
           <div class="row2"><span data-m="full strip" style="flex:1">${field('cnt', 'Number of sheets')}</span><span data-q="1" style="flex:1">${tfield('job', 'Job name')}</span></div>
           <div class="row2" data-m="strip">${field('sp', 'Centre spacing (mm)')}</div>
           <div class="row2" data-m="charuco">${field('csx', 'Squares across')}${field('csy', 'Squares down')}</div>
@@ -380,8 +388,8 @@ function carLayout(o){
             <div class="row2" data-m="gauge">${field('sl', 'Stick length (mm)')}${field('sd', 'Tag centre to stop line (mm)')}</div>
             <div class="row2" data-m="gauge">${field('sww', 'Stick width (mm)')}</div>
             <div class="row2" data-m="mat">${field('mdist', 'Camera distance (m)')}</div>
-            <div class="row2"><label class="inline" data-m="full grid strip mat"><input id="mk-lab" type="checkbox"> ID labels</label><label class="inline" data-m="grid"><input id="mk-gd" type="checkbox"> Cut guides</label>
-              <button class="btn" id="mk-fit" type="button" data-m="grid strip">Largest tag that fits</button></div>
+            <div class="row2"><label class="inline" data-m="full grid strip mat"><input id="mk-lab" type="checkbox"> ID labels</label>
+              <button class="btn" id="mk-fit" type="button" data-m="strip">Largest tag that fits</button></div>
           </details>
         </form>
         <p class="foot" id="mk-sst"></p>
@@ -493,7 +501,7 @@ function carLayout(o){
       }
       const fam = TAGM.includes(m) ? famFor(m === 'full' && auto ? 250 : size) : famFor(num('csq') * num('cr'));
       return { W, H, fam, qz, size, id0: Math.round(num('id0')), count: Math.round(num(m === 'grid' ? 'gcnt' : 'cnt')), spacing: num('sp'), sl: num('sl'), sd: num('sd'), sww: num('sww'),
-        labels: $('lab').checked, guides: $('gd').checked, sx: Math.round(num('csx')), sy: Math.round(num('csy')), sq: num('csq'), ratio: num('cr'), cols: Math.round(num('kc')), rows: Math.round(num('kr')), len: num('bl'), segs: Math.round(num('bs')) };
+        labels: $('lab').checked, guides: $('cut').checked, sx: Math.round(num('csx')), sy: Math.round(num('csy')), sq: num('csq'), ratio: num('cr'), cols: Math.round(num('kc')), rows: Math.round(num('kr')), len: num('bl'), segs: Math.round(num('bs')) };
     }
     function stampLinesFor(o, m, pk, ctx) {
       const raw = camRaw(); if (m === 'mat') raw.alt = num('mdist') || 0.8;
@@ -593,7 +601,7 @@ function carLayout(o){
       if (TAGM.includes(m) && pg.info) { const gg = m === 'mat' ? gsd(num('mdist') || 0.8, c.sw, c.iw, c.fl) : g; const p = pg.info.cell / gg; s += `Cell ${fmt(pg.info.cell, 2)} mm = ${fmt(p, 1)} px/cell at ${m === 'mat' ? fmt(num('mdist') || 0.8, 2) : fmt(c.alt, 1)} m (${p >= c.ppc ? 'meets target' : p >= 3 ? 'marginal' : 'too small'}). `; }
       if (m === 'charuco') s += `Marker cell ${fmt(o.sq * o.ratio / CELLS(o.fam), 2)} mm = ${fmt(o.sq * o.ratio / CELLS(o.fam) / g, 1)} px/cell at ${fmt(c.alt, 1)} m. Use ArUco 4x4 for ChArUco in OpenCV. `;
       if (pg.qr) s += `QR ${fmt(pg.qr.q, 0)} mm, ${pg.qr.n} modules, ${pg.qr.chars} characters. It carries the job, tag settings and layout for whoever reads the photo; from the air it only reads very close in. `;
-      if (m === 'grid') s += 'Cut-outs: cut anywhere outside the black square. A sloppy cut is fine as long as the black edge stays whole. ';
+      if (m === 'grid') s += $('cut').checked ? 'Cut anywhere between each pair of lines: the 10 mm lane leaves room for a crooked cut. ' : 'Cut-outs are butted together with no lanes. Cut outside the black square and keep its edge whole. ';
       if (res.extra) s += res.extra + ' ';
       $('sst').innerHTML = s + (pg.notes.length ? `<span class="amb">${pg.notes.map(wesc).join(' ')}</span>` : '');
       if (m === 'mat' && pg.info && pg.info.mat) $('matjson').style.display = '';
