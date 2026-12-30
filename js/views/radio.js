@@ -148,18 +148,63 @@
     licWire($el, () => bandplan($el, R, BP));
   }
 
-  // ---- Airband (listen only)
+  // ---- Airband (listen only): state > region > airfield, with search and a service filter
+  const AB_SVC = [['all', 'All'], ['atis', 'ATIS / AWIS'], ['del', 'Delivery'], ['gnd', 'Ground'], ['twr', 'Tower'], ['app', 'Approach'], ['dep', 'Departures'], ['area', 'Area'], ['ctaf', 'CTAF'], ['gld', 'Gliders']];
+  const AB_TEST = {
+    atis: (s) => /ATIS|AWIS/.test(s), del: (s) => /Delivery/.test(s), gnd: (s) => /^Ground/.test(s), twr: (s) => /^Tower/.test(s),
+    app: (s) => /^(Approach|Director|Terminal|PRM)/.test(s), dep: (s) => /^Departures/.test(s), area: (s) => /^Area|Centre/.test(s),
+    ctaf: (s, n) => s === 'CTAF' || /CTAF/.test(n), gld: (s) => s === 'Gliders'
+  };
+  let abSvc = 'all', abQ = '';
   function airband($el, AB) {
-    const rowsT = (rows) => `<table class="tbl wrapl"><tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}${badge(r[2])}</td></tr>`).join('')}</tbody></table>`;
-    const freqT = (rows) => `<table class="tbl wrapl"><thead><tr><th>Service</th><th>MHz</th><th>Notes</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b>${badge(r[3])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;
-    const card = (c) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(c.n)}</span><span class="item-sum">${esc(c.sub.split(' · ')[0])}</span></button>
-      <div class="item-body" hidden>${c.sub.includes(' · ') ? `<p class="intro">${esc(c.sub.split(' · ').slice(1).join(' · ').replace(/^./, (x) => x.toUpperCase()))}</p>` : ''}${freqT(c.rows)}${c.src ? `<p class="foot">${link(c.src, 'ERSA entry (PDF)')}</p>` : ''}</div></li>`;
+    const tbl = (head, rows) => `<table class="tbl wrapl"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+    const freqT = (rows) => tbl(['Service', 'MHz', 'Notes'], rows.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b>${badge(r[3])}</td><td>${esc(r[2])}</td></tr>`));
+    const genT = (rows) => tbl(['Frequency', 'Used for'], rows.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`));
+    const fold = (cls, name, body) => `<details class="fold ${cls}"><summary>${esc(name)}</summary>${body}</details>`;
+    const card = (c) => {
+      const [code, ...more] = c.sub.split(' · '), info = more.join(' · ');
+      return `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(c.n)}</span><span class="item-sum">${esc(code)}</span></button>
+        <div class="item-body" hidden>${info ? `<p class="intro">${esc(info[0].toUpperCase() + info.slice(1))}</p>` : ''}${freqT(c.rows)}${c.src ? `<p class="foot">${link(c.src, 'ERSA entry (PDF)')}</p>` : ''}</div></li>`;
+    };
+    const tree = () => AB.states.map((st) => fold('state', st.n, st.regions.map((g) => fold('region', g.n, `<ul class="list wrap">${g.cards.map(card).join('')}</ul>`)).join(''))).join('')
+      + fold('state', 'General frequencies (Australia-wide)', `<p class="intro amb">${esc(AB.general_note)}</p>` + AB.general.map((g) => fold('region', g.n, genT(g.rows))).join(''));
+    function results() {
+      const words = abQ.toLowerCase().split(/\s+/).filter(Boolean);
+      const hit = (text) => words.every((w) => text.toLowerCase().includes(w));
+      let out = '';
+      AB.states.forEach((st) => st.regions.forEach((g) => {
+        const rows = [];
+        g.cards.forEach((c) => c.rows.forEach((r) => {
+          if (abSvc !== 'all' && !AB_TEST[abSvc](r[0], r[2])) return;
+          if (!hit([st.n, g.n, c.n, c.sub, r[0], r[1], r[2]].join(' '))) return;
+          rows.push(`<tr><td><b>${esc(c.n)}</b></td><td><b>${esc(r[1])}</b>${badge(r[3])}</td><td>${esc(r[0])}${r[2] ? `<br><small>${esc(r[2])}</small>` : ''}</td></tr>`);
+        }));
+        if (rows.length) out += `<h2 class="group">${esc(g.n)}</h2>${tbl(['Airfield', 'MHz', 'Service'], rows).replace('class="tbl wrapl"', 'class="tbl wrapl abf"')}`;
+      }));
+      if (abSvc === 'all') {
+        const rows = [];
+        AB.general.forEach((g) => g.rows.forEach((r) => { if (hit([g.n, r[0], r[1]].join(' '))) rows.push(r); }));
+        if (rows.length) out += `<h2 class="group">General frequencies</h2>${genT(rows)}`;
+      }
+      return out || '<p class="intro">Nothing matches.</p>';
+    }
     $el.innerHTML = `<p class="intro">${esc(AB.intro)}</p><p class="intro amb">${esc(AB.draft)}</p>
-      <h2 class="group">Frequencies that matter everywhere (MHz)</h2>${rowsT(AB.universal)}
-      <div id="abr">${AB.regions.map((g) => `<h2 class="group">${esc(g.n)}</h2><ul class="list wrap">${g.cards.map(card).join('')}</ul>`).join('')}</div>
-      <h2 class="group">Listening with the ID-4100A</h2><ul class="fixes">${AB.radio_notes.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+      <form class="calc" onsubmit="return false"><label>Search airfield, code, region or frequency<input id="abq" type="search" autocomplete="off" value="${esc(abQ)}"></label></form>
+      ${WT.chips(AB_SVC.map(([key, label]) => ({ key, label })), abSvc).replace('class="chips"', 'class="chips small" id="abs"')}
+      <div id="abr"></div>
+      ${fold('state', 'Frequencies that matter everywhere', tbl(['MHz', 'Used for'], AB.universal.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}${badge(r[2])}</td></tr>`)))}
+      ${fold('state', 'Listening with the ID-4100A', `<ul class="fixes">${AB.radio_notes.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`)}
       <p class="foot">ERSA entry links are for the 26 NOV 2026 edition and will go stale. Current edition: ${link(AB.more_src, AB.more_name)}.</p>`;
-    expandable($el.querySelector('#abr'));
+    const $r = $el.querySelector('#abr');
+    const draw = () => { $r.innerHTML = abSvc === 'all' && !abQ.trim() ? tree() : results(); };
+    expandable($r);
+    $el.querySelector('#abq').addEventListener('input', (e) => { abQ = e.target.value; draw(); });
+    $el.querySelector('#abs').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return; abSvc = b.dataset.k;
+      $el.querySelectorAll('#abs .chip').forEach((c) => c.setAttribute('aria-selected', c === b));
+      draw();
+    });
+    draw();
   }
 
   // ---- Antennas (beginner basics, own words)

@@ -410,3 +410,10 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; ba
 .grow .gname { font-size: 18px; }
 .grow small { font-size: 13px; font-weight: 400; color: var(--muted); }
 .grow svg, .ghead svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* collapsible state and region groups */
+.fold > summary { cursor: pointer; padding: 13px 4px; font-weight: 700; border-bottom: 1px solid var(--line); }
+.fold.region { margin-left: 10px; }
+.fold.region > summary { font-weight: 600; color: var(--muted); }
+.tbl.abf td:nth-child(2) { white-space: nowrap; }
+.tbl.abf td:first-child { white-space: normal; }
