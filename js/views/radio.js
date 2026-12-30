@@ -220,22 +220,6 @@
     expandable($el.querySelector('#anb')); expandable($el.querySelector('#ant'));
   }
 
-  // ---- ID-5100A quick guide (manuals stay in the owner's library)
-  function id5100($el, ID) {
-    const kv = (rows) => rows.map((r) => row(esc(r[0]), esc(r[1]) + badge(r[2]))).join('');
-    const acc = (id, list) => `<ul class="list wrap" id="${id}">${list.map(([t, body]) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(t)}</span></button><div class="item-body" hidden>${Array.isArray(body) ? `<ol class="fixes">${body.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p>${esc(body)}</p>`}</div></li>`).join('')}</ul>`;
-    $el.innerHTML = `<p class="intro">${esc(ID.intro)}</p>
-      <h2 class="group">Stuck? Get back to talking</h2><ol class="fixes">${ID.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ol>${acc('idx', ID.fixes)}
-      <h2 class="group">Buttons</h2><table class="tbl wrapl wrapf"><thead><tr><th>Button</th><th>Press</th><th>Hold</th></tr></thead><tbody>${ID.buttons.map(([b, p, h]) => `<tr><td><b>${esc(b)}</b></td><td>${esc(p) || '–'}</td><td>${esc(h) || '–'}</td></tr>`).join('')}</tbody></table>
-      <h2 class="group">How to</h2>${acc('idt', ID.tasks)}<p class="intro">${esc(ID.dstar_note)}</p>
-      <h2 class="group">First set-up in Australia</h2>${kv(ID.first)}
-      <h2 class="group">At a glance</h2>${kv(ID.specs)}
-      <h2 class="group">Links</h2><ul class="fixes">${ID.links.map((l) => `<li>${link(l[1], l[0])}</li>`).join('')}</ul>
-      <p class="foot">${esc(ID.foot)}</p>`;
-    expandable($el.querySelector('#idx'));
-    expandable($el.querySelector('#idt'));
-  }
-
   // ---- Antenna length calculator (free-space wavelength, end-effect factor, coax velocity factor)
   const lenFmt = (m) => (m >= 1 ? `${+m.toFixed(3)} m` : `${+(m * 100).toFixed(1)} cm`);
   function antcalc($el) {
@@ -411,21 +395,50 @@
   const MY = ['id5100', 'xrs390c', 'xrs660', 'ic41pro'];
   const table = (head, rows) => `<table class="tbl wrapl wrapf"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const fold = (items) => `<ul class="list wrap">${items.map(([t, steps]) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(t)}</span></button><div class="item-body" hidden><ol class="fixes">${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div></li>`).join('')}</ul>`;
+  // The maker's manual is copyright, so it is never part of the app. The owner can add their own PDF; it stays on this device.
+  const filesDb = () => new Promise((ok, no) => { const q = indexedDB.open('wt-files', 1); q.onupgradeneeded = () => q.result.createObjectStore('f'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+  const filesDo = async (mode, fn) => { const db = await filesDb(); return new Promise((ok, no) => { const tx = db.transaction('f', mode); const q = fn(tx.objectStore('f')); tx.oncomplete = () => { db.close(); ok(q.result); }; tx.onerror = tx.onabort = () => { db.close(); no(tx.error); }; }); };
+  async function ownManual($el, key) {
+    let url = null;
+    const show = async (note) => {
+      let f = null;
+      try { f = await filesDo('readonly', (s) => s.get(key)); } catch (e) { $el.innerHTML = '<p class="intro">This browser can\'t store the file.</p>'; return; }
+      if (url) URL.revokeObjectURL(url);
+      url = f ? URL.createObjectURL(f.blob) : null;
+      $el.innerHTML = (f ? `<p><a class="chip" href="${url}" target="_blank" rel="noopener">Open my copy</a> <button class="chip" data-a="del">Remove</button></p><p class="intro">${esc(f.name)}, ${(f.blob.size / 1048576).toFixed(1)} MB. Saved on this device.</p>`
+        : '<p class="intro">Add your own PDF of the Icom manual and it opens from here, offline. It stays on this device and is not uploaded.</p>')
+        + `<p><label class="chip">${f ? 'Replace' : 'Add my copy (PDF)'}<input type="file" accept="application/pdf" hidden></label></p>${note ? `<p class="intro">${esc(note)}</p>` : ''}`;
+    };
+    $el.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      try {
+        await filesDo('readwrite', (s) => s.put({ name: file.name, blob: new Blob([file], { type: 'application/pdf' }) }, key));
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+        show();
+      } catch (err) { show('Could not save it. The phone may be short of space.'); }
+    });
+    $el.addEventListener('click', async (e) => { if (e.target.closest('[data-a="del"]')) { await filesDo('readwrite', (s) => s.delete(key)); show(); } });
+    show();
+  }
   function guideFor($el, X) {
     const kv = (rows) => rows.map((r) => row(esc(r[0]), esc(r[1]) + badge(r[2]))).join('');
     const rows = (a) => a.map((r) => r.map((c) => esc(c) || '–'));
     const parts = [];
     const add = (key, label, title, html) => parts.push({ key, label, html: `<h2 class="group" id="g-${key}">${title}</h2>${html}` });
     parts.push({ key: 'stuck', label: 'Stuck?', html: `<div class="card stuck" id="g-stuck"><h2>Stuck? Get back to talking</h2><p class="intro">${esc(X.drill_note)}</p><ol class="drill">${X.drill.map(([a, b]) => `<li><b>${esc(a)}</b><br>${esc(b)}</li>`).join('')}</ol></div><h2 class="group">What is it doing?</h2>${fold(X.stuck)}` });
+    if (X.tour) add('tour', 'Pictures', 'The radio in pictures', X.tour.map(([t, fig, parts2]) => `<h3>${esc(t)}</h3>${WT.id5100Fig(fig)}<dl class="legend">${parts2.map(([k, d]) => `<dt>${esc(k)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>`).join(''));
+    if (X.walk) add('walk', 'Walkthrough', 'Walkthrough', X.walk.map(([g, items]) => `<h3>${esc(g)}</h3><ul class="list wrap">${items.map(([t, steps]) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(t)}</span></button><div class="item-body" hidden><ol class="fixes">${steps.map(([x, fig]) => `<li>${esc(x)}${fig ? WT.id5100Fig(fig) : ''}</li>`).join('')}</ol></div></li>`).join('')}</ul>`).join(''));
     add('keys', 'Controls', 'Controls', table(['Control', 'Press', 'Hold'], rows(X.buttons)) + (X.buttons2 ? `<h3>${esc(X.buttons2_title)}</h3>${table(['Then', 'Press', 'Hold'], rows(X.buttons2))}` : ''));
     add('quirks', 'Quirks', 'What catches you out', X.quirks.map(([t, d]) => `<div class="card"><p><b>${esc(t)}.</b> ${esc(d)}</p></div>`).join(''));
     if (X.first) add('au', 'Australia', 'First set-up in Australia', kv(X.first));
-    add('howto', 'How to', 'How to', X.tasks.map(([g, items]) => `<h3>${esc(g)}</h3>${fold(items)}`).join(''));
+    if (X.tasks.length) add('howto', 'How to', 'How to', X.tasks.map(([g, items]) => `<h3>${esc(g)}</h3>${fold(items)}`).join(''));
     if (X.screen) add('screen', 'Screen', 'Screen and beeps', table(['You see or hear', 'It means'], rows(X.screen)));
     if (X.dstar) add('dstar', 'D-STAR', `D-STAR in short ${badge(X.dstar_badge)}`, `<ol class="fixes">${X.dstar.map((d) => `<li>${esc(d)}</li>`).join('')}</ol><p class="intro">${esc(X.dstar_note)}</p><p class="intro">${esc(X.menus)}</p>`);
     add('set', 'Settings', X.first ? 'Settings worth knowing' : 'Factory settings', table(X.first ? ['Setting', 'Menu', 'What it does'] : ['Setting', 'From factory', 'Range or note'], rows(X.settings)));
     if (X.trouble) add('fix', 'Fixes', 'If it misbehaves', table(['Problem', 'Check'], rows(X.trouble)));
     add('specs', 'Specs', 'Specs', kv(X.specs));
+    if (X.dstar_note && !X.dstar) add('dsreg', 'D-STAR', 'D-STAR registration', `<p class="intro">${esc(X.dstar_note)}</p>`);
+    if (X.manual) add('manual', 'Manual', 'Original manual', '<div id="own"></div>');
     $el.innerHTML = `<p class="intro">${esc(X.intro)}</p>
       <div class="chips small" id="jump">${parts.map((p) => `<button class="chip" data-k="${p.key}">${p.label}</button>`).join('')}</div>
       ${X.image ? `<a href="${esc(X.image)}" target="_blank" rel="noopener"><img class="radio-photo" src="${esc(X.image)}" alt="${esc(X.alt)}"></a><p class="intro">${esc(X.photo_note)}</p>` : ''}
@@ -434,6 +447,7 @@
       <p class="foot">${esc(X.foot)}</p>`;
     $el.querySelector('#jump').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) $el.querySelector(`#g-${b.dataset.k}`).scrollIntoView(); });
     $el.querySelectorAll('ul.list').forEach(expandable);
+    if (X.manual) ownManual($el.querySelector('#own'), 'manual-id5100');
   }
   async function myRadios() {
     const key = location.hash.split('/')[1];
@@ -442,7 +456,7 @@
     if (i >= 0) {
       WT.setHeader(L[i].name, true);
       WT.$view.innerHTML = '<p><a href="#myradios">‹ All my radios</a></p><div id="pane"></div>';
-      (MY[i] === 'id5100' ? id5100 : guideFor)(WT.$view.querySelector('#pane'), L[i]);
+      guideFor(WT.$view.querySelector('#pane'), L[i]);
       return;
     }
     WT.setHeader('My Radios', true);

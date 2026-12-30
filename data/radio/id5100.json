@@ -1,59 +1,575 @@
 {
  "name": "Icom ID-5100A",
  "kind": "Dual band 2 m / 70 cm D-STAR mobile (USA version)",
- "intro": "Basics for the Icom ID-5100A (USA version) in Australia, in our own words. The manuals are the reference: this page is the short version and the things that differ here.",
- "checks": [
-  "Frequency right, on the MAIN band? You can only transmit on MAIN.",
-  "Band is 144 or 430 MHz? AIR is receive only.",
-  "Lock off? Look for the LOCK box when you touch the screen.",
-  "Audio not muted? Turn VOL or the tuning dial.",
-  "Squelch knob at or before halfway, set so noise just stops.",
-  "For a repeater: duplex direction, offset and tone all set."
+ "intro": "A simplified manual for the Icom ID-5100A (USA version) in Australia: the radio and screens in pictures, then step-by-step walkthroughs. The pictures are our own drawings, so small details differ from the real screen.",
+ "drill_note": "Work down the list until you can talk again.",
+ "drill": [
+  [
+   "Power on and audible?",
+   "Hold the power key 1 second. Turn VOL. Audio mute releases when you move a knob."
+  ],
+  [
+   "Locked?",
+   "A LOCK box means touch OFF, or hold VFO/MR on the mic for 1 second."
+  ],
+  [
+   "Right band side?",
+   "You can only transmit on MAIN, on 144 or 430 MHz. AIR is receive only."
+  ],
+  [
+   "Squelch?",
+   "Set it at or before halfway, where the noise just stops."
+  ],
+  [
+   "Repeater?",
+   "Output frequency, DUP direction, offset and TONE all set. Auto Repeater OFF."
+  ],
+  [
+   "Still odd?",
+   "Power off and on, then Partial reset (walkthrough 11). Not All Reset."
+  ]
  ],
- "fixes": [
+ "stuck": [
   [
    "Keys or screen do nothing, a LOCK box appears",
-   "Lock function is on. Touch OFF in the box, or hold VFO/MR on the mic for 1 second."
+   [
+    "Lock function is on. Touch OFF in the box, or hold VFO/MR on the mic for 1 second."
+   ]
   ],
   [
    "Silent, but the radio is on",
-   "Audio mute (holding QUICK for 1 second does it). Turn VOL, SQL or the tuning dial."
+   [
+    "Audio mute (holding QUICK for 1 second does it). Turn VOL, SQL or the tuning dial."
+   ]
   ],
   [
    "Weak signals gone, squelch knob past halfway",
-   "Past centre the knob becomes S-meter squelch or an attenuator. Turn it back."
+   [
+    "Past centre the knob becomes S-meter squelch or an attenuator. Turn it back."
+   ]
   ],
   [
    "PTT does nothing",
-   "Check you're not on AIR. Then MENU > Function: PTT Lock and Busy Lockout should be OFF."
+   [
+    "Check you're not on AIR. Then MENU > Function: PTT Lock and Busy Lockout should be OFF."
+   ]
   ],
   [
    "Can't hear or reach a repeater",
-   "Check duplex (DUP), offset and repeater tone. Turn Auto Repeater OFF."
+   [
+    "Check duplex (DUP), offset and repeater tone. Turn Auto Repeater OFF."
+   ]
   ],
   [
    "Power drops by itself",
-   "The radio goes to about 5 W when it gets very hot. Let it cool."
+   [
+    "The radio goes to about 5 W when it gets very hot. Let it cool."
+   ]
   ],
   [
    "D-STAR reply: RX or RPT? with your repeater's callsign",
-   "MY callsign isn't set, or isn't registered or doesn't match."
+   [
+    "MY callsign isn't set, or isn't registered or doesn't match."
+   ]
   ],
   [
    "D-STAR reply: UR? with your repeater's callsign",
-   "Your call got through. Nobody answered yet."
+   [
+    "Your call got through. Nobody answered yet."
+   ]
   ],
   [
    "DR screen won't open",
-   "No repeater list. Reload it from the SD card."
+   [
+    "No repeater list. Reload it from the SD card."
+   ]
   ],
   [
    "DV and FM icons blink",
-   "You're in DV and an FM signal is coming in."
+   [
+    "You're in DV and an FM signal is coming in."
+   ]
   ],
   [
    "Still odd after power off and on",
-   "Partial reset: MENU > Manage Memory > Others > Reset > Partial Reset > YES. Keeps memories, call channels, callsigns and repeater list. Don't pick All Reset: it clears everything."
+   [
+    "Partial reset: MENU > Manage Memory > Others > Reset > Partial Reset > YES. Keeps memories, call channels, callsigns and repeater list. Don't pick All Reset: it clears everything."
+   ]
+  ]
+ ],
+ "tour": [
+  [
+   "Controller (the screen unit)",
+   "front",
+   [
+    [
+     "1",
+     "Volume (inner knob) and squelch (outer ring), one pair per side."
+    ],
+    [
+     "2",
+     "Touch screen. Keys and readouts are on the screen."
+    ],
+    [
+     "3",
+     "Tuning dials: frequency, memory or menu choice."
+    ],
+    [
+     "4",
+     "Power. Hold 1 second for on or off. A short press speaks the frequency."
+    ],
+    [
+     "5",
+     "MENU: all settings."
+    ],
+    [
+     "6",
+     "HOME: home channel. Holding it SETS the home channel."
+    ],
+    [
+     "7",
+     "DR: D-STAR repeater screen."
+    ],
+    [
+     "8",
+     "QUICK: quick menu (Lock is here). Hold to mute."
+    ]
+   ]
+  ],
+  [
+   "Main screen (two bands showing)",
+   "main",
+   [
+    [
+     "1",
+     "MAIN: the side you transmit on and that the function keys control."
+    ],
+    [
+     "2",
+     "Mode (FM, FM-N, AM, DV). Touch to change."
+    ],
+    [
+     "3",
+     "Duplex and tone flags (DUP−, DUP+, TONE, TSQL)."
+    ],
+    [
+     "4",
+     "Clock."
+    ],
+    [
+     "5",
+     "SUB: the other band, receive. Touch to make it MAIN. Hold to show one band only."
+    ],
+    [
+     "6",
+     "Frequency. Touch the MHz digits to change band. Hold the kHz digits for tuning step."
+    ],
+    [
+     "7",
+     "Second band."
+    ],
+    [
+     "8",
+     "Memory name (memory mode)."
+    ],
+    [
+     "9",
+     "Power letter (H, M, L), BUSY and signal meter."
+    ],
+    [
+     "10",
+     "Function row name. Touch to flip F-1 to F-4 (D-1 to D-3 on the DR screen)."
+    ],
+    [
+     "11",
+     "Function keys. They act on MAIN."
+    ]
+   ]
+  ],
+  [
+   "Microphone (HM-207)",
+   "mic",
+   [
+    [
+     "1",
+     "PTT: hold to talk, release to listen."
+    ],
+    [
+     "2",
+     "VFO/MR: VFO or memory. Hold 1 second to lock or unlock."
+    ],
+    [
+     "3",
+     "HOME/CALL: home channel. Hold for call channels."
+    ],
+    [
+     "4",
+     "MAIN/DUAL: swaps band. Hold for one or two bands."
+    ],
+    [
+     "5",
+     "ENT: type a frequency or memory number, then ENT again to set."
+    ],
+    [
+     "6",
+     "▲ ▼: step frequency or memory."
+    ],
+    [
+     "7",
+     "F-1 (band/bank), F-2 (monitor), CLR (back to the main screen)."
+    ],
+    [
+     "8",
+     "Number keys and M/. for typing frequencies."
+    ],
+    [
+     "9",
+     "Volume (A, B) and squelch (C, D) up and down."
+    ]
+   ]
+  ],
+  [
+   "Main unit (the black box)",
+   "rear",
+   [
+    [
+     "1",
+     "microSD card slot."
+    ],
+    [
+     "2",
+     "Controller cable."
+    ],
+    [
+     "3",
+     "Microphone."
+    ],
+    [
+     "4",
+     "Antenna, SO-239 socket (PL-259 plug), 50 ohm. Never transmit without an antenna."
+    ],
+    [
+     "5",
+     "Fan."
+    ],
+    [
+     "6",
+     "Data jack."
+    ],
+    [
+     "7",
+     "Speaker 1."
+    ],
+    [
+     "8",
+     "Speaker 2."
+    ],
+    [
+     "9",
+     "Power lead, 13.8 V, fused at 20 A both sides. Wire to the battery, not a cigarette socket."
+    ]
+   ]
+  ]
+ ],
+ "walk": [
+  [
+   "Start here",
+   [
+    [
+     "1. Power on, set volume and squelch",
+     [
+      [
+       "Hold the power key for 1 second. It beeps, shows the supply voltage, then the frequency.",
+       "front"
+      ],
+      [
+       "Turn VOL (inner knob) to a comfortable level.",
+       null
+      ],
+      [
+       "Turn SQL (outer ring) until the hiss and BUSY just disappear. Don't go past halfway: past there it starts cutting weak signals.",
+       null
+      ]
+     ]
+    ],
+    [
+     "2. Get to a frequency by touch",
+     [
+      [
+       "Touch the memory channel number.",
+       "chnum"
+      ],
+      [
+       "Touch VFO.",
+       "modesel"
+      ],
+      [
+       "Touch the MHz digits.",
+       "mhz"
+      ],
+      [
+       "Pick 144 or 430, or touch F-INP to type the frequency.",
+       "band"
+      ],
+      [
+       "Type the digits and touch ENT.",
+       "keypad"
+      ],
+      [
+       "Turn the tuning dial to step up or down from there.",
+       "kpttune"
+      ]
+     ]
+    ],
+    [
+     "3. Get to a frequency from the mic (quicker)",
+     [
+      [
+       "Push VFO/MR until you are in VFO mode.",
+       "mic"
+      ],
+      [
+       "Key in the digits, for example 1 4 6 5 0 0, then ENT.",
+       null
+      ]
+     ]
+    ],
+    [
+     "4. Set power and make a call",
+     [
+      [
+       "Touch the power letter at the bottom left of the band.",
+       "pwr"
+      ],
+      [
+       "Pick the level. Foundation licence: LOW (5 W) only, because the limit is 10 W.",
+       "power"
+      ],
+      [
+       "Listen first and check nobody is using the frequency.",
+       null
+      ],
+      [
+       "Hold PTT, say your callsign, release to listen. The mic LED is red while you transmit.",
+       null
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Repeaters and memories",
+   [
+    [
+     "5. Set up an FM repeater",
+     [
+      [
+       "Take the output frequency, offset and tone from the Repeaters list in this app. Tune the OUTPUT frequency in VFO mode. 146.875 on these pictures is only an example.",
+       null
+      ],
+      [
+       "Set the offset size: MENU > DUP/TONE... > Offset Freq. 2 m is 0.600 MHz. 70 cm varies (5, 5.4 or 7 MHz).",
+       "dupmenu"
+      ],
+      [
+       "Set the tone: MENU > DUP/TONE... > Repeater Tone, then MENU to close.",
+       null
+      ],
+      [
+       "Touch the F icon until the row shows F-3.",
+       "fgroup"
+      ],
+      [
+       "Touch DUP.",
+       "dupbtn"
+      ],
+      [
+       "Pick DUP− or DUP+ to match the listing.",
+       "dupsel"
+      ],
+      [
+       "Touch TONE.",
+       "tonebtn"
+      ],
+      [
+       "Pick TONE.",
+       "tonesel"
+      ],
+      [
+       "You should now see the DUP and TONE flags. Key up briefly and listen for the repeater to respond.",
+       "rptready"
+      ]
+     ]
+    ],
+    [
+     "6. Save it as a memory",
+     [
+      [
+       "Set frequency, offset, tone and mode first.",
+       null
+      ],
+      [
+       "In the F-1 row, hold MW for 1 second. It saves to the first blank channel.",
+       "mw"
+      ],
+      [
+       "Touch V/M to swap between memories and VFO. The dial picks the channel.",
+       "vm"
+      ]
+     ]
+    ],
+    [
+     "7. Scan",
+     [
+      [
+       "In the F-1 row, touch SCAN.",
+       "scan"
+      ],
+      [
+       "Pick ALL, BAND or a programmed range.",
+       "scansel"
+      ],
+      [
+       "Touch SCAN again to stop. Memory scan needs at least two saved channels.",
+       null
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Other everyday jobs",
+   [
+    [
+     "8. Listen to airband (receive only)",
+     [
+      [
+       "In VFO mode touch the MHz digits and pick AIR (118 to 136.991 MHz).",
+       "band"
+      ],
+      [
+       "Touch the mode icon.",
+       "modeicon"
+      ],
+      [
+       "Pick AM or AM-N.",
+       "amsel"
+      ]
+     ]
+    ],
+    [
+     "9. Watch two bands at once",
+     [
+      [
+       "Hold MAIN/DUAL on the mic to switch between one band and two.",
+       "single"
+      ],
+      [
+       "Touch SUB to move MAIN across. You transmit on MAIN only.",
+       "dual"
+      ]
+     ]
+    ],
+    [
+     "10. Lock the screen and keys",
+     [
+      [
+       "Touch QUICK, then <<Lock>> (page down if needed).",
+       "quick"
+      ],
+      [
+       "To unlock, touch OFF in the LOCK box, or hold VFO/MR on the mic for 1 second.",
+       null
+      ]
+     ]
+    ],
+    [
+     "11. Partial reset (when it is acting strangely)",
+     [
+      [
+       "Try power off, wait a few seconds, power on.",
+       null
+      ],
+      [
+       "MENU > Manage Memory > Others > Reset > Partial Reset > YES. Keeps memories, callsigns and the repeater list. Don't pick All Reset: it clears everything.",
+       "reset"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "D-STAR (digital)",
+   [
+    [
+     "12. Enter your callsign",
+     [
+      [
+       "Touch MENU, then My Station > My Call Sign.",
+       "menu"
+      ],
+      [
+       "Hold memory 1 for 1 second and touch Edit.",
+       "mycall"
+      ],
+      [
+       "Type your callsign, touch ENT, then touch it to select it. It must match the one registered at the gateway.",
+       null
+      ]
+     ]
+    ],
+    [
+     "13. Simplex D-STAR call",
+     [
+      [
+       "Touch DR. Touch the FROM field.",
+       "drfrom"
+      ],
+      [
+       "Repeater List > Simplex > pick a frequency.",
+       "fromsel"
+      ],
+      [
+       "TO should show CQCQCQ. Hold PTT and talk.",
+       null
+      ]
+     ]
+    ],
+    [
+     "14. Call through a D-STAR repeater",
+     [
+      [
+       "Touch DR, then FROM > Repeater List and pick your local repeater. It sets frequency, offset and callsigns for you.",
+       "drfrom"
+      ],
+      [
+       "Touch TO. For a local call pick Local CQ. To reach another repeater pick Gateway CQ (needs registration).",
+       "drto"
+      ],
+      [
+       "Hold PTT for about a second. A reply or UR? means the repeater heard you.",
+       null
+      ]
+     ]
+    ],
+    [
+     "15. Reflectors",
+     [
+      [
+       "DR > TO > Reflector > Link to Reflector, pick one, then key PTT briefly to link.",
+       "drto"
+      ],
+      [
+       "To talk: TO > Reflector > Use Reflector.",
+       null
+      ],
+      [
+       "When finished: TO > Reflector > Unlink Reflector, then key PTT.",
+       null
+      ]
+     ]
+    ]
+   ]
   ]
  ],
  "buttons": [
@@ -168,74 +684,26 @@
    ""
   ]
  ],
- "tasks": [
+ "quirks": [
   [
-   "Enter a frequency",
-   [
-    "On the mic, push VFO/MR to get VFO mode.",
-    "Type the digits, for example 1 4 6 5 0 0, then ENT."
-   ]
+   "Holding HOME overwrites it",
+   "A 1 second hold sets the home channel rather than going to it."
   ],
   [
-   "Save a memory",
-   [
-    "Set frequency, tone and duplex first.",
-    "Page the function keys to F-1, then hold MW for 1 second. It saves to a blank channel."
-   ]
+   "Holding QUICK mutes",
+   "The radio goes silent until you move a knob or press a key."
   ],
   [
-   "Set up an analogue repeater",
-   [
-    "Tune the repeater's output frequency.",
-    "DUP: pick minus or plus. Offset: MENU > DUP/TONE > Offset Freq.",
-    "TONE: set TONE and the frequency from the listing.",
-    "Listen first, then key up."
-   ]
+   "Squelch past centre",
+   "The knob turns into S-meter squelch or an attenuator, so weak signals vanish."
   ],
   [
-   "Listen to airband",
-   [
-    "Touch the MHz digits and pick AIR (118 to 136.991 MHz).",
-    "Touch the mode icon and pick AM or AM-N."
-   ]
+   "Auto Repeater is a USA feature",
+   "Its presets don't match Australia. Turn it off."
   ],
   [
-   "Listen to two things at once",
-   [
-    "Hold MAIN/DUAL on the mic for dual watch.",
-    "Touch SUB to move MAIN across when you want to transmit on the other side."
-   ]
-  ],
-  [
-   "D-STAR: enter your callsign",
-   [
-    "MENU > My Station > My Call Sign. Hold memory 1 and touch Edit.",
-    "Type your callsign, ENT, then touch it to select it.",
-    "It must match the one registered with the gateway."
-   ]
-  ],
-  [
-   "D-STAR: local repeater call",
-   [
-    "Touch DR. Touch FROM, then Repeater List, and pick your repeater.",
-    "Touch TO and select Local CQ.",
-    "Hold PTT and talk."
-   ]
-  ],
-  [
-   "D-STAR: simplex",
-   [
-    "Touch DR. FROM > Repeater List > Simplex > pick a frequency.",
-    "TO shows CQCQCQ."
-   ]
-  ],
-  [
-   "D-STAR: reflector",
-   [
-    "DR > TO > Reflector > Link to Reflector, pick one, then key PTT briefly to link.",
-    "To talk: TO > Reflector > Use Reflector.",
-    "When finished: TO > Reflector > Unlink Reflector, key PTT."
-   ]
+   "Call channels from the factory",
+   "146.010 and 440.000 MHz are wrong for Australia: reprogram them."
   ]
  ],
  "first": [
@@ -275,6 +743,44 @@
    "medium"
   ]
  ],
+ "tasks": [],
+ "settings": [
+  [
+   "Offset Freq",
+   "DUP/TONE...",
+   "Repeater offset size."
+  ],
+  [
+   "Repeater Tone",
+   "DUP/TONE...",
+   "Tone sent to open a repeater (factory 88.5 Hz)."
+  ],
+  [
+   "My Call Sign",
+   "My Station",
+   "Your D-STAR callsign."
+  ],
+  [
+   "Auto Repeater",
+   "Function",
+   "Set OFF in Australia."
+  ],
+  [
+   "PTT Lock / Busy Lockout",
+   "Function",
+   "Both OFF or PTT may do nothing."
+  ],
+  [
+   "Time-Out Timer",
+   "Function",
+   "Limits one transmission. Off from factory."
+  ],
+  [
+   "Fan Control",
+   "Function",
+   "Slow, Mid, Fast or Auto."
+  ]
+ ],
  "specs": [
   [
    "Transmit (USA)",
@@ -308,7 +814,12 @@
   ]
  ],
  "dstar_note": "Register your callsign at a gateway repeater to use the internet gateway. Local and simplex calls don't need it. Which website to register at in Australia needs checking: sources disagree (dstar.org.au registration page, US-TRUST, or the gateway's own Dstar.do form).",
+ "manual": true,
  "links": [
+  [
+   "Icom Australia: ID-5100A/E Full Manual (download page)",
+   "https://www.icom-australia.com/support/manual/1525/"
+  ],
   [
    "Icom Australia: ID-5100A manuals and support",
    "https://www.icom-australia.com/result/?pg=1&query=ID-5100&row=10&odr=1"
@@ -322,5 +833,5 @@
    "https://vk2bv.org/?p=9832"
   ]
  ],
- "foot": "Written from Icom's ID-5100A/E basic and full manuals. Button actions are factory defaults. Not yet tried on the radio."
+ "foot": "Written from Icom's ID-5100A/E basic and full manuals, in our own words. Button actions are factory defaults. The steps have not been tried on the radio."
 }

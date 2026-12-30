@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones pick up changes.
-const VERSION = 'wt-v79';
+const VERSION = 'wt-v80';
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'js/calc/beam.js', 'manifest.webmanifest', 'img/radio/xrs390c.png', 'img/radio/xrs660.png', 'img/radio/ic41pro.png', 'lessons/language-model.html',
   'icons/icon-192.png', 'icons/icon-512.png',
@@ -14,6 +14,7 @@ const ASSETS = [
   'js/views/fasteners.js',
   'js/views/firstaid.js',
   'js/views/fuel.js',
+  'js/views/id5100_figs.js',
   'js/views/knots.js',
   'js/views/linux.js',
   'js/views/llm.js',

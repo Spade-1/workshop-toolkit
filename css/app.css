@@ -429,3 +429,9 @@ h2.group[id^="g-"] { scroll-margin-top: 64px; }
 .card.stuck { border-color: var(--accent); }
 .drill { margin: 0; padding-left: 26px; }
 .drill li { margin: 0 0 12px; }
+.legend { display: grid; grid-template-columns: 26px 1fr; gap: 6px 8px; margin: 0 0 16px; font-size: 14px; }
+.legend dt { background: var(--accent); color: #1a1a1a; border-radius: 50%; width: 22px; height: 22px; text-align: center; line-height: 22px; font-weight: 700; font-size: 12px; }
+.legend dd { margin: 0; }
+label.chip { display: inline-flex; align-items: center; cursor: pointer; }
+a.chip { display: inline-flex; align-items: center; text-decoration: none; }
+.fixes .fig { margin-top: 8px; }
