@@ -92,7 +92,7 @@
    "pat": "Omni, very wideband",
    "gain": "about 0 to 3 dBi",
    "how": "A disc on top of a cone. It works over a huge range of frequencies, such as 25 MHz to well over 1 GHz, but isn't efficient on any single one.",
-   "use": "Scanner and receive-only listening (airband, public safety, general scanning). OK as a receive antenna for the ID-4100A's airband. Not the best to transmit with.",
+   "use": "Scanner and receive-only listening (airband, public safety, general scanning). OK as a receive antenna for the ID-5100A's airband. Not the best to transmit with.",
    "sum": "0–3 dBi"
   },
   {

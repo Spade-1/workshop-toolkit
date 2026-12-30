@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones pick up changes.
-const VERSION = 'wt-v76';
+const VERSION = 'wt-v77';
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'js/calc/beam.js', 'manifest.webmanifest', 'img/radio/xrs390c.png', 'img/radio/xrs660.png', 'img/radio/ic41pro.png', 'lessons/language-model.html',
   'icons/icon-192.png', 'icons/icon-512.png',
@@ -63,7 +63,7 @@ const ASSETS = [
   'data/radio/codes.json',
   'data/radio/hf.json',
   'data/radio/ic41pro.json',
-  'data/radio/id4100.json',
+  'data/radio/id5100.json',
   'data/radio/radio.json',
   'data/radio/repeaters.json',
   'data/radio/stations.json',

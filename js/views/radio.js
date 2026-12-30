@@ -193,7 +193,7 @@
       ${WT.chips(AB_SVC.map(([key, label]) => ({ key, label })), abSvc).replace('class="chips"', 'class="chips small" id="abs"')}
       <div id="abr"></div>
       ${fold('state', 'Frequencies that matter everywhere', tbl(['MHz', 'Used for'], AB.universal.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}${badge(r[2])}</td></tr>`)))}
-      ${fold('state', 'Listening with the ID-4100A', `<ul class="fixes">${AB.radio_notes.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`)}
+      ${fold('state', 'Listening with the ID-5100A', `<ul class="fixes">${AB.radio_notes.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`)}
       <p class="foot">ERSA entry links are for the 26 NOV 2026 edition and will go stale. Current edition: ${link(AB.more_src, AB.more_name)}.</p>`;
     const $r = $el.querySelector('#abr');
     const draw = () => { $r.innerHTML = abSvc === 'all' && !abQ.trim() ? tree() : results(); };
@@ -220,16 +220,20 @@
     expandable($el.querySelector('#anb')); expandable($el.querySelector('#ant'));
   }
 
-  // ---- ID-4100A (basics only; manuals stay in the owner's library)
-  function id4100($el, ID) {
+  // ---- ID-5100A quick guide (manuals stay in the owner's library)
+  function id5100($el, ID) {
     const kv = (rows) => rows.map((r) => row(esc(r[0]), esc(r[1]) + badge(r[2]))).join('');
+    const acc = (id, list) => `<ul class="list wrap" id="${id}">${list.map(([t, body]) => `<li class="item"><button class="item-head" aria-expanded="false"><span class="item-label">${esc(t)}</span></button><div class="item-body" hidden>${Array.isArray(body) ? `<ol class="fixes">${body.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p>${esc(body)}</p>`}</div></li>`).join('')}</ul>`;
     $el.innerHTML = `<p class="intro">${esc(ID.intro)}</p>
-      <h2 class="group">At a glance</h2>${kv(ID.specs)}
+      <h2 class="group">Stuck? Get back to talking</h2><ol class="fixes">${ID.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ol>${acc('idx', ID.fixes)}
+      <h2 class="group">Buttons</h2><table class="tbl wrapl wrapf"><thead><tr><th>Button</th><th>Press</th><th>Hold</th></tr></thead><tbody>${ID.buttons.map(([b, p, h]) => `<tr><td><b>${esc(b)}</b></td><td>${esc(p) || '–'}</td><td>${esc(h) || '–'}</td></tr>`).join('')}</tbody></table>
+      <h2 class="group">How to</h2>${acc('idt', ID.tasks)}<p class="intro">${esc(ID.dstar_note)}</p>
       <h2 class="group">First set-up in Australia</h2>${kv(ID.first)}
-      <h2 class="group">D-STAR in short ${badge(ID.dstar_badge)}</h2><ol class="fixes">${ID.dstar.map((d) => `<li>${esc(d)}</li>`).join('')}</ol><p class="intro">${esc(ID.dstar_note)}</p>
-      <h2 class="group">Menu map</h2><p class="intro">${esc(ID.menus)}</p>
+      <h2 class="group">At a glance</h2>${kv(ID.specs)}
       <h2 class="group">Links</h2><ul class="fixes">${ID.links.map((l) => `<li>${link(l[1], l[0])}</li>`).join('')}</ul>
       <p class="foot">${esc(ID.foot)}</p>`;
+    expandable($el.querySelector('#idx'));
+    expandable($el.querySelector('#idt'));
   }
 
   // ---- Radio quick guides (XRS-390C, XRS-660, IC-41PRO)
@@ -274,7 +278,7 @@
     calc();
   }
 
-  // ---- CHIRP CSV export (generic CHIRP format; the ID-4100A imports it through CHIRP)
+  // ---- CHIRP CSV export (generic CHIRP format; the ID-5100A imports it through CHIRP)
   function chirpCsv(list) {
     const q = (x) => { const t = String(x == null ? '' : x); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
     const head = 'Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE';
@@ -414,16 +418,16 @@
     expandable($el.querySelector('#fq'));
   }
 
-  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'rp', label: 'Repeaters' }, { key: 'us', label: 'Using the bands' }, { key: 'ph', label: 'Phonetic alphabet' }, { key: 'mo', label: 'Morse code' }, { key: 'hf', label: 'HF guide' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ac', label: 'Antenna calc' }, { key: 'ic', label: 'ID-4100A' }, { key: 'xr', label: 'XRS-390C' }, { key: 'x6', label: 'XRS-660' }, { key: 'i4', label: 'IC-41PRO' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
+  const TABS = [{ key: 'cb', label: 'CB' }, { key: 'st', label: 'FM/AM stations' }, { key: 'am', label: 'Amateur' }, { key: 'bp', label: 'Band plan' }, { key: 'rp', label: 'Repeaters' }, { key: 'us', label: 'Using the bands' }, { key: 'ph', label: 'Phonetic alphabet' }, { key: 'mo', label: 'Morse code' }, { key: 'hf', label: 'HF guide' }, { key: 'ab', label: 'Airband' }, { key: 'an', label: 'Antennas' }, { key: 'ac', label: 'Antenna calc' }, { key: 'ic', label: 'ID-5100A' }, { key: 'xr', label: 'XRS-390C' }, { key: 'x6', label: 'XRS-660' }, { key: 'i4', label: 'IC-41PRO' }, { key: 'al', label: 'Frequency allocations' }, { key: 'faq', label: 'FAQ' }];
   async function radio() {
     WT.setHeader('Radio', true);
-    const [R, S, AL, BP, AB, AN, ID, RP, US, HF, CD, XR, X6, I4] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id4100.json'), WT.load('data/radio/repeaters.json'), WT.load('data/radio/using.json'), WT.load('data/radio/hf.json'), WT.load('data/radio/codes.json'), WT.load('data/radio/xrs390c.json'), WT.load('data/radio/xrs660.json'), WT.load('data/radio/ic41pro.json')]);
+    const [R, S, AL, BP, AB, AN, ID, RP, US, HF, CD, XR, X6, I4] = await Promise.all([WT.load('data/radio/radio.json'), WT.load('data/radio/stations.json'), WT.load('data/radio/alloc.json'), WT.load('data/radio/bandplan.json'), WT.load('data/radio/airband.json'), WT.load('data/radio/antennas.json'), WT.load('data/radio/id5100.json'), WT.load('data/radio/repeaters.json'), WT.load('data/radio/using.json'), WT.load('data/radio/hf.json'), WT.load('data/radio/codes.json'), WT.load('data/radio/xrs390c.json'), WT.load('data/radio/xrs660.json'), WT.load('data/radio/ic41pro.json')]);
     let tab = WT.store.get('radio.tab', 'cb');
     WT.$view.innerHTML = `<p class="intro">Aaron's callsign: <b>VK2FACZ</b></p>${WT.chips(TABS, tab)}<div id="pane"></div>`;
     const $p = WT.$view.querySelector('#pane');
     function render() {
       WT.$view.querySelectorAll(':scope > .chips .chip').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), ph: () => phonetic($p, CD), mo: () => morse($p, CD), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ac: () => antcalc($p), ic: () => id4100($p, ID), xr: () => xrsGuide($p, XR), x6: () => xrsGuide($p, X6), i4: () => xrsGuide($p, I4), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
+      ({ cb: () => cb($p, R), st: () => stations($p, S), am: () => amateur($p, R), bp: () => bandplan($p, R, BP), rp: () => repeaters($p, RP), us: () => guide($p, US), ph: () => phonetic($p, CD), mo: () => morse($p, CD), hf: () => guide($p, HF), ab: () => airband($p, AB), an: () => antennas($p, AN), ac: () => antcalc($p), ic: () => id5100($p, ID), xr: () => xrsGuide($p, XR), x6: () => xrsGuide($p, X6), i4: () => xrsGuide($p, I4), al: () => alloc($p, AL), faq: () => faq($p, R) })[tab]();
     }
     WT.$view.querySelector(':scope > .chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; tab = b.dataset.k; WT.store.set('radio.tab', tab); WT.morse.stop(); render(); });
     render();

@@ -1,0 +1,324 @@
+{
+ "intro": "Basics for the Icom ID-5100A (USA version) in Australia, in our own words. The manuals are the reference: this page is the short version and the things that differ here.",
+ "checks": [
+  "Frequency right, on the MAIN band? You can only transmit on MAIN.",
+  "Band is 144 or 430 MHz? AIR is receive only.",
+  "Lock off? Look for the LOCK box when you touch the screen.",
+  "Audio not muted? Turn VOL or the tuning dial.",
+  "Squelch knob at or before halfway, set so noise just stops.",
+  "For a repeater: duplex direction, offset and tone all set."
+ ],
+ "fixes": [
+  [
+   "Keys or screen do nothing, a LOCK box appears",
+   "Lock function is on. Touch OFF in the box, or hold VFO/MR on the mic for 1 second."
+  ],
+  [
+   "Silent, but the radio is on",
+   "Audio mute (holding QUICK for 1 second does it). Turn VOL, SQL or the tuning dial."
+  ],
+  [
+   "Weak signals gone, squelch knob past halfway",
+   "Past centre the knob becomes S-meter squelch or an attenuator. Turn it back."
+  ],
+  [
+   "PTT does nothing",
+   "Check you're not on AIR. Then MENU > Function: PTT Lock and Busy Lockout should be OFF."
+  ],
+  [
+   "Can't hear or reach a repeater",
+   "Check duplex (DUP), offset and repeater tone. Turn Auto Repeater OFF."
+  ],
+  [
+   "Power drops by itself",
+   "The radio goes to about 5 W when it gets very hot. Let it cool."
+  ],
+  [
+   "D-STAR reply: RX or RPT? with your repeater's callsign",
+   "MY callsign isn't set, or isn't registered or doesn't match."
+  ],
+  [
+   "D-STAR reply: UR? with your repeater's callsign",
+   "Your call got through. Nobody answered yet."
+  ],
+  [
+   "DR screen won't open",
+   "No repeater list. Reload it from the SD card."
+  ],
+  [
+   "DV and FM icons blink",
+   "You're in DV and an FM signal is coming in."
+  ],
+  [
+   "Still odd after power off and on",
+   "Partial reset: MENU > Manage Memory > Others > Reset > Partial Reset > YES. Keeps memories, call channels, callsigns and repeater list. Don't pick All Reset: it clears everything."
+  ]
+ ],
+ "buttons": [
+  [
+   "Power (on controller)",
+   "Speaks the frequency",
+   "1 s: on or off"
+  ],
+  [
+   "VOL knobs",
+   "Volume, one per side",
+   ""
+  ],
+  [
+   "SQL knobs",
+   "Squelch, one per side",
+   ""
+  ],
+  [
+   "Tuning dial",
+   "Frequency, memory or menu choice",
+   ""
+  ],
+  [
+   "MENU",
+   "Opens the menu",
+   ""
+  ],
+  [
+   "DR",
+   "D-STAR repeater screen",
+   ""
+  ],
+  [
+   "HOME",
+   "Goes to home channel",
+   "1 s: SETS the home channel"
+  ],
+  [
+   "QUICK",
+   "Quick menu (Lock is here)",
+   "1 s: mutes audio"
+  ],
+  [
+   "MAIN / SUB (screen)",
+   "Picks the band you transmit on",
+   "1 s: single watch"
+  ],
+  [
+   "MHz digits (screen)",
+   "Pick band, or F-INP to type",
+   ""
+  ],
+  [
+   "kHz digits (screen)",
+   "",
+   "1 s: tuning step"
+  ],
+  [
+   "V/M",
+   "VFO or memory",
+   ""
+  ],
+  [
+   "MW",
+   "Memory write window",
+   "1 s: saves to a blank channel"
+  ],
+  [
+   "SCAN",
+   "Scan type",
+   "1 s: repeats last scan"
+  ],
+  [
+   "MONI",
+   "Opens the squelch",
+   ""
+  ],
+  [
+   "LOW",
+   "Power: 5, 15 or 50 W",
+   ""
+  ],
+  [
+   "DUP / TONE",
+   "Repeater offset and tone",
+   ""
+  ],
+  [
+   "Mic: VFO/MR",
+   "VFO or memory",
+   "1 s: lock"
+  ],
+  [
+   "Mic: HOME/CALL",
+   "Home channel",
+   "1 s: call channels"
+  ],
+  [
+   "Mic: MAIN/DUAL",
+   "Swaps band",
+   "1 s: dual or single watch"
+  ],
+  [
+   "Mic: F-1 / F-2",
+   "Default: band/bank, monitor",
+   ""
+  ],
+  [
+   "Mic: ENT",
+   "Type a frequency or memory number",
+   ""
+  ]
+ ],
+ "tasks": [
+  [
+   "Enter a frequency",
+   [
+    "On the mic, push VFO/MR to get VFO mode.",
+    "Type the digits, for example 1 4 6 5 0 0, then ENT."
+   ]
+  ],
+  [
+   "Save a memory",
+   [
+    "Set frequency, tone and duplex first.",
+    "Page the function keys to F-1, then hold MW for 1 second. It saves to a blank channel."
+   ]
+  ],
+  [
+   "Set up an analogue repeater",
+   [
+    "Tune the repeater's output frequency.",
+    "DUP: pick minus or plus. Offset: MENU > DUP/TONE > Offset Freq.",
+    "TONE: set TONE and the frequency from the listing.",
+    "Listen first, then key up."
+   ]
+  ],
+  [
+   "Listen to airband",
+   [
+    "Touch the MHz digits and pick AIR (118 to 136.991 MHz).",
+    "Touch the mode icon and pick AM or AM-N."
+   ]
+  ],
+  [
+   "Listen to two things at once",
+   [
+    "Hold MAIN/DUAL on the mic for dual watch.",
+    "Touch SUB to move MAIN across when you want to transmit on the other side."
+   ]
+  ],
+  [
+   "D-STAR: enter your callsign",
+   [
+    "MENU > My Station > My Call Sign. Hold memory 1 and touch Edit.",
+    "Type your callsign, ENT, then touch it to select it.",
+    "It must match the one registered with the gateway."
+   ]
+  ],
+  [
+   "D-STAR: local repeater call",
+   [
+    "Touch DR. Touch FROM, then Repeater List, and pick your repeater.",
+    "Touch TO and select Local CQ.",
+    "Hold PTT and talk."
+   ]
+  ],
+  [
+   "D-STAR: simplex",
+   [
+    "Touch DR. FROM > Repeater List > Simplex > pick a frequency.",
+    "TO shows CQCQCQ."
+   ]
+  ],
+  [
+   "D-STAR: reflector",
+   [
+    "DR > TO > Reflector > Link to Reflector, pick one, then key PTT briefly to link.",
+    "To talk: TO > Reflector > Use Reflector.",
+    "When finished: TO > Reflector > Unlink Reflector, key PTT."
+   ]
+  ]
+ ],
+ "first": [
+  [
+   "Power for Foundation",
+   "The radio has 50 W, 15 W and 5 W settings. Foundation is limited to 10 W (class licence, which lists 430–450 MHz at the same 10 W), so only the 5 W Low setting keeps a Foundation licence within the limit. Standard and Advanced can use more.",
+   "medium"
+  ],
+  [
+   "Call channels",
+   "The radio ships with call channels set to 146.010 and 440.000 MHz FM. In Australia 146.010 is a repeater input and 440.000 is in the repeater-links block. Reprogram them to 146.500 (2 m) and 439.000 (70 cm), the national FM calling channels.",
+   "low"
+  ],
+  [
+   "Auto Repeater",
+   "A USA-only feature, on by default (duplex only). Its presets don't match Australia. MENU > Function > Auto Repeater > OFF.",
+   "low"
+  ],
+  [
+   "Repeater tone",
+   "The default tone is 88.5 Hz. Sydney repeaters mostly use 91.5 Hz, a few use 123 Hz. Set the tone per repeater from the listing.",
+   "low"
+  ],
+  [
+   "Offsets",
+   "2 m: 600 kHz (minus below 147.000 MHz, plus from 147.000 MHz). 70 cm: varies: minus 7 MHz, minus 5 MHz or minus 5.4 MHz. Take it from the repeater listing.",
+   "medium"
+  ],
+  [
+   "Time-Out Timer",
+   "Off by default. MENU > Function > Time-Out Timer limits how long one transmission can run.",
+   "medium"
+  ],
+  [
+   "Fan",
+   "MENU > Function > Fan Control: Slow, Mid, Fast or Auto (default).",
+   "medium"
+  ]
+ ],
+ "specs": [
+  [
+   "Transmit (USA)",
+   "144 to 148 MHz and 430 to 450 MHz",
+   "high"
+  ],
+  [
+   "Receive (USA)",
+   "118 to 174 MHz and 375 to 550 MHz; performance is guaranteed only on 144 to 148 and 440 to 450 MHz",
+   "high"
+  ],
+  [
+   "Power",
+   "50, 15 or 5 W; 13.8 V DC ±15%, up to 13 A on transmit",
+   "high"
+  ],
+  [
+   "Antenna",
+   "One SO-239, 50 ohm",
+   "high"
+  ],
+  [
+   "Memory",
+   "1000 channels, 1500 repeater entries, 300 GPS memories",
+   "high"
+  ],
+  [
+   "Extras",
+   "Built-in GPS, microSD slot, optional UT-133 Bluetooth",
+   "high"
+  ]
+ ],
+ "dstar_note": "Register your callsign at a gateway repeater to use the internet gateway. Local and simplex calls don't need it. Which website to register at in Australia needs checking: sources disagree (dstar.org.au registration page, US-TRUST, or the gateway's own Dstar.do form).",
+ "links": [
+  [
+   "Icom Australia: ID-5100A manuals and support",
+   "https://www.icom-australia.com/result/?pg=1&query=ID-5100&row=10&odr=1"
+  ],
+  [
+   "3FS: D-STAR in Australia",
+   "https://3fs.net.au/d-star/"
+  ],
+  [
+   "VK2BV: D-STAR notes and Sydney example",
+   "https://vk2bv.org/?p=9832"
+  ]
+ ],
+ "foot": "Written from Icom's ID-5100A/E basic and full manuals. Button actions are factory defaults. Not yet tried on the radio."
+}

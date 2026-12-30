@@ -19,7 +19,7 @@
     ],
     [
       "243.000",
-      "Military UHF emergency. Outside the civil airband, but inside the ID-4100A's 230–550 MHz receive range.",
+      "Military UHF emergency. Outside the civil airband, and the ID-5100A can't receive it (its range skips 174 to 375 MHz).",
       "medium"
     ],
     [
@@ -29,8 +29,8 @@
     ]
   ],
   "radio_notes": [
-    "ID-4100A: use the BAND key to pick AIR, and the MODE key to pick AM. It receives only on airband: it cannot and must not transmit there.",
-    "Its receive range is 118–174 MHz, but Icom guarantees performance only on 144–148 MHz. Airband works, but sensitivity there is not specified.",
+    "ID-5100A: touch the MHz digits and pick AIR, then the mode icon for AM. It receives only on airband: it cannot and must not transmit there.",
+    "Its receive range is 118–174 MHz, but Icom guarantees performance only on 144–148 and 440–450 MHz. Airband works, but sensitivity there is not specified.",
     "Aircraft are heard by line of sight, so antenna height matters more than anything else."
   ],
   "more_src": "https://www.airservicesaustralia.com/aip/",
