@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones pick up changes.
-const VERSION = 'wt-v80';
+const VERSION = 'wt-v81';
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/calc/threads.js', 'js/calc/beam.js', 'manifest.webmanifest', 'img/radio/xrs390c.png', 'img/radio/xrs660.png', 'img/radio/ic41pro.png', 'lessons/language-model.html',
   'icons/icon-192.png', 'icons/icon-512.png',
@@ -86,8 +86,11 @@ const ASSETS = [
   // AUTO:ASSETS end
 ];
 
+// A release is all-or-nothing: every file comes from the same VERSION, so old and new scripts are never mixed.
+// Bump VERSION on every release, or phones keep the old files.
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's own 10-minute copy, which can still hold the previous release
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((a) => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -95,16 +98,22 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
-// Network-first for same-origin requests (fresh when online), cache fallback offline.
+// This release's saved copy first. Anything not in it (e.g. knot photos) comes from the network and is then kept.
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  e.respondWith(
-    // no-cache = revalidate with the server, so new releases show up straight away
-    fetch(new Request(e.request.url, { cache: 'no-cache', credentials: 'same-origin' })).then((res) => {
-      const copy = res.clone();
-      caches.open(VERSION).then((c) => c.put(e.request, copy));
+  e.respondWith(caches.open(VERSION).then(async (c) => {
+    const page = e.request.mode === 'navigate' && url.pathname === new URL('./', location).pathname;
+    const hit = await c.match(page ? './' : e.request, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      const res = await fetch(new Request(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }));
+      if (res.ok) c.put(e.request, res.clone());
       return res;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match('index.html')))
-  );
+    } catch (err) {
+      // only a page falls back to the home page: a script must never be answered with HTML
+      if (e.request.mode === 'navigate') return c.match('./');
+      throw err;
+    }
+  }));
 });

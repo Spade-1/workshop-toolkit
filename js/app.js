@@ -124,6 +124,8 @@
   route();
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    // When a new release takes over an open app, reload once so the screen matches it.
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 })();
